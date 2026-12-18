@@ -10,7 +10,11 @@ use crate::modules::{docs::Docs, home::Home, ui::Ui};
 pub fn provider() -> SaolaServiceProvider {
     SaolaServiceProvider::new()
         .with_context(ContextSpec::new("web").with_target(ContextTarget::WebHydrate))
-        .with_context(ContextSpec::new("api").with_prefix("/api").with_target(ContextTarget::Api))
+        .with_context(
+            ContextSpec::new("api")
+                .with_prefix("/api")
+                .with_target(ContextTarget::Api),
+        )
         // `lang/<locale>/<context>.json` is the `<context>.*` branch; each context's client gets only its own.
         // ponytail: drop once saola-kit > 0.6.1 is out (it reads `<project>/lang` by default).
         .with_language_store(Arc::new(FileLanguageStore::new("lang")))

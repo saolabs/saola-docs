@@ -93,25 +93,28 @@ pub struct SearchEntry {
 pub(crate) fn fold_search(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     for ch in s.chars() {
-        let mapped = match ch {
-            'á' | 'à' | 'ả' | 'ã' | 'ạ' | 'ă' | 'ắ' | 'ằ' | 'ẳ' | 'ẵ' | 'ặ' | 'â' | 'ấ' | 'ầ' | 'ẩ' | 'ẫ' | 'ậ'
-            | 'Á' | 'À' | 'Ả' | 'Ã' | 'Ạ' | 'Ă' | 'Ắ' | 'Ằ' | 'Ẳ' | 'Ẵ' | 'Ặ' | 'Â' | 'Ấ' | 'Ầ' | 'Ẩ' | 'Ẫ' | 'Ậ' => 'a',
-            'đ' | 'Đ' => 'd',
-            'é' | 'è' | 'ẻ' | 'ẽ' | 'ẹ' | 'ê' | 'ế' | 'ề' | 'ể' | 'ễ' | 'ệ'
-            | 'É' | 'È' | 'Ẻ' | 'Ẽ' | 'Ẹ' | 'Ê' | 'Ế' | 'Ề' | 'Ể' | 'Ễ' | 'Ệ' => 'e',
-            'í' | 'ì' | 'ỉ' | 'ĩ' | 'ị' | 'Í' | 'Ì' | 'Ỉ' | 'Ĩ' | 'Ị' => 'i',
-            'ó' | 'ò' | 'ỏ' | 'õ' | 'ọ' | 'ô' | 'ố' | 'ồ' | 'ổ' | 'ỗ' | 'ộ' | 'ơ' | 'ớ' | 'ờ' | 'ở' | 'ỡ' | 'ợ'
-            | 'Ó' | 'Ò' | 'Ỏ' | 'Õ' | 'Ọ' | 'Ô' | 'Ố' | 'Ồ' | 'Ổ' | 'Ỗ' | 'Ộ' | 'Ơ' | 'Ớ' | 'Ờ' | 'Ở' | 'Ỡ' | 'Ợ' => 'o',
-            'ú' | 'ù' | 'ủ' | 'ũ' | 'ụ' | 'ư' | 'ứ' | 'ừ' | 'ử' | 'ữ' | 'ự'
-            | 'Ú' | 'Ù' | 'Ủ' | 'Ũ' | 'Ụ' | 'Ư' | 'Ứ' | 'Ừ' | 'Ử' | 'Ữ' | 'Ự' => 'u',
-            'ý' | 'ỳ' | 'ỷ' | 'ỹ' | 'ỵ' | 'Ý' | 'Ỳ' | 'Ỷ' | 'Ỹ' | 'Ỵ' => 'y',
-            other => {
-                for lc in other.to_lowercase() {
-                    out.push(lc);
+        let mapped =
+            match ch {
+                'á' | 'à' | 'ả' | 'ã' | 'ạ' | 'ă' | 'ắ' | 'ằ' | 'ẳ' | 'ẵ' | 'ặ' | 'â' | 'ấ' | 'ầ' | 'ẩ' | 'ẫ' | 'ậ'
+                | 'Á' | 'À' | 'Ả' | 'Ã' | 'Ạ' | 'Ă' | 'Ắ' | 'Ằ' | 'Ẳ' | 'Ẵ' | 'Ặ' | 'Â' | 'Ấ' | 'Ầ' | 'Ẩ' | 'Ẫ'
+                | 'Ậ' => 'a',
+                'đ' | 'Đ' => 'd',
+                'é' | 'è' | 'ẻ' | 'ẽ' | 'ẹ' | 'ê' | 'ế' | 'ề' | 'ể' | 'ễ' | 'ệ' | 'É' | 'È' | 'Ẻ' | 'Ẽ' | 'Ẹ' | 'Ê'
+                | 'Ế' | 'Ề' | 'Ể' | 'Ễ' | 'Ệ' => 'e',
+                'í' | 'ì' | 'ỉ' | 'ĩ' | 'ị' | 'Í' | 'Ì' | 'Ỉ' | 'Ĩ' | 'Ị' => 'i',
+                'ó' | 'ò' | 'ỏ' | 'õ' | 'ọ' | 'ô' | 'ố' | 'ồ' | 'ổ' | 'ỗ' | 'ộ' | 'ơ' | 'ớ' | 'ờ' | 'ở' | 'ỡ' | 'ợ'
+                | 'Ó' | 'Ò' | 'Ỏ' | 'Õ' | 'Ọ' | 'Ô' | 'Ố' | 'Ồ' | 'Ổ' | 'Ỗ' | 'Ộ' | 'Ơ' | 'Ớ' | 'Ờ' | 'Ở' | 'Ỡ'
+                | 'Ợ' => 'o',
+                'ú' | 'ù' | 'ủ' | 'ũ' | 'ụ' | 'ư' | 'ứ' | 'ừ' | 'ử' | 'ữ' | 'ự' | 'Ú' | 'Ù' | 'Ủ' | 'Ũ' | 'Ụ' | 'Ư'
+                | 'Ứ' | 'Ừ' | 'Ử' | 'Ữ' | 'Ự' => 'u',
+                'ý' | 'ỳ' | 'ỷ' | 'ỹ' | 'ỵ' | 'Ý' | 'Ỳ' | 'Ỷ' | 'Ỹ' | 'Ỵ' => 'y',
+                other => {
+                    for lc in other.to_lowercase() {
+                        out.push(lc);
+                    }
+                    continue;
                 }
-                continue;
-            }
-        };
+            };
         out.push(mapped);
     }
     out
@@ -229,14 +232,21 @@ fn render(markdown: &str) -> (Vec<Value>, Vec<Heading>) {
             Event::Start(Tag::BlockQuote(_)) => in_quote = true,
             Event::End(TagEnd::BlockQuote(_)) => in_quote = false,
             Event::End(TagEnd::Heading(level)) => {
-                let text: String = spans.drain(..).filter_map(|s| s["x"].as_str().map(str::to_owned)).collect();
+                let text: String = spans
+                    .drain(..)
+                    .filter_map(|s| s["x"].as_str().map(str::to_owned))
+                    .collect();
                 if level == HeadingLevel::H1 && !seen_h1 {
                     seen_h1 = true;
                     continue;
                 }
                 let level = if level <= HeadingLevel::H2 { 2 } else { 3 };
                 let id = slugify(&text);
-                toc.push(Heading { id: id.clone(), text: text.clone(), level });
+                toc.push(Heading {
+                    id: id.clone(),
+                    text: text.clone(),
+                    level,
+                });
                 blocks.push(json!({ "t": "h", "level": level, "id": id, "text": text }));
             }
             Event::Start(Tag::Table(_)) => table = Some((Vec::new(), Vec::new(), Vec::new())),
@@ -490,7 +500,13 @@ pub fn highlight_code(lang: &str, code: &str) -> Vec<Value> {
         }
 
         // 7b. Bound attributes inside tags (:prop="...")
-        if in_tag && b == b':' && rest[1..].chars().next().is_some_and(|c| c.is_ascii_alphabetic() || c == '_') {
+        if in_tag
+            && b == b':'
+            && rest[1..]
+                .chars()
+                .next()
+                .is_some_and(|c| c.is_ascii_alphabetic() || c == '_')
+        {
             let mut end = 1;
             for (off, c) in rest[1..].char_indices() {
                 if c.is_ascii_alphanumeric() || c == '_' || c == '-' {
@@ -508,7 +524,10 @@ pub fn highlight_code(lang: &str, code: &str) -> Vec<Value> {
 
         // 8. Punctuation / operators vs whitespace/other
         let step = ch.len_utf8();
-        let kind = if matches!(ch, '=' | ':' | '(' | ')' | '{' | '}' | '[' | ']' | '+' | '-' | '*' | '/' | '!' | '&' | '|' | '.') {
+        let kind = if matches!(
+            ch,
+            '=' | ':' | '(' | ')' | '{' | '}' | '[' | ']' | '+' | '-' | '*' | '/' | '!' | '&' | '|' | '.'
+        ) {
             "op"
         } else {
             "t"
@@ -523,25 +542,101 @@ pub fn highlight_code(lang: &str, code: &str) -> Vec<Value> {
 fn is_keyword(w: &str) -> bool {
     matches!(
         w,
-        "fn" | "pub" | "use" | "mod" | "struct" | "enum" | "impl" | "trait" | "for" | "in" | "let"
-            | "mut" | "const" | "var" | "function" | "return" | "if" | "else" | "match" | "async"
-            | "await" | "type" | "from" | "as" | "true" | "false" | "null" | "None" | "Some"
-            | "Ok" | "Err" | "cargo" | "run" | "add" | "build" | "test" | "npm" | "npx" | "cd"
-            | "laravel" | "export" | "new" | "void"
+        "fn" | "pub"
+            | "use"
+            | "mod"
+            | "struct"
+            | "enum"
+            | "impl"
+            | "trait"
+            | "for"
+            | "in"
+            | "let"
+            | "mut"
+            | "const"
+            | "var"
+            | "function"
+            | "return"
+            | "if"
+            | "else"
+            | "match"
+            | "async"
+            | "await"
+            | "type"
+            | "from"
+            | "as"
+            | "true"
+            | "false"
+            | "null"
+            | "None"
+            | "Some"
+            | "Ok"
+            | "Err"
+            | "cargo"
+            | "run"
+            | "add"
+            | "build"
+            | "test"
+            | "npm"
+            | "npx"
+            | "cd"
+            | "laravel"
+            | "export"
+            | "new"
+            | "void"
     )
 }
 
 fn is_type_name(w: &str) -> bool {
     matches!(
         w,
-        "string" | "number" | "boolean" | "any" | "Record" | "Todo" | "Item" | "Row" | "Project"
-            | "RouteData" | "String" | "Vec" | "Option" | "Result" | "Arc" | "SaolaPage"
-            | "SaolaModule" | "SaolaServiceProvider" | "ContextRoutes" | "ContextSpec"
-            | "ContextTarget" | "FileLanguageStore" | "Request" | "Response" | "Application"
-            | "Params" | "Value" | "Theme" | "Scaffold" | "TopAppBar" | "NavBar" | "NavRail"
-            | "NavItem" | "ScrollView" | "Menu" | "MenuItem" | "IconButton" | "Icon" | "Button"
-            | "TodoItem" | "Card" | "DocsNav" | "Spans" | "CodeBlock"
-    ) || (w.len() >= 2 && w.chars().next().is_some_and(|c| c.is_ascii_uppercase()) && w.chars().any(|c| c.is_ascii_lowercase()))
+        "string"
+            | "number"
+            | "boolean"
+            | "any"
+            | "Record"
+            | "Todo"
+            | "Item"
+            | "Row"
+            | "Project"
+            | "RouteData"
+            | "String"
+            | "Vec"
+            | "Option"
+            | "Result"
+            | "Arc"
+            | "SaolaPage"
+            | "SaolaModule"
+            | "SaolaServiceProvider"
+            | "ContextRoutes"
+            | "ContextSpec"
+            | "ContextTarget"
+            | "FileLanguageStore"
+            | "Request"
+            | "Response"
+            | "Application"
+            | "Params"
+            | "Value"
+            | "Theme"
+            | "Scaffold"
+            | "TopAppBar"
+            | "NavBar"
+            | "NavRail"
+            | "NavItem"
+            | "ScrollView"
+            | "Menu"
+            | "MenuItem"
+            | "IconButton"
+            | "Icon"
+            | "Button"
+            | "TodoItem"
+            | "Card"
+            | "DocsNav"
+            | "Spans"
+            | "CodeBlock"
+    ) || (w.len() >= 2
+        && w.chars().next().is_some_and(|c| c.is_ascii_uppercase())
+        && w.chars().any(|c| c.is_ascii_lowercase()))
 }
 
 #[cfg(test)]
@@ -557,7 +652,10 @@ mod tests {
         let p = &blocks[0]["spans"];
         assert_eq!(p[1], json!({ "k": "b", "x": "bold" }));
         assert_eq!(p[3], json!({ "k": "c", "x": "code" }));
-        assert_eq!(p[5], json!({ "k": "a", "x": "next", "slug": "installation", "url": null }));
+        assert_eq!(
+            p[5],
+            json!({ "k": "a", "x": "next", "slug": "installation", "url": null })
+        );
         assert_eq!(p[7]["url"], "https://x.dev");
         assert_eq!(blocks[2]["items"][1][1], json!({ "k": "i", "x": "it" }));
         assert_eq!(blocks[3]["t"], "code");
@@ -565,7 +663,10 @@ mod tests {
         assert_eq!(blocks[3]["text"], "fn a() {}");
         assert_eq!(blocks[3]["lines"].as_array().unwrap().len(), 1);
         assert_eq!(blocks[4]["rows"][0][1][0], json!({ "k": "c", "x": "2" }));
-        assert_eq!(toc.iter().map(|h| h.id.as_str()).collect::<Vec<_>>(), ["first-step", "cargo-run"]);
+        assert_eq!(
+            toc.iter().map(|h| h.id.as_str()).collect::<Vec<_>>(),
+            ["first-step", "cargo-run"]
+        );
     }
 
     #[test]

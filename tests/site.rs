@@ -6,7 +6,10 @@ async fn home_renders_in_every_language(app: Application) {
         .await
         .assert_ok()
         .assert_see("One codebase. Every platform.");
-    app.get("/vi").await.assert_ok().assert_see("Một mã nguồn. Mọi nền tảng.");
+    app.get("/vi")
+        .await
+        .assert_ok()
+        .assert_see("Một mã nguồn. Mọi nền tảng.");
 }
 
 #[laravel::test]
@@ -32,7 +35,7 @@ async fn all_docs_pages_render_complete_content_in_both_languages(app: Applicati
     assert_eq!(slugs.len(), 35);
     for slug in slugs {
         for prefix in ["", "/vi"] {
-            let res = app.get(&format!("{prefix}/docs/{slug}")).await;
+            let res = app.get(format!("{prefix}/docs/{slug}")).await;
             res.assert_ok();
             let body = res.text();
             assert!(
@@ -64,7 +67,11 @@ async fn the_sitemap_lists_both_languages(app: Application) {
 
 #[laravel::test]
 async fn apps_get_the_site_settings_with_the_context(app: Application) {
-    app.get("/_saola/context/web").await.assert_ok().assert_see("\"rp\":\"\"").assert_see("\"locale\":\"en\"");
+    app.get("/_saola/context/web")
+        .await
+        .assert_ok()
+        .assert_see("\"rp\":\"\"")
+        .assert_see("\"locale\":\"en\"");
     app.get("/_saola/context/nope").await.assert_not_found();
 }
 
@@ -73,9 +80,19 @@ async fn all_ui_groups_render_in_both_languages(app: Application) {
     app.get("/ui").await.assert_redirect();
     app.get("/vi/ui").await.assert_redirect();
     app.get("/ui/nope").await.assert_not_found();
-    for slug in ["foundation", "layout", "actions", "inputs", "navigation", "data", "feedback", "overlays", "chat"] {
+    for slug in [
+        "foundation",
+        "layout",
+        "actions",
+        "inputs",
+        "navigation",
+        "data",
+        "feedback",
+        "overlays",
+        "chat",
+    ] {
         for prefix in ["", "/vi"] {
-            app.get(&format!("{prefix}/ui/{slug}")).await.assert_ok();
+            app.get(format!("{prefix}/ui/{slug}")).await.assert_ok();
         }
     }
 }
