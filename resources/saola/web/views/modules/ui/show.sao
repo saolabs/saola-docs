@@ -1,5 +1,3 @@
-@await
-
 @use __component__ + 'ui-nav' as UiNav
 @use __component__ + 'code-block' as CodeBlock
 @use __component__ + 'ui-demo' as UiDemo
@@ -12,6 +10,8 @@
     next: Record<string, any> | null = null,
     seo: Record<string, any> = {}
 }
+
+@await
 
 <template>
     @extends(__layout__ + 'site', { seo: seo, tab: 'ui', drawer: true })

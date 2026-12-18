@@ -1,5 +1,3 @@
-@await
-
 @use __component__ + 'spans' as Spans
 @use __component__ + 'docs-nav' as DocsNav
 @use __component__ + 'code-block' as CodeBlock
@@ -13,6 +11,8 @@
     next: Record<string, any> | null = null,
     seo: Record<string, any> = {}
 }
+
+@await
 
 <template>
     @extends(__layout__ + 'site', { seo: seo, tab: page.slug === 'native' ? 'native' : 'docs', drawer: true })

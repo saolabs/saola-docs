@@ -11,11 +11,10 @@ All view declarations in `.sao` files belong at the **top of the file**, outside
 
 Place declaration groups in this order, separated by a blank line:
 
-1. **View-level directives** (very top): `@await`, `@cache(...)`
-2. **Imports & components**: `@import`, `@use`
-3. **Inputs**: `@props`
-4. **Reactive state**: `@state`, `@computed`
-5. **Constants & assets**: `@const`, `@let`, `@asset`
+1. **Child views**: `@use`
+2. **JS/TS modules**: `@import`
+3. **Declarations**: `@props`, then `@state`/`@computed`, then `@const`/`@let`/`@asset`
+4. **View-level directives**: `@await`, `@useAuth`, `@cache(...)`
 
 ## Imports and child views
 
@@ -67,7 +66,7 @@ Single-prop form (`@prop`, parentheses optional):
 
 ## View-level directives (`@await`, `@cache`)
 
-Place `@await` on the very first line of a page that receives async data from a handler or needs `SaolaPageData` loading on native targets.
+Place `@await` after the declarations on a page that receives async data from a handler or needs `SaolaPageData` loading on native targets.
 
 ### Next steps
 

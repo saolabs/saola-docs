@@ -11,11 +11,10 @@ Toàn bộ khai báo của một view `.sao` nằm ở **đầu file, ngoài `<s
 
 Đặt các nhóm theo thứ tự sau, cách nhau bởi một dòng trống:
 
-1. **Chỉ thị cấp view** (trên cùng): `@await`, `@cache(...)`
-2. **Nạp module & view con**: `@import`, `@use`
-3. **Dữ liệu đầu vào**: `@props`
-4. **Trạng thái phản ứng**: `@state`, `@computed`
-5. **Hằng và tài nguyên**: `@const`, `@let`, `@asset`
+1. **View con**: `@use`
+2. **Module JS/TS**: `@import`
+3. **Khai báo**: `@props`, rồi `@state`/`@computed`, rồi `@const`/`@let`/`@asset`
+4. **Chỉ thị cấp view**: `@await`, `@useAuth`, `@cache(...)`
 
 ## Nạp JS/TS và view con
 
@@ -67,7 +66,7 @@ Dạng một prop (`@prop`, có thể bỏ ngoặc):
 
 ## Chỉ thị cấp view (`@await`, `@cache`)
 
-Đặt `@await` ở dòng đầu tiên của trang cần chờ dữ liệu từ handler Rust hoặc nạp `SaolaPageData` trên app native.
+Đặt `@await` sau các khai báo ở trang cần chờ dữ liệu từ handler Rust hoặc nạp `SaolaPageData` trên app native.
 
 ### Bước tiếp theo
 

@@ -10,8 +10,6 @@ A `.sao` file is a single-file view compiled once for server rendering, browser 
 ## Anatomy of a `.sao` view
 
 ```sao
-@await
-
 @use saolaui::{ Theme, Button }
 @use __component__ + 'todo-item' as TodoItem
 
@@ -20,6 +18,8 @@ A `.sao` file is a single-file view compiled once for server rendering, browser 
 @state items: Todo[] = initialItems
 @state draft: string = ''
 @computed remaining: number = items.filter((t) => !t.done).length
+
+@await
 
 <script setup lang="ts">
 function add(): void {
@@ -49,7 +49,7 @@ function add(): void {
 
 ## Rules of structure
 
-1. **Declarations sit at the top**, outside `<script>` and `<template>`: `@import`, `@use`, `@props`, `@state`, `@computed`, `@const`, `@let`, `@asset`.
+1. **Declarations sit at the top**, outside `<script>` and `<template>`: `@use`, `@import`, `@props`, `@state`, `@computed`, `@const`, `@let`, `@asset`, then `@await`, `@useAuth`.
 2. **`<script setup>` contains functions and lifecycle hooks only** (no `import` statements and no variable declarations). If your view needs no custom functions, omit `<script setup>` entirely.
 3. **`<template>` contains the markup** rendered across all targets.
 4. **Never write `@viewtype`**: the compiler infers whether a file is a layout (extended via `@extends`), a page (returned by a route handler), or a component (imported via `@use`).

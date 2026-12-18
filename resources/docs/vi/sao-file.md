@@ -10,8 +10,6 @@ Mỗi tệp `.sao` mô tả một màn hình hoặc thành phần giao diện du
 ## Cấu trúc tổng thể của một tệp `.sao`
 
 ```sao
-@await
-
 @use saolaui::{ Theme, Button }
 @use __component__ + 'todo-item' as TodoItem
 
@@ -20,6 +18,8 @@ Mỗi tệp `.sao` mô tả một màn hình hoặc thành phần giao diện du
 @state items: Todo[] = initialItems
 @state draft: string = ''
 @computed remaining: number = items.filter((t) => !t.done).length
+
+@await
 
 <script setup lang="ts">
 function add(): void {
@@ -49,7 +49,7 @@ function add(): void {
 
 ## Quy tắc tổ chức tệp
 
-1. **Mọi khai báo đặt ở đầu file**, bên ngoài `<script>` và `<template>`: `@import`, `@use`, `@props`, `@state`, `@computed`, `@const`, `@let`, `@asset`.
+1. **Mọi khai báo đặt ở đầu file**, bên ngoài `<script>` và `<template>`: `@use`, `@import`, `@props`, `@state`, `@computed`, `@const`, `@let`, `@asset`, rồi `@await`, `@useAuth`.
 2. **`<script setup>` chỉ chứa hàm và lifecycle**, không viết `import` hay khai báo biến ở đây. Nếu view không cần hàm riêng thì bỏ hẳn khối `<script setup>`.
 3. **`<template>` chứa phần markup** dùng chung cho mọi nền tảng.
 4. **Không viết `@viewtype`**: compiler tự suy ra vai trò của view (layout nếu được `@extends`, page nếu handler gọi thẳng, component nếu được view khác gọi).

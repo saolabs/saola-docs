@@ -48,7 +48,7 @@ Các section này điền trực tiếp vào `{% block section__meta_title %}`, 
 
 ## `@await` và `SaolaPageData`
 
-Đặt `@await` trên dòng đầu tiên của trang nhận dữ liệu từ handler Rust. Khi điều hướng SPA trên web, `@saolabs/client` đợi JSON envelope trước khi gắn view mới. Trên SwiftUI và Jetpack Compose, `SaolaPageData` vẽ ngay bằng giá trị mặc định của `@props` rồi tự cập nhật ngay khi `GET <apiUrl><route.path>` trả về.
+Đặt `@await` sau các khai báo của trang nhận dữ liệu từ handler Rust. Khi điều hướng SPA trên web, `@saolabs/client` đợi JSON envelope trước khi gắn view mới. Trên SwiftUI và Jetpack Compose, `SaolaPageData` vẽ ngay bằng giá trị mặc định của `@props` rồi tự cập nhật ngay khi `GET <apiUrl><route.path>` trả về.
 
 ### Bước tiếp theo
 
