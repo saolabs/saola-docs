@@ -1,0 +1,7 @@
+@prop spans: any[] = []
+
+<template>
+    {{-- One line on purpose: a line break between the spans would print a space before every period.
+         One <span> root: native apps draw the whole run as a single line-wrapped text. --}}
+    <span class="spans">@foreach(spans as s)<strong #if="s.k === 'b'" class="sp-b">{{ s.x }}</strong><em #elseif="s.k === 'i'" class="sp-i">{{ s.x }}</em><code #elseif="s.k === 'c'" class="sp-c">{{ s.x }}</code><a #elseif="s.k === 'a' && s.slug" class="sp-a" href="{{ href(__site.rp + 'docs.show', { slug: s.slug }) }}">{{ s.x }}</a><a #elseif="s.k === 'a'" class="sp-a" data-nav="false" href="{{ s.url }}">{{ s.x }}</a><span #else>{{ s.x }}</span>@endforeach</span>
+</template>

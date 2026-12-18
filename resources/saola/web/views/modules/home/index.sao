@@ -1,0 +1,426 @@
+@await
+
+@use saolaui::{ Image, Surface, Text, Row, Stack, Button, Chip, Badge, Switch, Slider, Segment, SegmentItem, ProgressBar, ListItem, Rating }
+
+@props {
+    start: string = '',
+    heroImage: string = '',
+    uiGroups: any[] = [],
+    seo: Record<string, any> = {}
+}
+
+@state demoChip: boolean = true
+@state demoSwitch: boolean = true
+@state demoSeg: number = 0
+@state demoSlider: number = 72
+
+<template>
+    @extends(__layout__ + 'site', { seo: seo, tab: 'home', drawer: false })
+    @section('meta:title', trans('web.name') + ' — ' + trans('web.tagline'))
+    @section('meta:description', trans('web.description'))
+    @section('meta:canonical', seo.canonical)
+    @block('content')
+        {{-- 1. Hero --}}
+        <section class="hero">
+            <div class="hero-inner">
+                <div class="hero-copy">
+                    <p class="hero-eyebrow">{{ trans('web.home.eyebrow') }}</p>
+                    <h1 class="hero-title">{{ trans('web.tagline') }}</h1>
+                    <p class="hero-lead">{{ trans('web.description') }}</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-solid" href="{{ href(__site.rp + 'docs.show', { slug: 'installation' }) }}">{{ trans('web.home.cta_start') }}</a>
+                        <a class="btn btn-line" href="{{ href(__site.rp + 'ui.show', { group: 'foundation' }) }}">{{ trans('web.home.cta_ui') }}</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-art">
+                        <Image :src="heroImage" :alt="trans('web.home.hero_img_alt')" fit="contain" :ratio="1.333" shape="lg" />
+                    </div>
+                    <div class="runs">
+                        <span class="runs-label">{{ trans('web.home.runs_on') }}</span>
+                        <div class="runs-list">
+                            <span class="runs-item">{{ trans('web.home.platforms.web') }}</span>
+                            <span class="runs-item">{{ trans('web.home.platforms.windows') }}</span>
+                            <span class="runs-item">{{ trans('web.home.platforms.linux') }}</span>
+                            <span class="runs-item">{{ trans('web.home.platforms.macos') }}</span>
+                            <span class="runs-item">{{ trans('web.home.platforms.ios') }}</span>
+                            <span class="runs-item">{{ trans('web.home.platforms.android') }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {{-- 2. Why Saola (4 key advantages) --}}
+        <section class="band">
+            <div class="band-inner">
+                <div class="band-head">
+                    <p class="band-kicker">{{ trans('web.home.why_kicker') }}</p>
+                    <h2 class="band-title">{{ trans('web.home.why_title') }}</h2>
+                    <p class="band-sub">{{ trans('web.home.why_sub') }}</p>
+                </div>
+                <div class="why-grid">
+                    <div class="why-card">
+                        <span class="piece-kicker">{{ trans('web.home.w1_kicker') }}</span>
+                        <h3 class="piece-title">{{ trans('web.home.w1_title') }}</h3>
+                        <p class="piece-text">{{ trans('web.home.w1_text') }}</p>
+                    </div>
+                    <div class="why-card">
+                        <span class="piece-kicker">{{ trans('web.home.w2_kicker') }}</span>
+                        <h3 class="piece-title">{{ trans('web.home.w2_title') }}</h3>
+                        <p class="piece-text">{{ trans('web.home.w2_text') }}</p>
+                    </div>
+                    <div class="why-card">
+                        <span class="piece-kicker">{{ trans('web.home.w3_kicker') }}</span>
+                        <h3 class="piece-title">{{ trans('web.home.w3_title') }}</h3>
+                        <p class="piece-text">{{ trans('web.home.w3_text') }}</p>
+                    </div>
+                    <div class="why-card">
+                        <span class="piece-kicker">{{ trans('web.home.w4_kicker') }}</span>
+                        <h3 class="piece-title">{{ trans('web.home.w4_title') }}</h3>
+                        <p class="piece-text">{{ trans('web.home.w4_text') }}</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {{-- 3. Adaptive 4-platform Scaffold Showcase --}}
+        <section class="band band-surface">
+            <div class="band-inner">
+                <div class="band-head">
+                    <p class="band-kicker">{{ trans('web.home.showcase.kicker') }}</p>
+                    <h2 class="band-title">{{ trans('web.home.showcase.title') }}</h2>
+                    <p class="band-sub">{{ trans('web.home.showcase.sub') }}</p>
+                </div>
+
+                <div class="showcase-grid">
+                    {{-- 1. Web Browser --}}
+                    <div class="mock-wrap">
+                        <div class="mock-device" aria-hidden="true">
+                            <div class="mock-bar">
+                                <span class="mock-dots">
+                                    <span class="mock-dot mock-dot-r"></span>
+                                    <span class="mock-dot mock-dot-y"></span>
+                                    <span class="mock-dot mock-dot-g"></span>
+                                </span>
+                                <span class="mock-url">saola.dev/todos</span>
+                            </div>
+                            <div class="mock-topnav">
+                                <span class="mock-logo-dot"></span>
+                                <span class="mock-nav-title">{{ trans('web.home.showcase.app_title') }}</span>
+                                <span class="mock-lang-pill">{{ seo.language }}</span>
+                            </div>
+                            <div class="mock-body">
+                                <div class="mock-input-row">
+                                    <span class="mock-input">{{ trans('web.home.showcase.placeholder') }}</span>
+                                    <span class="mock-btn">{{ trans('web.home.showcase.btn_add') }}</span>
+                                </div>
+                                <div class="mock-item">
+                                    <span class="mock-check mock-check-on"></span>
+                                    <span class="mock-item-done">{{ trans('web.home.showcase.t1') }}</span>
+                                </div>
+                                <div class="mock-item">
+                                    <span class="mock-check"></span>
+                                    <span class="mock-item-txt">{{ trans('web.home.showcase.t2') }}</span>
+                                </div>
+                                <div class="mock-item">
+                                    <span class="mock-check"></span>
+                                    <span class="mock-item-txt">{{ trans('web.home.showcase.t3') }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mock-meta">
+                            <div class="mock-meta-head">
+                                <h3 class="mock-title">{{ trans('web.home.showcase.w_title') }}</h3>
+                                <span class="mock-badge">{{ trans('web.home.showcase.w_badge') }}</span>
+                            </div>
+                            <p class="mock-desc">{{ trans('web.home.showcase.w_desc') }}</p>
+                        </div>
+                    </div>
+
+                    {{-- 2. Desktop App --}}
+                    <div class="mock-wrap">
+                        <div class="mock-device" aria-hidden="true">
+                            <div class="mock-bar">
+                                <span class="mock-dots">
+                                    <span class="mock-dot mock-dot-r"></span>
+                                    <span class="mock-dot mock-dot-y"></span>
+                                    <span class="mock-dot mock-dot-g"></span>
+                                </span>
+                                <span class="mock-url">{{ trans('web.home.showcase.app_title') }}</span>
+                            </div>
+                            <div class="mock-desktop-body">
+                                <div class="mock-rail">
+                                    <span class="mock-rail-item mock-rail-on">{{ trans('web.home.showcase.nav_today') }}</span>
+                                    <span class="mock-rail-item">{{ trans('web.home.showcase.nav_all') }}</span>
+                                    <span class="mock-rail-item">{{ trans('web.home.showcase.nav_done') }}</span>
+                                </div>
+                                <div class="mock-desktop-main">
+                                    <div class="mock-input-row">
+                                        <span class="mock-input">{{ trans('web.home.showcase.placeholder') }}</span>
+                                        <span class="mock-btn">{{ trans('web.home.showcase.btn_add') }}</span>
+                                    </div>
+                                    <div class="mock-item">
+                                        <span class="mock-check mock-check-on"></span>
+                                        <span class="mock-item-done">{{ trans('web.home.showcase.t1') }}</span>
+                                    </div>
+                                    <div class="mock-item">
+                                        <span class="mock-check"></span>
+                                        <span class="mock-item-txt">{{ trans('web.home.showcase.t2') }}</span>
+                                    </div>
+                                    <div class="mock-item">
+                                        <span class="mock-check"></span>
+                                        <span class="mock-item-txt">{{ trans('web.home.showcase.t3') }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mock-meta">
+                            <div class="mock-meta-head">
+                                <h3 class="mock-title">{{ trans('web.home.showcase.d_title') }}</h3>
+                                <span class="mock-badge">{{ trans('web.home.showcase.d_badge') }}</span>
+                            </div>
+                            <p class="mock-desc">{{ trans('web.home.showcase.d_desc') }}</p>
+                        </div>
+                    </div>
+
+                    {{-- 3. iOS Native --}}
+                    <div class="mock-wrap">
+                        <div class="mock-phone" aria-hidden="true">
+                            <div class="mock-notch-row">
+                                <span class="mock-time">9:41</span>
+                                <span class="mock-notch"></span>
+                                <span class="mock-time">5G</span>
+                            </div>
+                            <div class="mock-appbar">
+                                <span class="mock-appbar-title">{{ trans('web.home.showcase.app_title') }}</span>
+                                <span class="mock-lang-pill">iOS</span>
+                            </div>
+                            <div class="mock-phone-body">
+                                <div class="mock-input-row">
+                                    <span class="mock-input">{{ trans('web.home.showcase.placeholder') }}</span>
+                                    <span class="mock-btn">+</span>
+                                </div>
+                                <div class="mock-item">
+                                    <span class="mock-check mock-check-on"></span>
+                                    <span class="mock-item-done">{{ trans('web.home.showcase.t1') }}</span>
+                                </div>
+                                <div class="mock-item">
+                                    <span class="mock-check"></span>
+                                    <span class="mock-item-txt">{{ trans('web.home.showcase.t2') }}</span>
+                                </div>
+                                <div class="mock-item">
+                                    <span class="mock-check"></span>
+                                    <span class="mock-item-txt">{{ trans('web.home.showcase.t3') }}</span>
+                                </div>
+                            </div>
+                            <div class="mock-tabs">
+                                <span class="mock-tab mock-tab-on">{{ trans('web.home.showcase.nav_today') }}</span>
+                                <span class="mock-tab">{{ trans('web.home.showcase.nav_all') }}</span>
+                            </div>
+                        </div>
+                        <div class="mock-meta">
+                            <div class="mock-meta-head">
+                                <h3 class="mock-title">{{ trans('web.home.showcase.i_title') }}</h3>
+                                <span class="mock-badge mock-badge-native">{{ trans('web.home.showcase.badge_native') }}</span>
+                            </div>
+                            <p class="mock-desc">{{ trans('web.home.showcase.i_desc') }}</p>
+                        </div>
+                    </div>
+
+                    {{-- 4. Android Native --}}
+                    <div class="mock-wrap">
+                        <div class="mock-phone" aria-hidden="true">
+                            <div class="mock-notch-row">
+                                <span class="mock-time">10:00</span>
+                                <span class="mock-cam-dot"></span>
+                                <span class="mock-time">LTE</span>
+                            </div>
+                            <div class="mock-appbar">
+                                <span class="mock-appbar-title">{{ trans('web.home.showcase.app_title') }}</span>
+                                <span class="mock-lang-pill">Compose</span>
+                            </div>
+                            <div class="mock-phone-body">
+                                <div class="mock-input-row">
+                                    <span class="mock-input">{{ trans('web.home.showcase.placeholder') }}</span>
+                                    <span class="mock-btn">+</span>
+                                </div>
+                                <div class="mock-item">
+                                    <span class="mock-check mock-check-on"></span>
+                                    <span class="mock-item-done">{{ trans('web.home.showcase.t1') }}</span>
+                                </div>
+                                <div class="mock-item">
+                                    <span class="mock-check"></span>
+                                    <span class="mock-item-txt">{{ trans('web.home.showcase.t2') }}</span>
+                                </div>
+                                <div class="mock-item">
+                                    <span class="mock-check"></span>
+                                    <span class="mock-item-txt">{{ trans('web.home.showcase.t3') }}</span>
+                                </div>
+                            </div>
+                            <div class="mock-tabs">
+                                <span class="mock-tab mock-tab-pill">{{ trans('web.home.showcase.nav_today') }}</span>
+                                <span class="mock-tab">{{ trans('web.home.showcase.nav_all') }}</span>
+                            </div>
+                        </div>
+                        <div class="mock-meta">
+                            <div class="mock-meta-head">
+                                <h3 class="mock-title">{{ trans('web.home.showcase.a_title') }}</h3>
+                                <span class="mock-badge mock-badge-native">{{ trans('web.home.showcase.badge_native') }}</span>
+                            </div>
+                            <p class="mock-desc">{{ trans('web.home.showcase.a_desc') }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {{-- 4. Built-in Saola UI Live Showcase --}}
+        <section class="band">
+            <div class="band-inner">
+                <div class="band-head-row">
+                    <div class="band-head-copy">
+                        <p class="band-kicker">{{ trans('web.home.ui_kicker') }}</p>
+                        <h2 class="band-title">{{ trans('web.home.ui_title') }}</h2>
+                        <p class="band-sub">{{ trans('web.home.ui_sub') }}</p>
+                    </div>
+                    <a class="btn btn-line" href="{{ href(__site.rp + 'ui.show', { group: 'foundation' }) }}">{{ trans('web.home.ui_cta') }}</a>
+                </div>
+
+                <div class="home-ui-grid">
+                    <Surface tone="surfaceContainerLow" shape="lg" :border="true" padding="lg">
+                        <Stack gap="md">
+                            <Text variant="labelMedium" color="primary" weight="bold">{{ trans('web.home.ui_demo_actions') }}</Text>
+                            <Row gap="sm" align="center">
+                                <Button variant="filled" icon="sparkles" size="sm">Filled</Button>
+                                <Button variant="tonal" size="sm">Tonal</Button>
+                                <Button variant="outlined" size="sm">Outlined</Button>
+                                <Badge label="v0.6" tone="primary" />
+                            </Row>
+                            <Row gap="sm" align="center">
+                                <Chip :label="trans('web.home.ui_chip_a')" :selected="demoChip" @click(setDemoChip(!demoChip)) />
+                                <Chip :label="trans('web.home.ui_chip_b')" :selected="!demoChip" @click(setDemoChip(!demoChip)) />
+                                <Rating value="4.9" count="128" />
+                            </Row>
+                        </Stack>
+                    </Surface>
+
+                    <Surface tone="surfaceContainerLow" shape="lg" :border="true" padding="lg">
+                        <Stack gap="md">
+                            <Text variant="labelMedium" color="primary" weight="bold">{{ trans('web.home.ui_demo_inputs') }}</Text>
+                            <Segment>
+                                <SegmentItem label="Web" :selected="demoSeg === 0" @click(setDemoSeg(0)) />
+                                <SegmentItem label="Desktop" :selected="demoSeg === 1" @click(setDemoSeg(1)) />
+                                <SegmentItem label="Native" :selected="demoSeg === 2" @click(setDemoSeg(2)) />
+                            </Segment>
+                            <Switch :checked="demoSwitch" :label="trans('web.home.ui_switch_label')" @change(setDemoSwitch(!demoSwitch)) />
+                            <Slider :value="demoSlider" :min="0" :max="100" :step="4" @change(setDemoSlider($event)) />
+                            <ProgressBar :value="demoSlider / 100" />
+                        </Stack>
+                    </Surface>
+                </div>
+
+                <div class="home-ui-list-preview">
+                    <Surface tone="surfaceContainerLow" shape="lg" :border="true" padding="none">
+                        <ListItem :headline="trans('web.home.ui_list_title')" :supporting="trans('web.home.ui_list_sub')" icon="check-circle">
+                            <Badge #slot="trailing" label="4/4 Ready" tone="primary" />
+                        </ListItem>
+                    </Surface>
+                </div>
+
+                <div class="home-ui-groups">
+                    <a #foreach="uiGroups as g" #key="g.slug" class="home-ui-group-card" href="{{ href(__site.rp + 'ui.show', { group: g.slug }) }}">
+                        <span class="home-ui-group-name">{{ g.title }}</span>
+                        <span class="ui-nav-count">{{ g.count }}</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        {{-- 5. Full-stack Architecture & Capabilities --}}
+        <section class="band band-surface">
+            <div class="band-inner">
+                <div class="band-head">
+                    <p class="band-kicker">{{ trans('web.home.stack_kicker') }}</p>
+                    <h2 class="band-title">{{ trans('web.home.stack_title') }}</h2>
+                    <p class="band-sub">{{ trans('web.home.stack_sub') }}</p>
+                </div>
+                <div class="stack-grid">
+                    <a class="stack-card" href="{{ href(__site.rp + 'docs.show', { slug: 'contexts' }) }}">
+                        <span class="piece-kicker">{{ trans('web.home.st1_badge') }}</span>
+                        <h3 class="piece-title">{{ trans('web.home.st1_title') }}</h3>
+                        <ul class="stack-list">
+                            <li class="stack-li">{{ trans('web.home.st1_f1') }}</li>
+                            <li class="stack-li">{{ trans('web.home.st1_f2') }}</li>
+                            <li class="stack-li">{{ trans('web.home.st1_f3') }}</li>
+                            <li class="stack-li">{{ trans('web.home.st1_f4') }}</li>
+                        </ul>
+                    </a>
+                    <a class="stack-card" href="{{ href(__site.rp + 'docs.show', { slug: 'client-overview' }) }}">
+                        <span class="piece-kicker">{{ trans('web.home.st2_badge') }}</span>
+                        <h3 class="piece-title">{{ trans('web.home.st2_title') }}</h3>
+                        <ul class="stack-list">
+                            <li class="stack-li">{{ trans('web.home.st2_f1') }}</li>
+                            <li class="stack-li">{{ trans('web.home.st2_f2') }}</li>
+                            <li class="stack-li">{{ trans('web.home.st2_f3') }}</li>
+                            <li class="stack-li">{{ trans('web.home.st2_f4') }}</li>
+                        </ul>
+                    </a>
+                    <a class="stack-card" href="{{ href(__site.rp + 'docs.show', { slug: 'native' }) }}">
+                        <span class="piece-kicker">{{ trans('web.home.st3_badge') }}</span>
+                        <h3 class="piece-title">{{ trans('web.home.st3_title') }}</h3>
+                        <ul class="stack-list">
+                            <li class="stack-li">{{ trans('web.home.st3_f1') }}</li>
+                            <li class="stack-li">{{ trans('web.home.st3_f2') }}</li>
+                            <li class="stack-li">{{ trans('web.home.st3_f3') }}</li>
+                            <li class="stack-li">{{ trans('web.home.st3_f4') }}</li>
+                        </ul>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        {{-- 6. 3-Step Quickstart + Final CTA --}}
+        <section class="band">
+            <div class="band-inner">
+                <div class="band-head">
+                    <h2 class="band-title">{{ trans('web.home.steps_title') }}</h2>
+                    <p class="band-sub">{{ trans('web.home.steps_sub') }}</p>
+                </div>
+                <ol class="steps">
+                    <li class="step">
+                        <span class="step-num">1</span>
+                        <h3 class="step-title">{{ trans('web.home.s1_title') }}</h3>
+                        <p class="step-text">{{ trans('web.home.s1_text') }}</p>
+                        <pre class="step-cmd">resources/saola/web/views/...</pre>
+                    </li>
+                    <li class="step">
+                        <span class="step-num">2</span>
+                        <h3 class="step-title">{{ trans('web.home.s2_title') }}</h3>
+                        <p class="step-text">{{ trans('web.home.s2_text') }}</p>
+                        <pre class="step-cmd">cargo run -- saola:build all</pre>
+                    </li>
+                    <li class="step">
+                        <span class="step-num">3</span>
+                        <h3 class="step-title">{{ trans('web.home.s3_title') }}</h3>
+                        <p class="step-text">{{ trans('web.home.s3_text') }}</p>
+                        <pre class="step-cmd">cargo run -- saola:build main:ios</pre>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="band-cta">
+            <div class="band-inner">
+                <div class="cta-box">
+                    <div class="cta-copy">
+                        <h2 class="cta-title">{{ trans('web.home.cta_band_title') }}</h2>
+                        <p class="cta-text">{{ trans('web.home.cta_band_text') }}</p>
+                    </div>
+                    <a class="btn btn-solid" href="{{ href(__site.rp + 'docs.show', { slug: 'installation' }) }}">{{ trans('web.home.cta_band_btn') }}</a>
+                </div>
+            </div>
+        </section>
+    @endblock
+    @block('drawer')@endblock
+</template>

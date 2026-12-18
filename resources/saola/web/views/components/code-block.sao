@@ -1,0 +1,22 @@
+@props {
+    lines: any[] = [],
+    text: string = ''
+}
+
+<template>
+    <div class="code-pre">
+        <div #foreach="lines as line" class="code-line">
+            @foreach(line as tk)
+                <span #if="tk.k === 'kw'" class="tok tok-kw">{{ tk.x }}</span>
+                <span #elseif="tk.k === 'tag'" class="tok tok-tag">{{ tk.x }}</span>
+                <span #elseif="tk.k === 'attr'" class="tok tok-attr">{{ tk.x }}</span>
+                <span #elseif="tk.k === 'str'" class="tok tok-str">{{ tk.x }}</span>
+                <span #elseif="tk.k === 'ty'" class="tok tok-ty">{{ tk.x }}</span>
+                <span #elseif="tk.k === 'num'" class="tok tok-num">{{ tk.x }}</span>
+                <span #elseif="tk.k === 'cm'" class="tok tok-cm">{{ tk.x }}</span>
+                <span #elseif="tk.k === 'op'" class="tok tok-op">{{ tk.x }}</span>
+                <span #else class="tok tok-t">{{ tk.x }}</span>
+            @endforeach
+        </div>
+    </div>
+</template>

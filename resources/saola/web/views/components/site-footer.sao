@@ -1,0 +1,27 @@
+@use saolaui::{ Menu, MenuItem, Icon }
+@prop seo: Record<string, any> = {}
+
+<template>
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="brand-mark"><Icon name="saola-mark" :size="18" :filled="true" :weight="0" color="inherit" /></span>
+                <span class="brand-name footer-wordmark"><span class="logo-sao">Sao</span><span class="logo-la">la</span></span>
+                <span class="footer-copy">{{ trans('web.footer.copyright') }}</span>
+            </div>
+            <div class="footer-right">
+                <div class="footer-links">
+                    <a class="footer-link" href="{{ href(__site.rp + 'docs.show', { slug: 'introduction' }) }}">{{ trans('web.nav.docs') }}</a>
+                    <a class="footer-link" href="{{ href(__site.rp + 'ui.show', { group: 'foundation' }) }}">{{ trans('web.nav.ui') }}</a>
+                    <a class="footer-link" href="{{ href(__site.rp + 'docs.show', { slug: 'native' }) }}">{{ trans('web.nav.native') }}</a>
+                    <a class="footer-link" data-nav="false" href="https://github.com/saolabs" rel="noopener">{{ trans('web.nav.github') }}</a>
+                </div>
+                <div class="footer-lang">
+                    <Menu :label="seo.language" caret="true" placement="top">
+                        <MenuItem #foreach="seo.alternates as alt" #key="alt.locale" :label="alt.name" :href="alt.url" :selected="alt.current" />
+                    </Menu>
+                </div>
+            </div>
+        </div>
+    </footer>
+</template>

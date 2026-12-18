@@ -1,0 +1,75 @@
+@use saolaui::{ Theme, Scaffold, NavBar, NavItem, TopAppBar, ScrollView, Menu, MenuItem, IconButton, Icon }
+@use __component__ + 'site-footer' as SiteFooter
+@props {
+    seo: Record<string, any> = {},
+    tab: string = 'home',
+    drawer: boolean = false
+}
+
+@state drawerOpen: boolean = false
+
+{{-- One shell for every screen: saola-ui's Scaffold shows the website header from 900px and an app's top bar + bottom tabs below it, on the web and in the apps alike. A page with `drawer: true` fills @block('drawer'): on narrow screens the ☰ button opens it as a side panel. --}}
+<template>
+    <Theme seed="#f04e00" mode="system" surface="neutral">
+        <Scaffold :skipLabel="trans('web.skip')" drawerOnly="true" :drawerOpen="drawerOpen" @drawerClose(setDrawerOpen(false))>
+            <ScrollView #slot="sidebar" fill="true">
+                @useBlock('drawer')
+                <div class="drawer-footer">
+                    <span class="drawer-lang-label">{{ trans('web.nav.language') }}</span>
+                    <Menu :label="seo.language" caret="true" placement="top">
+                        <MenuItem #foreach="seo.alternates as alt" #key="alt.locale" :label="alt.name" :href="alt.url" :selected="alt.current" />
+                    </Menu>
+                </div>
+            </ScrollView>
+            <header #slot="header" class="topbar">
+                <div class="topbar-inner">
+                    <div class="topbar-left">
+                        <a class="brand" href="{{ href(__site.rp + 'home') }}">
+                            <span class="brand-mark"><Icon name="saola-mark" :size="26" :filled="true" :weight="0" color="inherit" /></span>
+                            <span class="brand-name"><span class="logo-sao">Sao</span><span class="logo-la">la</span></span>
+                            <span class="brand-ver">v0.6</span>
+                        </a>
+                        <nav class="topnav" aria-label="{{ trans('web.nav.menu') }}">
+                            <a @class({ 'topnav-link': true, 'topnav-on': tab === 'home' }) href="{{ href(__site.rp + 'home') }}">{{ trans('web.nav.home') }}</a>
+                            <a @class({ 'topnav-link': true, 'topnav-on': tab === 'docs' }) href="{{ href(__site.rp + 'docs.show', { slug: 'introduction' }) }}">{{ trans('web.nav.docs') }}</a>
+                            <a @class({ 'topnav-link': true, 'topnav-on': tab === 'ui' }) href="{{ href(__site.rp + 'ui.show', { group: 'foundation' }) }}">{{ trans('web.nav.ui') }}</a>
+                            <a @class({ 'topnav-link': true, 'topnav-on': tab === 'native' }) href="{{ href(__site.rp + 'docs.show', { slug: 'native' }) }}">{{ trans('web.nav.native') }}</a>
+                        </nav>
+                    </div>
+                    <div class="topbar-right">
+                        <a class="topnav-link" data-nav="false" href="https://github.com/saolabs" rel="noopener">{{ trans('web.nav.github') }}</a>
+                    </div>
+                </div>
+            </header>
+            <TopAppBar #slot="topBar" :title="trans('web.name')">
+                <div #slot="leading" class="leading">
+                    @if(drawer)
+                        <IconButton icon="menu" :label="trans('web.docs.contents')" @click(setDrawerOpen(true)) />
+                    @else
+                        <a class="brand" href="{{ href(__site.rp + 'home') }}" aria-label="{{ trans('web.name') }}">
+                            <span class="brand-mark"><Icon name="saola-mark" :size="24" :filled="true" :weight="0" color="inherit" /></span>
+                        </a>
+                    @endif
+                </div>
+            </TopAppBar>
+            <NavBar #slot="bottomBar">
+                <NavItem icon="home" :label="trans('web.nav.home')" :active="tab === 'home'" :to="__site.rp + 'home'" />
+                <NavItem icon="book" :label="trans('web.nav.docs')" :active="tab === 'docs'" :to="__site.rp + 'docs.show'" :params="{ slug: 'introduction' }" />
+                <NavItem icon="sparkles" :label="trans('web.nav.ui')" :active="tab === 'ui'" :to="__site.rp + 'ui.show'" :params="{ group: 'foundation' }" />
+            </NavBar>
+            <ScrollView fill="true">
+                <div class="shell-frame">
+                    <div class="shell-split" @class({ 'shell-split-boxed': drawer })>
+                        <aside #if="drawer" class="shell-sidebar">
+                            @useBlock('sidebar')
+                        </aside>
+                        <main class="shell-main">
+                            @useBlock('content')
+                        </main>
+                    </div>
+                    <SiteFooter :seo="seo" />
+                </div>
+            </ScrollView>
+        </Scaffold>
+    </Theme>
+</template>

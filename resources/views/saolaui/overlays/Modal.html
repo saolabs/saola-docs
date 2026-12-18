@@ -1,0 +1,13 @@
+{% set open = open | default(false) %}{% set title = title | default('') %}{% set variant = variant | default('sheet') %}{% set suiLayoutStyle = suiLayoutStyle | default('') %}{% set suiHidden = suiHidden | default(false) %}{% set suiClass = suiClass | default('') %}{% set suiStyle = suiStyle | default('') %}<!--s:v:{{ __VIEW_ID__ }}-s--><!--s:r:{{ __VIEW_ID__ }}-r1-s-->{% if truthy(open) %}        <div class="{{ __VIEW_ID__ }}-r1k11 sui-overlay {{ 'sui-hidden' if truthy(suiHidden) else '' }} sui-overlay--{{ '' if (variant) is none else (variant) }} {{ '' if (suiClass) is none else (suiClass) }}"{% set __a = suiStyle %}{% if __a is not none and __a is not false %} style="{{ __a }}"{% endif %}>
+            <div class="{{ __VIEW_ID__ }}-r1k111 sui-overlay__scrim"></div>
+            <div class="{{ __VIEW_ID__ }}-r1k112 sui-modal" role="dialog" aria-modal="true"{% set __a = title %}{% if __a is not none and __a is not false %} aria-label="{{ __a }}"{% endif %}{% set __a = suiLayoutStyle %}{% if __a is not none and __a is not false %} style="{{ __a }}"{% endif %}>
+                <!--s:r:{{ __VIEW_ID__ }}-r1k112r1-s-->{% if (variant == 'sheet') %}                    <span class="{{ __VIEW_ID__ }}-r1k112r1k11 sui-modal__handle"></span>
+                {% endif %}<!--s:r:{{ __VIEW_ID__ }}-r1k112r1-e-->                <!--s:r:{{ __VIEW_ID__ }}-r1k112r2-s-->{% if truthy(title) %}                    <div class="{{ __VIEW_ID__ }}-r1k112r2k11 sui-modal__head">
+                        <span class="{{ __VIEW_ID__ }}-r1k112r2k111 sui-modal__title"><!--s:o:{{ __VIEW_ID__ }}-r1k112r2k111o1-s-->{{ '' if (title) is none else (title) }}<!--s:o:{{ __VIEW_ID__ }}-r1k112r2k111o1-e--></span>
+                        <button class="{{ __VIEW_ID__ }}-r1k112r2k112 sui-modal__close" type="button" aria-label="Đóng">
+<!--s:c:{{ __VIEW_ID__ }}-r1k112r2k112c1-s-->{% with name='close', size=24, __VIEW_ID__=__VIEW_ID__ ~ '-r1k112r2k112c1' %}{% include 'saolaui.foundation.Icon' %}{% endwith %}<!--s:c:{{ __VIEW_ID__ }}-r1k112r2k112c1-e--></button>
+                    </div>
+                {% endif %}<!--s:r:{{ __VIEW_ID__ }}-r1k112r2-e-->                <div class="{{ __VIEW_ID__ }}-r1k1121 sui-modal__body">{{ __ONE_CHILDREN_CONTENT__ | default('') | safe }}</div>
+            </div>
+        </div>
+    {% endif %}<!--s:r:{{ __VIEW_ID__ }}-r1-e--><!--s:v:{{ __VIEW_ID__ }}-e-->

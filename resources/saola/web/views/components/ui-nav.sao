@@ -1,0 +1,37 @@
+@use saolaui::{ SearchField }
+
+@props {
+    groups: any[] = [],
+    searchItems: any[] = [],
+    current: string = '',
+    inDrawer: boolean = false
+}
+
+@state query: string = ''
+
+<template>
+    <nav class="docs-nav" aria-label="{{ trans('web.ui.groups_title') }}">
+        <div class="nav-search">
+            <SearchField :placeholder="trans('web.ui.search_placeholder')" @input(setQuery($event)) />
+        </div>
+        <div #if="query.trim() !== ''" class="nav-results">
+            @foreach(searchItems as item)
+                <a #if="item.haystack.includes(query.trim().toLowerCase())" href="{{ href(__site.rp + 'ui.show', { group: item.groupSlug }) + '#' + item.id }}" class="nav-result-link">
+                    <span class="nav-result-title">{{ item.name }}</span>
+                    <span class="nav-result-meta">{{ item.groupTitle }}</span>
+                </a>
+            @endforeach
+        </div>
+        <div #else class="nav-groups">
+            <div class="group">
+                <a #foreach="groups as g" #key="g.slug" href="{{ href(__site.rp + 'ui.show', { group: g.slug }) }}" class="nav-link ui-nav-row" @class({ 'nav-link-drawer': inDrawer, 'nav-on': g.slug === current }) aria-current="{{ g.slug === current ? 'page' : 'false' }}">
+                    <span class="ui-nav-label">{{ g.title }}</span>
+                    <span class="ui-nav-count">{{ g.count }}</span>
+                </a>
+            </div>
+            <div class="ui-docs-shortcut">
+                <a class="ui-docs-link" href="{{ href(__site.rp + 'docs.show', { slug: 'saola-ui' }) }}">{{ trans('web.ui.docs_link') }}</a>
+            </div>
+        </div>
+    </nav>
+</template>

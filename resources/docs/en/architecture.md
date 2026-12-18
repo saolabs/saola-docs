@@ -1,0 +1,80 @@
+---
+title: Architecture & Cross-Platform Contract
+description: How Laravel for Rust, .sao, Saola UI, @saolabs/client, and saola-native work together under one invariant behavioral contract.
+---
+
+# Architecture & Cross-Platform Contract
+
+Saola is designed so one application codebase compiles into SEO-ready server-rendered HTML, hydrated browser SPAs, packaged desktop apps (Tauri / Electron), and true native apps (SwiftUI, Jetpack Compose, and native desktop Rust) — without maintaining separate UI or routing implementations.
+
+Rather than mechanically porting JavaScript semantics to Swift or Kotlin, every runtime implements the **same behavioral contract** using the host OS's native idioms.
+
+## Ecosystem building blocks
+
+| Package / Layer | Role | Targets |
+|---|---|---|
+| `laravel-rust` + `saola-kit` | Backend HTTP framework, `SaolaServiceProvider`, `ContextRegistry`, `ModuleRegistry`, MiniJinja SSR, `TokenStore`, CLI (`saola:*`) | Server (`x86_64` / `arm64`) & build orchestrator |
+| `saola-compiler` (`rust-saoc`) | Compiles `.sao` + CSS + TypeScript into MiniJinja, browser JS, SwiftUI, Jetpack Compose, and native Rust | Compile time |
+| `saola-ui` | One JSON spec compiled to 4 implementations (`Scaffold`, `Theme`, `Menu`, `NavBar`, `TopAppBar`, `Icon`, …) | Web, SwiftUI, Compose, Rust desktop |
+| `@saolabs/client` | Browser SPA runtime: SSR hydration, marker claiming, reactive signals, router, `HttpService`, `BearerAuthClient` | Web SSR+SPA, Tauri, Electron |
+| `saola-native` | Native Swift (`SaolaNative`) and Kotlin (`dev.saola.saolanative`) runtime: Keychain/Keystore, `SaolaRouter`, `SaolaHttp`, `SaolaAppState` | iOS, macOS, Android |
+
+## Dual compilation pipeline
+
+Every screen starts as `resources/saola/{context}/views/modules/<module>/<view>.sao` and bifurcates at compile time:
+
+```text
+                resources/saola/{ctx}/views/**/*.sao + app.css + *.ts
+                                         │
+                          rust-saoc / saola:build
+              ┌──────────────────────────┴──────────────────────────┐
+              ▼                                                     ▼
+   Web & Packaged Branch                                   True Native Branch
+  ├─ MiniJinja (.jinja) ──► Server SSR HTML               ├─ SwiftUI (.swift) ──► iOS / macOS app
+  ├─ ESM JS + CSS       ──► Browser Hydration / SPA       ├─ Compose (.kt)    ──► Android APK / AAB
+  └─ sao-dist           ──► Tauri / Electron (Bearer)     └─ Rust views (.rs) ──► Desktop binary
+```
+
+## Seven cross-platform invariants
+
+All three UI runtimes (`@saolabs/client`, SwiftUI `SaolaNative`, and Compose `SaolaNative`) enforce seven identical rules:
+
+1. **Boot & Restore (`Boot & Restore`)**:
+   - Register the generated route table (`SaolaRoutes.register`), `apiURL`, and initial route (`SaolaGenerated.boot()` / `App.start()`).
+   - `Auth.restore()` reads the token pair from OS secure storage (Keychain on Apple, Keystore on Android, SafeStorage on Tauri/Electron). If the access token is within `30s` of expiry, it rotates via `/api/auth/refresh` first; on `401` it retries once, and if refresh fails it clears tokens and returns to `guest`.
+2. **Wire Protocol & Envelope**:
+   - Requests to Saola send `Accept: application/json`, `X-Saola-Client: 2`, `X-Sao-Response: json`, plus `Accept-Language` and `X-Saola-Language`.
+   - Pages return a standard envelope `{ data, view?, auth?, i18n? }` (flagged by `X-Saola-Envelope: 1`).
+   - **Session race guard (`auth.revision`)**: each request snapshots `auth.revision` before dispatch and only runs `auth.sync(response.auth)` if it came from `apiURL` (or same-origin web) and `auth.revision` did not change mid-flight.
+3. **Router & Guards**:
+   - Named route resolution via `href(name, params)` (`SaolaRoutes.href`) with `{param}` and optional `{param?}` segments.
+   - `navigate()` and `replace()` accept either a route name + `params` or a path `/users/42?tab=posts#bio`.
+   - `beforeEach` / `afterEach` and `addNavigationGuard` work identically across Web History/Hash and native stacks.
+4. **Global Reactivity**:
+   - Web uses `ReactiveDependency` (`trackDependency` signals).
+   - SwiftUI injects `@ObservedObject private var __app = SaolaAppState.shared` whenever a view reads auth, i18n, or store state.
+   - Jetpack Compose reads Snapshot `mutableIntStateOf` counters (`authRevision`, `localeRevision`, `storeRevision`) inside getters so UI recomposes automatically.
+5. **Three-tier Storage Separation**:
+   - **Secrets (`SaolaAuth.store`)**: Keychain (`AfterFirstUnlockThisDeviceOnly`) / Android Keystore AES-GCM / Tauri keychain. Never written to `localStorage`, `UserDefaults`, plain `SharedPreferences`, or SSR HTML.
+   - **Persistent (`App.Storage`)**: JSON key-value store (`localStorage` / `UserDefaults` / `SharedPreferences`) with per-key TTL in **seconds**, events, and backup/restore.
+   - **In-memory (`App.Store`)**: reactive session RAM store with lazy TTL in **minutes**, `onExpire` hooks, and batched `subscribe`.
+6. **I18n Header Sync**:
+   - Catalogs, fallback order, `:key`/`:KEY`/`:Key` single-pass interpolation, and CLDR pluralization are verified against shared golden vectors (`spec/vectors/i18n.json`).
+   - Changing locale updates `Accept-Language` and `X-Saola-Language` headers immediately and triggers UI re-rendering.
+7. **Lifecycle & Live Streams (SSE)**:
+   - `mounted()` runs via `ViewController.mounted` (Web), `.task` (SwiftUI), and `LaunchedEffect(Unit)` (Compose).
+   - `unmounted()` runs via `destroy()`, `.onDisappear`, and `DisposableEffect.onDispose`.
+   - `App.API.getHttpService().listen(url, fn)` closes streams when backgrounded and reconnects with exponential backoff (`1s → 15s`) + Bearer auth on foreground.
+
+## User-owned vs compiler-owned files
+
+| Directory / File | Ownership | Safe to edit manually? |
+|---|---|---|
+| `resources/saola/{ctx}/views/**/*.sao`, `app/`, `assets/css/` | Your source code | Yes |
+| `src/modules/**`, `src/saola.rs`, `sao.config.json` | Your backend & config | Yes |
+| `platforms/apple/Info.plist`, `SaolaNativeApp.swift`, Gradle files, `tauri.conf.json` | Scaffolded once by `saola:platform:init` | Yes (never overwritten without `--force`) |
+| `platforms/web/generated/**`, `platforms/apple/generated/*.swift`, `platforms/android/generated/*.kt` | Compiler output (`rust-saoc`) | **No** — regenerated on every build |
+
+### Next steps
+
+See how folders and Rust modules fit together in [Project Structure](project-structure) and [Modular Architecture](modular).

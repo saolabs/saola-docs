@@ -1,0 +1,5 @@
+{% set suiLayoutStyle = suiLayoutStyle | default('') %}{% set suiHidden = suiHidden | default(false) %}{% set suiClass = suiClass | default('') %}{% set suiStyle = suiStyle | default('') %}<!--s:v:{{ __VIEW_ID__ }}-s--><nav class="{{ __VIEW_ID__ }}-e1 sui-nav-rail {{ 'sui-hidden' if truthy(suiHidden) else '' }} {{ '' if (suiClass) is none else (suiClass) }}"{% set __a = (suiLayoutStyle + suiStyle) %}{% if __a is not none and __a is not false %} style="{{ __a }}"{% endif %}>
+        <!--s:r:{{ __VIEW_ID__ }}-e1r1-s-->{% if truthy(__SLOT_header__) %}            <div class="{{ __VIEW_ID__ }}-e1r1k11 sui-nav-rail__header">{{ __SLOT_header__ | default('') | safe }}</div>
+        {% endif %}<!--s:r:{{ __VIEW_ID__ }}-e1r1-e-->        <div class="{{ __VIEW_ID__ }}-e11 sui-nav-rail__items">{{ __ONE_CHILDREN_CONTENT__ | default('') | safe }}</div>
+        <!--s:r:{{ __VIEW_ID__ }}-e1r2-s-->{% if truthy(__SLOT_footer__) %}            <div class="{{ __VIEW_ID__ }}-e1r2k11 sui-nav-rail__footer">{{ __SLOT_footer__ | default('') | safe }}</div>
+        {% endif %}<!--s:r:{{ __VIEW_ID__ }}-e1r2-e-->    </nav><!--s:v:{{ __VIEW_ID__ }}-e-->

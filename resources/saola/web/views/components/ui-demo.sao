@@ -1,0 +1,329 @@
+@use saolaui::{ Theme, Surface, Text, Strong, Em, Icon, Image, Avatar, ScrollView, Box, Row, Stack, Grid, Card, Accordion, Carousel, Divider, Spacer, Button, IconButton, Fab, Chip, Link, TextField, SearchField, Checkbox, Radio, Switch, Slider, Select, SelectOption, Segment, SegmentItem, DatePicker, TopAppBar, NavBar, NavItem, Breadcrumbs, Breadcrumb, ListItem, SectionHeader, Badge, Cover, Rating, ReorderList, ReorderItem, SwipeItem, SwipeAction, Spinner, ProgressBar, Skeleton, Menu, MenuItem, Modal, Alert, Toast, Loading, Message, Composer }
+
+@prop name: string = ''
+
+@state chipOn: boolean = true
+@state checked: boolean = true
+@state switched: boolean = true
+@state radioIdx: number = 0
+@state segIdx: number = 0
+@state sliderVal: number = 64
+@state textVal: string = 'Saola UI'
+@state accOpen: boolean = true
+@state modalOpen: boolean = false
+@state alertOpen: boolean = false
+@state toastOpen: boolean = false
+@state loadingOpen: boolean = false
+@state demoTab: number = 0
+
+<template>
+    <div class="ui-demo-wrap">
+        @if(name === 'Theme')
+            <Theme seed="#f04e00" mode="light" surface="neutral">
+                <Surface tone="surfaceContainerLow" shape="md" :border="true" padding="md">
+                    <Row gap="md" align="center" justify="between">
+                        <Text weight="semibold">Seed: #f04e00 · Surface: neutral</Text>
+                        <Button variant="filled" size="sm">Themed Action</Button>
+                    </Row>
+                </Surface>
+            </Theme>
+        @elseif(name === 'Surface')
+            <Surface tone="surfaceContainerLow" shape="lg" :border="true" padding="md">
+                <Text variant="titleMedium" weight="semibold">System status: Operational</Text>
+            </Surface>
+        @elseif(name === 'Text')
+            <Stack gap="xs">
+                <Text variant="titleLarge" weight="bold" color="primary">One view. Every screen.</Text>
+                <Text variant="bodyMedium" color="onSurfaceVariant">Consistent typography across Web, SwiftUI, and Compose.</Text>
+            </Stack>
+        @elseif(name === 'Strong')
+            <Text>Compiled directly with <Strong>rust-saoc</Strong>.</Text>
+        @elseif(name === 'Em')
+            <Text>Runs cleanly with <Em>zero WebView</Em> overhead.</Text>
+        @elseif(name === 'Icon')
+            <Row gap="md" align="center">
+                <Icon name="saola-mark" :size="24" :filled="true" :weight="0" color="primary" />
+                <Icon name="home" :size="22" color="onSurface" />
+                <Icon name="book" :size="22" color="onSurfaceVariant" />
+                <Icon name="sparkles" :size="22" color="primary" />
+                <Icon name="settings" :size="22" color="onSurface" />
+            </Row>
+        @elseif(name === 'Image')
+            <Row gap="md" align="center">
+                <div class="ui-img-box">
+                    <Image src="/favicon.svg" alt="Saola" :ratio="1" shape="md" fit="contain" />
+                </div>
+                <Text variant="bodySmall" color="onSurfaceVariant">Aspect ratio 1:1 · shape="md"</Text>
+            </Row>
+        @elseif(name === 'Avatar')
+            <Row gap="md" align="center">
+                <Avatar name="Saola Lab" :size="40" />
+                <Avatar name="An Nguyen" :size="40" />
+                <Avatar name="Rust Kit" :size="36" />
+            </Row>
+        @elseif(name === 'Scaffold')
+            <Surface shape="md" :border="true" padding="none">
+                <TopAppBar title="App Shell" size="small">
+                    <IconButton #slot="leading" icon="menu" label="Menu" />
+                    <IconButton #slot="trailing" icon="search" label="Search" />
+                </TopAppBar>
+                <Box padding="md">
+                    <Text variant="bodySmall" color="onSurfaceVariant">Adaptive shell: desktop header/rail above 900px, topBar + bottomBar below.</Text>
+                </Box>
+                <NavBar variant="standard">
+                    <NavItem icon="home" label="Home" :active="demoTab === 0" @click(setDemoTab(0)) />
+                    <NavItem icon="book" label="Docs" :active="demoTab === 1" @click(setDemoTab(1)) />
+                </NavBar>
+            </Surface>
+        @elseif(name === 'ScrollView')
+            <Surface shape="md" :border="true" padding="sm">
+                <div class="ui-scroll-preview">
+                    <ScrollView padding="sm" gap="xs">
+                        <Text variant="bodySmall">Scrollable item 1</Text>
+                        <Text variant="bodySmall">Scrollable item 2</Text>
+                        <Text variant="bodySmall">Scrollable item 3</Text>
+                        <Text variant="bodySmall">Scrollable item 4</Text>
+                    </ScrollView>
+                </div>
+            </Surface>
+        @elseif(name === 'Box')
+            <Box padding="md" shape="md" :border="true">
+                <Text>Contained Box content with padding="md" and 1px border.</Text>
+            </Box>
+        @elseif(name === 'Row')
+            <Surface tone="surfaceContainerLow" shape="md" :border="true" padding="md">
+                <Row gap="sm" align="center" justify="between">
+                    <Text weight="semibold">Build Status</Text>
+                    <Badge label="Ready" tone="primary" />
+                </Row>
+            </Surface>
+        @elseif(name === 'Stack')
+            <Surface tone="surfaceContainerLow" shape="md" :border="true" padding="md">
+                <Stack gap="xs">
+                    <Text variant="titleMedium" weight="semibold">Line one</Text>
+                    <Text color="onSurfaceVariant">Line two stacked vertically</Text>
+                </Stack>
+            </Surface>
+        @elseif(name === 'Grid')
+            <Grid :minItemWidth="180" gap="md">
+                <Card title="Web" subtitle="MiniJinja + Vite" variant="outlined" />
+                <Card title="Native" subtitle="SwiftUI & Compose" variant="filled" />
+            </Grid>
+        @elseif(name === 'Card')
+            <Card title="Native Target" subtitle="Zero WebView overhead" variant="outlined">
+                <Text variant="bodySmall" color="onSurfaceVariant">Compiled directly to SwiftUI and Jetpack Compose.</Text>
+            </Card>
+        @elseif(name === 'Accordion')
+            <Accordion title="Compiler output targets" :open="accOpen" @toggle(setAccOpen(!accOpen))>
+                <Text variant="bodySmall" color="onSurfaceVariant">MiniJinja SSR, Vite JS, SwiftUI, Jetpack Compose, and Desktop Rust.</Text>
+            </Accordion>
+        @elseif(name === 'Carousel')
+            <Carousel gap="sm" padding="none" :snap="true">
+                <Card title="Step 1" subtitle="Write .sao" variant="outlined" />
+                <Card title="Step 2" subtitle="saola:build" variant="outlined" />
+                <Card title="Step 3" subtitle="Ship everywhere" variant="outlined" />
+            </Carousel>
+        @elseif(name === 'Divider')
+            <Stack gap="sm">
+                <Text variant="bodySmall">Above divider</Text>
+                <Divider inset="none" :thickness="1" />
+                <Text variant="bodySmall">Below divider</Text>
+            </Stack>
+        @elseif(name === 'Spacer')
+            <Row gap="xs" align="center">
+                <Badge label="Left" tone="neutral" />
+                <Spacer size="lg" />
+                <Badge label="Right (+lg gap)" tone="primary" />
+            </Row>
+        @elseif(name === 'Button')
+            <Row gap="sm" align="center">
+                <Button variant="filled" icon="plus">Filled</Button>
+                <Button variant="tonal" icon="sparkles">Tonal</Button>
+                <Button variant="outlined">Outlined</Button>
+                <Button variant="text">Text</Button>
+                <Button variant="elevated">Elevated</Button>
+            </Row>
+        @elseif(name === 'IconButton')
+            <Row gap="sm" align="center">
+                <IconButton icon="settings" label="Settings" variant="standard" />
+                <IconButton icon="search" label="Search" variant="filled" />
+                <IconButton icon="plus" label="Add" variant="tonal" />
+                <IconButton icon="sparkles" label="Star" variant="outlined" />
+            </Row>
+        @elseif(name === 'Fab')
+            <Row gap="md" align="center">
+                <Fab icon="plus" label="New task" size="md" />
+                <Fab icon="sparkles" size="sm" />
+            </Row>
+        @elseif(name === 'Chip')
+            <Row gap="sm" align="center">
+                <Chip label="SwiftUI" icon="sparkles" :selected="chipOn" @click(setChipOn(!chipOn)) />
+                <Chip label="Compose" :selected="!chipOn" @click(setChipOn(!chipOn)) />
+            </Row>
+        @elseif(name === 'Link')
+            <Link to="web.ui.show" :params="{ group: 'actions' }" :disabled="true">Interactive named-route Link (preview)</Link>
+        @elseif(name === 'TextField')
+            <TextField label="Project Name" placeholder="Enter name" :value="textVal" @input(setTextVal($event)) />
+        @elseif(name === 'SearchField')
+            <SearchField placeholder="Search components..." />
+        @elseif(name === 'Checkbox')
+            <Checkbox :checked="checked" label="Accept MIT license" @change(setChecked(!checked)) />
+        @elseif(name === 'Radio')
+            <Row gap="md" align="center">
+                <Radio :checked="radioIdx === 0" label="SSR + Hydration" @select(setRadioIdx(0)) />
+                <Radio :checked="radioIdx === 1" label="Static Dist" @select(setRadioIdx(1)) />
+            </Row>
+        @elseif(name === 'Switch')
+            <Switch :checked="switched" label="Auto-sync language" @change(setSwitched(!switched)) />
+        @elseif(name === 'Slider')
+            <Slider :value="sliderVal" :min="0" :max="100" :step="4" @change(setSliderVal($event)) />
+        @elseif(name === 'Select & SelectOption')
+            <Select label="Target Engine">
+                <SelectOption value="swiftui" label="SwiftUI (iOS & macOS)" :selected="true" />
+                <SelectOption value="compose" label="Jetpack Compose (Android)" />
+                <SelectOption value="web" label="Web SSR + SPA" />
+            </Select>
+        @elseif(name === 'Segment & SegmentItem')
+            <Segment>
+                <SegmentItem label="Web" :selected="segIdx === 0" @click(setSegIdx(0)) />
+                <SegmentItem label="Desktop" :selected="segIdx === 1" @click(setSegIdx(1)) />
+                <SegmentItem label="Native" :selected="segIdx === 2" @click(setSegIdx(2)) />
+            </Segment>
+        @elseif(name === 'DatePicker')
+            <DatePicker mode="date" label="Release date" value="2026-12-20" />
+        @elseif(name === 'TopAppBar')
+            <Surface shape="md" :border="true" padding="none">
+                <TopAppBar title="Workspace" size="small">
+                    <IconButton #slot="leading" icon="menu" label="Menu" />
+                    <IconButton #slot="trailing" icon="search" label="Search" />
+                </TopAppBar>
+            </Surface>
+        @elseif(name === 'NavBar')
+            <Surface shape="md" :border="true" padding="none">
+                <NavBar variant="standard">
+                    <NavItem icon="home" label="Home" :active="demoTab === 0" @click(setDemoTab(0)) />
+                    <NavItem icon="sparkles" label="Saola UI" :active="demoTab === 1" @click(setDemoTab(1)) />
+                    <NavItem icon="book" label="Docs" :active="demoTab === 2" @click(setDemoTab(2)) />
+                </NavBar>
+            </Surface>
+        @elseif(name === 'NavRail')
+            <Surface shape="md" :border="true" padding="sm">
+                <Row gap="md" align="stretch">
+                    <Stack gap="sm">
+                        <NavItem icon="home" label="Home" :active="demoTab === 0" @click(setDemoTab(0)) />
+                        <NavItem icon="sparkles" label="UI" :active="demoTab === 1" @click(setDemoTab(1)) />
+                        <NavItem icon="book" label="Docs" :active="demoTab === 2" @click(setDemoTab(2)) />
+                    </Stack>
+                    <Box padding="md" :border="true" shape="sm" fill="true">
+                        <Text variant="bodySmall" color="onSurfaceVariant">Workspace main content alongside vertical rail.</Text>
+                    </Box>
+                </Row>
+            </Surface>
+        @elseif(name === 'NavItem')
+            <Row gap="md" align="center">
+                <NavItem icon="sparkles" label="Saola UI" :active="demoTab === 0" badge="61" @click(setDemoTab(0)) />
+                <NavItem icon="book" label="Docs" :active="demoTab === 1" @click(setDemoTab(1)) />
+            </Row>
+        @elseif(name === 'Breadcrumbs & Breadcrumb')
+            <Breadcrumbs>
+                <Breadcrumb label="Saola UI" />
+                <Breadcrumb label="Navigation" :current="true" />
+            </Breadcrumbs>
+        @elseif(name === 'ListItem')
+            <Surface shape="md" :border="true" padding="none">
+                <ListItem headline="iOS & macOS Build" supporting="Compiled cleanly with SwiftUI" icon="check-circle">
+                    <Badge #slot="trailing" label="Ready" tone="primary" />
+                </ListItem>
+            </Surface>
+        @elseif(name === 'SectionHeader')
+            <SectionHeader title="Recent Builds" subtitle="Last 24 hours" :chevron="true" />
+        @elseif(name === 'Badge')
+            <Row gap="sm" align="center">
+                <Badge label="v0.6" tone="primary" />
+                <Badge label="Beta" tone="neutral" />
+                <Badge label="Error" tone="error" />
+            </Row>
+        @elseif(name === 'Cover')
+            <Cover title="Saola Ecosystem" subtitle="Write once, ship native" color="#f04e00" :ratio="3.2" />
+        @elseif(name === 'Rating')
+            <Rating value="4.9" count="128" />
+        @elseif(name === 'ReorderList & ReorderItem')
+            <Surface shape="md" :border="true" padding="xs">
+                <ReorderList>
+                    <ReorderItem><ListItem headline="First target: Web SSR" icon="grip" /></ReorderItem>
+                    <ReorderItem><ListItem headline="Second target: SwiftUI" icon="grip" /></ReorderItem>
+                </ReorderList>
+            </Surface>
+        @elseif(name === 'SwipeItem & SwipeAction')
+            <Surface shape="md" :border="true" padding="none">
+                <SwipeItem>
+                    <ListItem headline="Draft release notes (swipe row)" supporting="Actions reveal on swipe" />
+                    <SwipeAction #slot="actions" label="Archive" icon="archive" tone="neutral" />
+                    <SwipeAction #slot="actions" label="Delete" icon="trash" tone="danger" />
+                </SwipeItem>
+            </Surface>
+        @elseif(name === 'Spinner')
+            <Row gap="md" align="center">
+                <Spinner :size="20" />
+                <Spinner :size="28" />
+            </Row>
+        @elseif(name === 'ProgressBar')
+            <Stack gap="sm">
+                <ProgressBar :value="0.68" />
+                <ProgressBar :indeterminate="true" />
+            </Stack>
+        @elseif(name === 'Skeleton')
+            <Row gap="sm" align="center">
+                <Skeleton shape="circle" />
+                <Stack fill="true" gap="xs">
+                    <Skeleton shape="text" />
+                    <Skeleton shape="rect" />
+                </Stack>
+            </Row>
+        @elseif(name === 'Menu & MenuItem')
+            <Menu label="Select Environment" :caret="true" placement="bottom">
+                <MenuItem label="Development" :selected="true" />
+                <MenuItem label="Staging" />
+                <MenuItem label="Production" />
+            </Menu>
+        @elseif(name === 'Modal')
+            <Stack gap="sm" align="start">
+                <Button variant="filled" @click(setModalOpen(true))>{{ trans('web.ui.open_modal') }}</Button>
+                <Modal :open="modalOpen" title="Saola UI Modal" variant="dialog" @close(setModalOpen(false))>
+                    <Stack gap="md">
+                        <Text>Compiled cleanly into a native dialog or bottom sheet.</Text>
+                        <Button variant="filled" @click(setModalOpen(false))>Close</Button>
+                    </Stack>
+                </Modal>
+            </Stack>
+        @elseif(name === 'Alert')
+            <Stack gap="sm" align="start">
+                <Button variant="outlined" @click(setAlertOpen(true))>{{ trans('web.ui.open_alert') }}</Button>
+                <Alert :open="alertOpen" title="Delete build cache?" message="Generated targets will be rebuilt." confirm="Delete" cancel="Cancel" :destructive="true" @confirm(setAlertOpen(false)) @cancel(setAlertOpen(false)) />
+            </Stack>
+        @elseif(name === 'Toast')
+            <Stack gap="sm" align="start">
+                <Button variant="tonal" @click(setToastOpen(true))>{{ trans('web.ui.show_toast') }}</Button>
+                <Toast :open="toastOpen" message="Copied snippet to clipboard" action="OK" @close(setToastOpen(false)) @action(setToastOpen(false)) />
+            </Stack>
+        @elseif(name === 'Loading')
+            <Stack gap="sm" align="start">
+                <Button variant="outlined" @click(setLoadingOpen(true))>Preview Loading Overlay</Button>
+                <Loading :open="loadingOpen" message="Packaging release..." :duration="1500" @close(setLoadingOpen(false)) />
+            </Stack>
+        @elseif(name === 'Message')
+            <Stack gap="sm">
+                <Message role="user" name="Developer">
+                    <Text>Build todos/index.sao for iOS and Android.</Text>
+                </Message>
+                <Message role="assistant" name="Saola CLI">
+                    <Text>Generated 6 SwiftUI views and 6 Compose screens.</Text>
+                </Message>
+            </Stack>
+        @elseif(name === 'Composer')
+            <Composer placeholder="Ask Saola docs..." :maxRows="3">
+                <IconButton #slot="leading" icon="paperclip" label="Attach" />
+            </Composer>
+        @endif
+    </div>
+</template>

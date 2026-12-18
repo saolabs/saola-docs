@@ -1,0 +1,33 @@
+@use saolaui::{ SearchField }
+
+@props {
+    nav: any[] = [],
+    searchItems: any[] = [],
+    current: string = '',
+    inDrawer: boolean = false
+}
+
+@state query: string = ''
+
+{{-- The docs table of contents & realtime search: left sidebar from 900px, drawer below it. --}}
+<template>
+    <nav class="docs-nav" aria-label="{{ trans('web.docs.contents') }}">
+        <div class="nav-search">
+            <SearchField :placeholder="trans('web.docs.search_placeholder')" @input(setQuery($event)) />
+        </div>
+        <div #if="query.trim() !== ''" class="nav-results">
+            @foreach(searchItems as item)
+                <a #if="item.haystack.includes(query.trim().toLowerCase())" href="{{ href(__site.rp + 'docs.show', { slug: item.slug }) }}" class="nav-result-link" @class({ 'nav-on': item.slug === current })>
+                    <span class="nav-result-title">{{ item.title }}</span>
+                    <span class="nav-result-meta">{{ trans('web.docs.sections.' + item.section) }}</span>
+                </a>
+            @endforeach
+        </div>
+        <div #else class="nav-groups">
+            <div #foreach="nav as group" #key="group.section" class="group">
+                <p class="group-title">{{ trans('web.docs.sections.' + group.section) }}</p>
+                <a #foreach="group.pages as item" #key="item.slug" href="{{ href(__site.rp + 'docs.show', { slug: item.slug }) }}" class="nav-link" @class({ 'nav-link-drawer': inDrawer, 'nav-on': item.slug === current }) aria-current="{{ item.slug === current ? 'page' : 'false' }}">{{ item.title }}</a>
+            </div>
+        </div>
+    </nav>
+</template>

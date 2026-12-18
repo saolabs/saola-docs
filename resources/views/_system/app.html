@@ -1,0 +1,36 @@
+{#- `_system.app`: the document every Saola page ends in. A page sets `@section('meta:title' | 'meta:description' | 'meta:canonical', …)`;
+    `seo.alternates` (page data) lists every language version for hreflang. -#}
+{%- set page_title %}{% block section__meta_title %}{{ saola_title | default("Saola", true) }}{% endblock %}{% endset -%}
+{%- set page_description %}{% block section__meta_description %}{% endblock %}{% endset -%}
+{%- set page_canonical %}{% block section__meta_canonical %}{% endblock %}{% endset -%}
+{%- set page_body %}{% block page %}{% endblock %}{% endset -%}
+{%- set locale = saola_locale | default('en') -%}
+<!doctype html>
+<html lang="{{ locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title | trim }}</title>
+  {% if page_description | trim %}<meta name="description" content="{{ page_description | trim }}">{% endif %}
+  {% if page_canonical | trim %}<link rel="canonical" href="{{ page_canonical | trim }}">{% endif %}
+  {% if seo is defined and seo.alternates is defined %}{% for alt in seo.alternates %}
+  <link rel="alternate" hreflang="{{ alt.locale }}" href="{{ alt.url }}">{% endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ seo.default }}">{% endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Saola">
+  <meta property="og:title" content="{{ page_title | trim }}">
+  {% if page_description | trim %}<meta property="og:description" content="{{ page_description | trim }}">{% endif %}
+  {% if page_canonical | trim %}<meta property="og:url" content="{{ page_canonical | trim }}">{% endif %}
+  <meta property="og:locale" content="{{ 'vi_VN' if locale == 'vi' else 'en_US' }}">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/saola/{{ saola_context }}/{{ saola_context }}.css">
+  <script type="module" src="/saola/{{ saola_context }}/{{ saola_context }}.js"></script>
+</head>
+<body>
+  <div id="app-root" data-server-rendered="{{ 'true' if page_body else 'false' }}">{{ page_body }}</div>
+  <script>window.APP_CONFIGS = {{ saola_boot_json | safe }};</script>
+  {% if saola_ssr_boot_json %}<script type="application/json" data-ref="saola-ssr">{{ saola_ssr_boot_json | safe }}</script>{% endif %}
+</body>
+</html>

@@ -1,0 +1,84 @@
+{
+  "paths": {
+    "resources": "resources/saola",
+    "saoView": "resources/saola",
+    "bladeView": "platforms/web/generated/blade",
+    "compiled": "platforms/web/generated/js",
+    "public": "platforms/web/generated/public",
+    "platforms": "platforms",
+    "build": "build",
+    "runtime": "storage/saola/dist-runtime.json"
+  },
+  "dist": {
+    "outDir": "build",
+    "runtime": "storage/saola/dist-runtime.json",
+    "locales": [
+      "en",
+      "vi"
+    ],
+    "assets": [{ "from": "public/images", "to": "images" }]
+  },
+  "defaults": {
+    "apiUrl": "${SAOLA_DIST_API_URL:-http://127.0.0.1:8030}",
+    "desktop": {
+      "engine": "tauri"
+    },
+    "mobile": {
+      "engine": "tauri"
+    }
+  },
+  "contexts": {
+    "web": {
+      "name": "Web",
+      "mode": "standalone",
+      "namespace": "web",
+      "app": [],
+      "views": {
+        "web": "web/views"
+      },
+      "blade": {
+        "web": "web"
+      },
+      "compiled": {
+        "views": "web/views",
+        "app": "web/app",
+        "registry": "web/registry.js"
+      },
+      "router": {
+        "mode": "history"
+      },
+      "view": {
+        "systemData": {
+          "__site": { "locale": "en", "rp": "", "url": "" }
+        }
+      }
+    }
+  },
+  "apps": {
+    "main": {
+      "name": "Saola",
+      "id": "org.saolabs.docs",
+      "context": "web",
+      "targets": {
+        "web": "web",
+        "desktop": {
+          "context": "web",
+          "engine": "tauri"
+        },
+        "macos": {
+          "context": "web",
+          "engine": "swiftui"
+        },
+        "ios": {
+          "context": "web",
+          "engine": "swiftui"
+        },
+        "android": {
+          "context": "web",
+          "engine": "compose"
+        },
+        "mobile": false
+      }
+    }
+  }
+}

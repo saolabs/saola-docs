@@ -1,0 +1,8 @@
+{% set open = open | default(false) %}{% set message = message | default('') %}{% set duration = duration | default(0) %}{% set suiLayoutStyle = suiLayoutStyle | default('') %}{% set suiHidden = suiHidden | default(false) %}{% set suiClass = suiClass | default('') %}{% set suiStyle = suiStyle | default('') %}<!--s:v:{{ __VIEW_ID__ }}-s--><!--s:r:{{ __VIEW_ID__ }}-r1-s-->{% if truthy(open) %}        <div class="{{ __VIEW_ID__ }}-r1k11 sui-overlay sui-overlay--dialog {{ 'sui-toast--timed' if (duration > 0) else '' }} {{ 'sui-hidden' if truthy(suiHidden) else '' }} {{ '' if (suiClass) is none else (suiClass) }}"{% set __a = ((('--sui-toast-life: ' ~ duration) ~ 'ms;') ~ suiStyle) %}{% if __a is not none and __a is not false %} style="{{ __a }}"{% endif %}>
+            <div class="{{ __VIEW_ID__ }}-r1k111 sui-overlay__scrim"></div>
+            <div class="{{ __VIEW_ID__ }}-r1k112 sui-modal sui-loading" role="progressbar"{% set __a = (message if truthy(message) else 'Đang tải') %}{% if __a is not none and __a is not false %} aria-label="{{ __a }}"{% endif %}{% set __a = suiLayoutStyle %}{% if __a is not none and __a is not false %} style="{{ __a }}"{% endif %}>
+                <span class="{{ __VIEW_ID__ }}-r1k1121 sui-spinner" style="width: 32px; height: 32px;"></span>
+                <!--s:r:{{ __VIEW_ID__ }}-r1k112r1-s-->{% if truthy(message) %}                    <span class="{{ __VIEW_ID__ }}-r1k112r1k11"><!--s:o:{{ __VIEW_ID__ }}-r1k112r1k11o1-s-->{{ '' if (message) is none else (message) }}<!--s:o:{{ __VIEW_ID__ }}-r1k112r1k11o1-e--></span>
+                {% endif %}<!--s:r:{{ __VIEW_ID__ }}-r1k112r1-e-->            </div>
+        </div>
+    {% endif %}<!--s:r:{{ __VIEW_ID__ }}-r1-e--><!--s:v:{{ __VIEW_ID__ }}-e-->

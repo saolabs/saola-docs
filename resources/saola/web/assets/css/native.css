@@ -1,0 +1,15 @@
+/* Native-only width uncap: auto-loaded after app.css by `rust-saoc native-build --css-dir`, not bundled by Vite Web defaultCss. */
+.topbar-inner,
+.shell-split-boxed,
+.hero-inner,
+.band-inner,
+.footer-inner {
+    max-width: none;
+    margin: 0;
+}
+
+.shell-sidebar {
+    max-height: none;
+    overflow: visible;
+    overflow-y: visible;
+}

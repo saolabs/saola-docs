@@ -1,0 +1,67 @@
+[
+  {
+    "section": "getting_started",
+    "pages": [
+      "introduction",
+      "architecture",
+      "installation",
+      "project-structure"
+    ]
+  },
+  {
+    "section": "kit",
+    "pages": [
+      "contexts",
+      "modular",
+      "modules-and-pages",
+      "url-and-routes",
+      "ssr",
+      "auth",
+      "permissions",
+      "repositories-and-masks",
+      "mail"
+    ]
+  },
+  {
+    "section": "sao",
+    "pages": [
+      "sao-file",
+      "declarations",
+      "directives",
+      "components",
+      "lifecycle-and-helpers"
+    ]
+  },
+  {
+    "section": "ui",
+    "pages": [
+      "saola-ui",
+      "ui-components",
+      "design-rules"
+    ]
+  },
+  {
+    "section": "client",
+    "pages": [
+      "client-overview",
+      "hydration",
+      "router",
+      "state",
+      "services",
+      "i18n"
+    ]
+  },
+  {
+    "section": "platforms",
+    "pages": [
+      "web",
+      "desktop",
+      "native",
+      "native-bridges",
+      "cli-reference",
+      "testing",
+      "build-release",
+      "deployment"
+    ]
+  }
+]

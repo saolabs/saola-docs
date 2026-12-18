@@ -1,0 +1,8 @@
+{% set title = title | default('') %}{% set size = size | default('small') %}{% set backButton = backButton | default(false) %}{% set suiLayoutStyle = suiLayoutStyle | default('') %}{% set suiHidden = suiHidden | default(false) %}{% set suiClass = suiClass | default('') %}{% set suiStyle = suiStyle | default('') %}<!--s:v:{{ __VIEW_ID__ }}-s--><header class="{{ __VIEW_ID__ }}-e1 sui-top-bar {{ 'sui-hidden' if truthy(suiHidden) else '' }} sui-top-bar--{{ '' if (size) is none else (size) }} {{ '' if (suiClass) is none else (suiClass) }}"{% set __a = (suiLayoutStyle + suiStyle) %}{% if __a is not none and __a is not false %} style="{{ __a }}"{% endif %}>
+        <!--s:r:{{ __VIEW_ID__ }}-e1r1-s-->{% if truthy(__SLOT_leading__) %}            <div class="{{ __VIEW_ID__ }}-e1r1k11 sui-top-bar__side">{{ __SLOT_leading__ | default('') | safe }}</div>
+        {% endif %}<!--s:r:{{ __VIEW_ID__ }}-e1r1-e-->        <div class="{{ __VIEW_ID__ }}-e11 sui-top-bar__title">
+            <!--s:r:{{ __VIEW_ID__ }}-e11r1-s-->{% if truthy(title) %}                <h1 class="{{ __VIEW_ID__ }}-e11r1k11 sui-top-bar__text"><!--s:o:{{ __VIEW_ID__ }}-e11r1k11o1-s-->{{ '' if (title) is none else (title) }}<!--s:o:{{ __VIEW_ID__ }}-e11r1k11o1-e--></h1>
+            {% endif %}<!--s:r:{{ __VIEW_ID__ }}-e11r1-e-->            {{ __ONE_CHILDREN_CONTENT__ | default('') | safe }}
+        </div>
+        <!--s:r:{{ __VIEW_ID__ }}-e1r2-s-->{% if truthy(__SLOT_trailing__) %}            <div class="{{ __VIEW_ID__ }}-e1r2k11 sui-top-bar__side">{{ __SLOT_trailing__ | default('') | safe }}</div>
+        {% endif %}<!--s:r:{{ __VIEW_ID__ }}-e1r2-e-->    </header><!--s:v:{{ __VIEW_ID__ }}-e-->

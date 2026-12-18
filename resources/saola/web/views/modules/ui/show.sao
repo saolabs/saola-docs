@@ -1,0 +1,103 @@
+@await
+
+@use __component__ + 'ui-nav' as UiNav
+@use __component__ + 'code-block' as CodeBlock
+@use __component__ + 'ui-demo' as UiDemo
+
+@props {
+    group: Record<string, any> = {},
+    groups: any[] = [],
+    searchItems: any[] = [],
+    prev: Record<string, any> | null = null,
+    next: Record<string, any> | null = null,
+    seo: Record<string, any> = {}
+}
+
+<template>
+    @extends(__layout__ + 'site', { seo: seo, tab: 'ui', drawer: true })
+    @section('meta:title', group.title + ' — Saola UI')
+    @section('meta:description', group.summary)
+    @section('meta:canonical', seo.canonical)
+    @block('content')
+        <div class="docs">
+            <article class="article ui-article">
+                <p class="article-kicker">{{ trans('web.ui.kicker') }}</p>
+                <h1 class="article-title">{{ group.title }}</h1>
+                <p class="article-lead">{{ group.summary }}</p>
+
+                <div class="ui-import-wrap">
+                    <div class="pr-code-wrap">
+                        <div class="pr-code-lang">{{ trans('web.ui.import_title') }}</div>
+                        <CodeBlock :lines="group.importLines" :text="group.importLine" />
+                    </div>
+                </div>
+
+                <h2 class="pr-h2">{{ trans('web.ui.components_title') }}</h2>
+                <div class="ui-comp-list">
+                    <article #foreach="group.components as c" #key="c.id" id="{{ c.id }}" class="ui-comp">
+                        <div class="ui-comp-head">
+                            <h3 class="ui-comp-name">{{ c.name }}</h3>
+                            <span class="ui-comp-import">{{ c.importPath }}</span>
+                        </div>
+                        <p class="ui-comp-desc">{{ c.description }}</p>
+                        <div class="ui-demo-box">
+                            <div class="ui-demo-label">{{ trans('web.ui.preview_title') }}</div>
+                            <div class="ui-demo-body">
+                                <UiDemo :name="c.name" />
+                            </div>
+                        </div>
+                        <div class="pr-code-wrap">
+                            <div class="pr-code-lang">{{ trans('web.ui.example_label') }} · .sao</div>
+                            <CodeBlock :lines="c.codeLines" :text="c.code" />
+                        </div>
+                        <div #if="count(c.props) > 0" class="pr-table-wrap">
+                            <table class="pr-table">
+                                <thead>
+                                    <tr>
+                                        <th class="pr-th">{{ trans('web.ui.props_col') }}</th>
+                                        <th class="pr-th">{{ trans('web.ui.type_col') }}</th>
+                                        <th class="pr-th">{{ trans('web.ui.default_col') }}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr #foreach="c.props as p" #key="p.name">
+                                        <td class="pr-td"><span class="sp-c">{{ p.name }}</span></td>
+                                        <td class="pr-td">{{ p.ty }}</td>
+                                        <td class="pr-td"><span class="sp-c">{{ p.default }}</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p #if="c.slots" class="ui-slots"><span class="sp-b">{{ trans('web.ui.slots_label') }}:</span> <span class="sp-c">{{ c.slots }}</span></p>
+                    </article>
+                </div>
+
+                <nav class="pager ui-pager">
+                    <a #if="prev" class="pager-link" href="{{ href(__site.rp + 'ui.show', { group: prev.slug }) }}">
+                        <span class="pager-dir">{{ trans('web.docs.prev') }}</span>
+                        <span class="pager-title">{{ prev.title }}</span>
+                    </a>
+                    <span #else class="pager-gap"></span>
+                    <a #if="next" class="pager-link pager-next" href="{{ href(__site.rp + 'ui.show', { group: next.slug }) }}">
+                        <span class="pager-dir">{{ trans('web.docs.next') }}</span>
+                        <span class="pager-title">{{ next.title }}</span>
+                    </a>
+                </nav>
+            </article>
+            <aside #if="count(group.components) > 0" class="toc">
+                <p class="group-title">{{ trans('web.docs.on_this_page') }}</p>
+                <a #foreach="group.components as c" #key="c.id" data-nav="false" href="#{{ c.id }}" class="toc-link">{{ c.name }}</a>
+            </aside>
+        </div>
+    @endblock
+    @block('sidebar')
+        <div class="sidebar-inner">
+            <UiNav :groups="groups" :searchItems="searchItems" :current="group.slug" />
+        </div>
+    @endblock
+    @block('drawer')
+        <div class="drawer">
+            <UiNav :groups="groups" :searchItems="searchItems" :current="group.slug" :inDrawer="true" />
+        </div>
+    @endblock
+</template>

@@ -1,0 +1,7 @@
+{% set title = title | default('') %}{% set subtitle = subtitle | default('') %}{% set variant = variant | default('elevated') %}{% set suiLayoutStyle = suiLayoutStyle | default('') %}{% set suiHidden = suiHidden | default(false) %}{% set suiClass = suiClass | default('') %}{% set suiStyle = suiStyle | default('') %}<!--s:v:{{ __VIEW_ID__ }}-s--><section class="{{ __VIEW_ID__ }}-e1 sui-card {{ 'sui-hidden' if truthy(suiHidden) else '' }} sui-card--{{ '' if (variant) is none else (variant) }} {{ '' if (suiClass) is none else (suiClass) }}"{% set __a = (suiLayoutStyle + suiStyle) %}{% if __a is not none and __a is not false %} style="{{ __a }}"{% endif %}>
+        <!--s:r:{{ __VIEW_ID__ }}-e1r1-s-->{% if truthy(title) %}            <header class="{{ __VIEW_ID__ }}-e1r1k11 sui-card__head">
+                <h3 class="{{ __VIEW_ID__ }}-e1r1k111 sui-card__title"><!--s:o:{{ __VIEW_ID__ }}-e1r1k111o1-s-->{{ '' if (title) is none else (title) }}<!--s:o:{{ __VIEW_ID__ }}-e1r1k111o1-e--></h3>
+                <!--s:r:{{ __VIEW_ID__ }}-e1r1k11r1-s-->{% if truthy(subtitle) %}                    <p class="{{ __VIEW_ID__ }}-e1r1k11r1k11 sui-card__subtitle"><!--s:o:{{ __VIEW_ID__ }}-e1r1k11r1k11o1-s-->{{ '' if (subtitle) is none else (subtitle) }}<!--s:o:{{ __VIEW_ID__ }}-e1r1k11r1k11o1-e--></p>
+                {% endif %}<!--s:r:{{ __VIEW_ID__ }}-e1r1k11r1-e-->            </header>
+        {% endif %}<!--s:r:{{ __VIEW_ID__ }}-e1r1-e-->        {{ __ONE_CHILDREN_CONTENT__ | default('') | safe }}
+    </section><!--s:v:{{ __VIEW_ID__ }}-e-->

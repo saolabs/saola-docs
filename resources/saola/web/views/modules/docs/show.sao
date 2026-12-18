@@ -1,0 +1,87 @@
+@await
+
+@use __component__ + 'spans' as Spans
+@use __component__ + 'docs-nav' as DocsNav
+@use __component__ + 'code-block' as CodeBlock
+
+@props {
+    page: Record<string, any> = {},
+    section: string = '',
+    nav: any[] = [],
+    searchItems: any[] = [],
+    prev: Record<string, any> | null = null,
+    next: Record<string, any> | null = null,
+    seo: Record<string, any> = {}
+}
+
+<template>
+    @extends(__layout__ + 'site', { seo: seo, tab: page.slug === 'native' ? 'native' : 'docs', drawer: true })
+    @section('meta:title', page.title + ' — ' + trans('web.name'))
+    @section('meta:description', page.description)
+    @section('meta:canonical', seo.canonical)
+    @block('content')
+        <div class="docs">
+            <article class="article">
+                <p #if="page.fallback" class="notice">{{ trans('web.docs.untranslated') }}</p>
+                <p #if="section" class="article-kicker">{{ trans('web.docs.sections.' + section) }}</p>
+                <h1 class="article-title">{{ page.title }}</h1>
+                <p #if="page.description" class="article-lead">{{ page.description }}</p>
+                <div class="prose">
+                    @foreach(page.blocks as b)
+                        <h2 #if="b.t === 'h' && b.level === 2" id="{{ b.id }}" class="pr-h2">{{ b.text }}</h2>
+                        <h3 #elseif="b.t === 'h'" id="{{ b.id }}" class="pr-h3">{{ b.text }}</h3>
+                        <p #elseif="b.t === 'p'" class="pr-p"><Spans :spans="b.spans" /></p>
+                        <blockquote #elseif="b.t === 'quote'" class="pr-quote"><Spans :spans="b.spans" /></blockquote>
+                        <ul #elseif="b.t === 'ul'" class="pr-list">
+                            <li #foreach="b.items as item" class="pr-li"><Spans :spans="item" /></li>
+                        </ul>
+                        <ol #elseif="b.t === 'ol'" class="pr-list">
+                            <li #foreach="b.items as item" class="pr-li"><Spans :spans="item" /></li>
+                        </ol>
+                        <div #elseif="b.t === 'code'" class="pr-code-wrap">
+                            <div #if="b.lang" class="pr-code-lang">{{ b.lang }}</div>
+                            <CodeBlock :lines="b.lines" :text="b.text" />
+                        </div>
+                        <div #elseif="b.t === 'table'" class="pr-table-wrap">
+                            <table class="pr-table">
+                                <thead>
+                                    <tr><th #foreach="b.head as cell" class="pr-th"><Spans :spans="cell" /></th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr #foreach="b.rows as row"><td #foreach="row as cell" class="pr-td"><Spans :spans="cell" /></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <hr #elseif="b.t === 'hr'" class="pr-hr">
+                    @endforeach
+                </div>
+                <nav class="pager">
+                    <a #if="prev" class="pager-link" href="{{ href(__site.rp + 'docs.show', { slug: prev.slug }) }}">
+                        <span class="pager-dir">{{ trans('web.docs.prev') }}</span>
+                        <span class="pager-title">{{ prev.title }}</span>
+                    </a>
+                    <span #else class="pager-gap"></span>
+                    <a #if="next" class="pager-link pager-next" href="{{ href(__site.rp + 'docs.show', { slug: next.slug }) }}">
+                        <span class="pager-dir">{{ trans('web.docs.next') }}</span>
+                        <span class="pager-title">{{ next.title }}</span>
+                    </a>
+                </nav>
+            </article>
+
+            <aside #if="count(page.toc) > 0" class="toc">
+                <p class="group-title">{{ trans('web.docs.on_this_page') }}</p>
+                <a #foreach="page.toc as h" #key="h.id" data-nav="false" href="#{{ h.id }}" @class({ 'toc-link': true, 'toc-sub': h.level === 3 })>{{ h.text }}</a>
+            </aside>
+        </div>
+    @endblock
+    @block('sidebar')
+        <div class="sidebar-inner">
+            <DocsNav :nav="nav" :searchItems="searchItems" :current="page.slug" />
+        </div>
+    @endblock
+    @block('drawer')
+        <div class="drawer">
+            <DocsNav :nav="nav" :searchItems="searchItems" :current="page.slug" :inDrawer="true" />
+        </div>
+    @endblock
+</template>

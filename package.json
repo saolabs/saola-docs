@@ -1,0 +1,25 @@
+{
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "cargo run -q -- saola:build web",
+        "dev": "npm run build && cargo run -q -- serve --host 127.0.0.1 --port 8030",
+        "dist:runtime": "cargo run -q -- saola:export-dist",
+        "dist:app": "npm run dist:runtime && sao-dist --app main:desktop --mode app",
+        "desktop": "npm run dist:app && cd platforms/tauri && tauri dev",
+        "desktop:build": "cargo run -- saola:build desktop",
+        "build:all": "cargo run -- saola:build all",
+        "tauri": "tauri"
+    },
+    "dependencies": {
+        "@saolabs/client": "^1.18.0"
+    },
+    "devDependencies": {
+        "@saolabs/builder": "file:../builder",
+        "@tauri-apps/cli": "^2.13.1",
+        "vite": "^7.0.0"
+    },
+    "engines": {
+        "node": ">=22.12.0"
+    }
+}
