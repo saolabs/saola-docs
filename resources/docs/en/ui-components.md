@@ -1,11 +1,11 @@
 ---
 title: UI Component Catalog & Custom Libraries
-description: Complete 61-component reference for saola-ui across Web, SwiftUI, Jetpack Compose, and Rust Desktop, plus custom library packaging.
+description: Complete 67-component reference for saola-ui across Web, SwiftUI, Jetpack Compose, and Rust Desktop, plus custom library packaging.
 ---
 
 # UI Component Catalog & Custom Libraries
 
-`saola-ui` defines **61 components** from single JSON specs and compiles/implements each one across four targets: Web (`.sao`), iOS/macOS (`SaolaUI` Swift), Android (`dev.saola.ui` Compose), and Desktop Rust (`saola-ui::desktop`).
+`saola-ui` defines **67 components** from single JSON specs and compiles/implements each one across four targets: Web (`.sao`), iOS/macOS (`SaolaUI` Swift), Android (`dev.saola.ui` Compose), and Desktop Rust (`saola-ui::desktop`).
 
 ## Importing components
 
@@ -17,7 +17,7 @@ Import multiple root-exported components together or reference a group explicitl
 @use saolaui::overlays::{ Menu, MenuItem, Modal }
 ```
 
-## Complete 61-component catalog
+## Complete 67-component catalog
 
 | Category | Count | Components |
 |---|---|---|
@@ -25,9 +25,9 @@ Import multiple root-exported components together or reference a group explicitl
 | Layout | 11 | `Scaffold`, `ScrollView`, `Box`, `Row`, `Stack`, `Grid`, `Card`, `Accordion`, `Carousel`, `Divider`, `Spacer` |
 | Actions | 5 | `Button`, `IconButton`, `Fab`, `Chip`, `Link` |
 | Inputs | 11 | `TextField`, `SearchField`, `Checkbox`, `Radio`, `Switch`, `Slider`, `Select`, `SelectOption`, `Segment`, `SegmentItem`, `DatePicker` |
-| Navigation | 6 | `TopAppBar`, `NavBar`, `NavRail`, `NavItem`, `Breadcrumbs`, `Breadcrumb` |
-| Data | 9 | `ListItem`, `SectionHeader`, `Badge`, `Cover`, `Rating`, `ReorderList`, `ReorderItem`, `SwipeItem`, `SwipeAction` |
-| Feedback | 3 | `Spinner`, `ProgressBar`, `Skeleton` |
+| Navigation | 9 | `TopAppBar`, `NavBar`, `NavRail`, `NavItem`, `Breadcrumbs`, `Breadcrumb`, `Tabs`, `TabItem`, `Pagination` |
+| Data | 10 | `ListItem`, `SectionHeader`, `Badge`, `Cover`, `Rating`, `ReorderList`, `ReorderItem`, `SwipeItem`, `SwipeAction`, `Stat` |
+| Feedback | 5 | `Spinner`, `ProgressBar`, `Skeleton`, `Banner`, `EmptyState` |
 | Overlays | 6 | `Menu`, `MenuItem`, `Modal`, `Alert`, `Toast`, `Loading` |
 | Chat | 2 | `Message`, `Composer` |
 

@@ -1,0 +1,7 @@
+{% set message = message | default('') %}{% set icon = icon | default('archive') %}{% set suiLayoutStyle = suiLayoutStyle | default('') %}{% set suiHidden = suiHidden | default(false) %}{% set suiClass = suiClass | default('') %}{% set suiStyle = suiStyle | default('') %}<!--s:v:{{ __VIEW_ID__ }}-s--><div class="{{ __VIEW_ID__ }}-e1 sui-empty {{ 'sui-hidden' if truthy(suiHidden) else '' }} {{ '' if (suiClass) is none else (suiClass) }}"{% set __a = (suiLayoutStyle + suiStyle) %}{% if __a is not none and __a is not false %} style="{{ __a }}"{% endif %}>
+        <!--s:r:{{ __VIEW_ID__ }}-e1r1-s-->{% if truthy(icon) %}            <span class="{{ __VIEW_ID__ }}-e1r1k11 sui-empty__icon">
+<!--s:c:{{ __VIEW_ID__ }}-e1r1k11c1-s-->{% with name=icon, size=32, __VIEW_ID__=__VIEW_ID__ ~ '-e1r1k11c1' %}{% include 'saolaui.foundation.Icon' %}{% endwith %}<!--s:c:{{ __VIEW_ID__ }}-e1r1k11c1-e--></span>
+        {% endif %}<!--s:r:{{ __VIEW_ID__ }}-e1r1-e-->        <p class="{{ __VIEW_ID__ }}-e11 sui-empty__title"><!--s:o:{{ __VIEW_ID__ }}-e11o1-s-->{{ '' if (title) is none else (title) }}<!--s:o:{{ __VIEW_ID__ }}-e11o1-e--></p>
+        <!--s:r:{{ __VIEW_ID__ }}-e1r2-s-->{% if truthy(message) %}            <p class="{{ __VIEW_ID__ }}-e1r2k11 sui-empty__message"><!--s:o:{{ __VIEW_ID__ }}-e1r2k11o1-s-->{{ '' if (message) is none else (message) }}<!--s:o:{{ __VIEW_ID__ }}-e1r2k11o1-e--></p>
+        {% endif %}<!--s:r:{{ __VIEW_ID__ }}-e1r2-e-->        {{ __ONE_CHILDREN_CONTENT__ | default('') | safe }}
+    </div><!--s:v:{{ __VIEW_ID__ }}-e-->

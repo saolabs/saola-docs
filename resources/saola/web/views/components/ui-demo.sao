@@ -1,4 +1,4 @@
-@use saolaui::{ Theme, Surface, Text, Strong, Em, Icon, Image, Avatar, ScrollView, Box, Row, Stack, Grid, Card, Accordion, Carousel, Divider, Spacer, Button, IconButton, Fab, Chip, Link, TextField, SearchField, Checkbox, Radio, Switch, Slider, Select, SelectOption, Segment, SegmentItem, DatePicker, TopAppBar, NavBar, NavItem, Breadcrumbs, Breadcrumb, ListItem, SectionHeader, Badge, Cover, Rating, ReorderList, ReorderItem, SwipeItem, SwipeAction, Spinner, ProgressBar, Skeleton, Menu, MenuItem, Modal, Alert, Toast, Loading, Message, Composer }
+@use saolaui::{ Theme, Surface, Text, Strong, Em, Icon, Image, Avatar, ScrollView, Box, Row, Stack, Grid, Card, Accordion, Carousel, Divider, Spacer, Button, IconButton, Fab, Chip, Link, TextField, SearchField, Checkbox, Radio, Switch, Slider, Select, SelectOption, Segment, SegmentItem, DatePicker, TopAppBar, NavBar, NavItem, Breadcrumbs, Breadcrumb, ListItem, SectionHeader, Badge, Cover, Rating, ReorderList, ReorderItem, SwipeItem, SwipeAction, Spinner, ProgressBar, Skeleton, Menu, MenuItem, Modal, Alert, Toast, Loading, Message, Composer, Tabs, TabItem, Pagination, Banner, EmptyState, Stat }
 
 @prop name: string = ''
 
@@ -15,6 +15,8 @@
 @state toastOpen: boolean = false
 @state loadingOpen: boolean = false
 @state demoTab: number = 0
+@state tabIdx: number = 0
+@state pageNo: number = 1
 
 <template>
     <div class="ui-demo-wrap">
@@ -237,6 +239,30 @@
             </Surface>
         @elseif(name === 'SectionHeader')
             <SectionHeader title="Recent Builds" subtitle="Last 24 hours" :chevron="true" />
+        @elseif(name === 'Tabs & TabItem')
+            <Tabs>
+                <TabItem label="Overview" :selected="tabIdx === 0" @click(setTabIdx(0)) />
+                <TabItem label="Builds" count="12" :selected="tabIdx === 1" @click(setTabIdx(1)) />
+                <TabItem label="Settings" icon="settings" :selected="tabIdx === 2" @click(setTabIdx(2)) />
+            </Tabs>
+        @elseif(name === 'Pagination')
+            <Pagination :page="pageNo" :pages="5" @change(setPageNo($event)) />
+        @elseif(name === 'Banner')
+            <Stack gap="sm">
+                <Banner tone="info" title="New version" message="Saola UI adds six components." />
+                <Banner tone="success" message="Build finished." />
+                <Banner tone="warning" message="Signing is not configured yet." />
+                <Banner tone="error" title="Build failed" message="Check the log and try again." />
+            </Stack>
+        @elseif(name === 'EmptyState')
+            <EmptyState title="No builds yet" message="Run your first build to see it here." icon="archive">
+                <Button variant="tonal">Start a build</Button>
+            </EmptyState>
+        @elseif(name === 'Stat')
+            <Row gap="sm">
+                <Stat label="Builds" value="128" hint="+12 this week" tone="success" />
+                <Stat label="Errors" value="3" hint="+1 today" tone="error" icon="warning" />
+            </Row>
         @elseif(name === 'Badge')
             <Row gap="sm" align="center">
                 <Badge label="v0.6" tone="primary" />

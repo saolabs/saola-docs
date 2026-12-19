@@ -69,7 +69,7 @@
             "a_desc": "Biên dịch thẳng sang Jetpack Compose với thanh tiêu đề Material 3 và thanh tab dưới."
         },
         "ui_kicker": "Hệ thống giao diện · Saola UI",
-        "ui_title": "61 component có sẵn, đồng bộ trên 4 nền tảng",
+        "ui_title": "67 component có sẵn, đồng bộ trên 4 nền tảng",
         "ui_sub": "Trải nghiệm trực tiếp các component Saola UI thật ngay dưới đây. Mỗi thành phần dùng chung một đặc tả và chạy đồng nhất trên Web, SwiftUI, Compose và Rust Desktop.",
         "ui_demo_actions": "Theme OKLCH, Nút bấm & Nhãn trạng thái",
         "ui_demo_inputs": "Nhập liệu, Segment & Thanh tiến trình động",
@@ -130,9 +130,9 @@
         }
     },
     "ui": {
-        "kicker": "Saola UI · 61 Component",
+        "kicker": "Saola UI · 67 Component",
         "groups_title": "Nhóm thành phần",
-        "search_placeholder": "Tìm kiếm 61 component...",
+        "search_placeholder": "Tìm kiếm 67 component...",
         "preview_title": "Hiển thị trực tiếp",
         "preview_sub": "Render trực tiếp bằng các component saola-ui thật, đồng bộ trên Web, Desktop, iOS & Android.",
         "import_title": "Khai báo sử dụng",

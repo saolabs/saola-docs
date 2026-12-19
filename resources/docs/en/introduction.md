@@ -22,7 +22,7 @@ Saola is an end-to-end application ecosystem built on **Laravel for Rust**. Inst
 1. **`saola-kit` (Rust Backend & Contexts)** — Organizes your app into contexts (`web`, `admin`, `api`), modular feature slices (`SaolaModule`), typed `SaolaPage` responses, repositories/masks, RBAC permissions, Sanctum tokens, mail, and `saola:*` CLI commands.
 2. **`.sao` View Language** — Write each screen once with declarative `@use`, `@prop`, `@state`, `@computed`, HTML-like templates, and a typed TypeScript subset.
 3. **`rust-saoc` (`saola-compiler`)** — One compiler targeting **MiniJinja** (SSR), **TypeScript/JS** (browser SPA), **SwiftUI** (iOS & macOS), and **Jetpack Compose** (Android).
-4. **`saola-ui`** — 61 adaptive UI components (`Theme`, `Scaffold`, `Button`, `TextField`, `SearchField`, `Menu`, `Modal`, `NavBar`...) defined by one spec with matching implementations for Web, SwiftUI, Compose, and Rust desktop.
+4. **`saola-ui`** — 67 adaptive UI components (`Theme`, `Scaffold`, `Button`, `TextField`, `SearchField`, `Menu`, `Modal`, `NavBar`...) defined by one spec with matching implementations for Web, SwiftUI, Compose, and Rust desktop.
 5. **`@saolabs/client` (Web Runtime)** — Lightweight browser engine handling SSR hydration, history/hash SPA routing, reactive state, HTTP services, and client-side i18n.
 6. **`saola-native` (Native Runtime & Bridges)** — Swift, Kotlin, and Rust libraries providing `SaolaRouter`, `SaolaHttp`, OS Keychain / EncryptedPrefs auth, biometrics, camera, file pickers, and `jsmod`.
 

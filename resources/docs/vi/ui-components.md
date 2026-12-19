@@ -1,11 +1,11 @@
 ---
-title: Danh mục 61 Component Saola UI & Thư viện tùy chỉnh
-description: Bảng tra cứu đầy đủ 61 thành phần saola-ui đồng bộ trên Web, SwiftUI, Jetpack Compose và Rust Desktop, cùng cách đóng gói thư viện UI riêng.
+title: Danh mục 67 Component Saola UI & Thư viện tùy chỉnh
+description: Bảng tra cứu đầy đủ 67 thành phần saola-ui đồng bộ trên Web, SwiftUI, Jetpack Compose và Rust Desktop, cùng cách đóng gói thư viện UI riêng.
 ---
 
-# Danh mục 61 Component Saola UI & Thư viện tùy chỉnh
+# Danh mục 67 Component Saola UI & Thư viện tùy chỉnh
 
-`saola-ui` định nghĩa **61 component** từ một đặc tả JSON duy nhất và đồng bộ qua bốn đích: Web (`.sao`), iOS/macOS (`SaolaUI` Swift), Android (`dev.saola.ui` Compose) và Desktop Rust (`saola-ui::desktop`).
+`saola-ui` định nghĩa **67 component** từ một đặc tả JSON duy nhất và đồng bộ qua bốn đích: Web (`.sao`), iOS/macOS (`SaolaUI` Swift), Android (`dev.saola.ui` Compose) và Desktop Rust (`saola-ui::desktop`).
 
 ## Cách nạp component
 
@@ -17,7 +17,7 @@ Nạp nhiều component từ gốc hoặc chỉ định rõ nhóm con:
 @use saolaui::overlays::{ Menu, MenuItem, Modal }
 ```
 
-## Đầy đủ 61 component theo nhóm
+## Đầy đủ 67 component theo nhóm
 
 | Nhóm | Số lượng | Các component |
 |---|---|---|
@@ -25,9 +25,9 @@ Nạp nhiều component từ gốc hoặc chỉ định rõ nhóm con:
 | Layout | 11 | `Scaffold`, `ScrollView`, `Box`, `Row`, `Stack`, `Grid`, `Card`, `Accordion`, `Carousel`, `Divider`, `Spacer` |
 | Actions | 5 | `Button`, `IconButton`, `Fab`, `Chip`, `Link` |
 | Inputs | 11 | `TextField`, `SearchField`, `Checkbox`, `Radio`, `Switch`, `Slider`, `Select`, `SelectOption`, `Segment`, `SegmentItem`, `DatePicker` |
-| Navigation | 6 | `TopAppBar`, `NavBar`, `NavRail`, `NavItem`, `Breadcrumbs`, `Breadcrumb` |
-| Data | 9 | `ListItem`, `SectionHeader`, `Badge`, `Cover`, `Rating`, `ReorderList`, `ReorderItem`, `SwipeItem`, `SwipeAction` |
-| Feedback | 3 | `Spinner`, `ProgressBar`, `Skeleton` |
+| Navigation | 9 | `TopAppBar`, `NavBar`, `NavRail`, `NavItem`, `Breadcrumbs`, `Breadcrumb`, `Tabs`, `TabItem`, `Pagination` |
+| Data | 10 | `ListItem`, `SectionHeader`, `Badge`, `Cover`, `Rating`, `ReorderList`, `ReorderItem`, `SwipeItem`, `SwipeAction`, `Stat` |
+| Feedback | 5 | `Spinner`, `ProgressBar`, `Skeleton`, `Banner`, `EmptyState` |
 | Overlays | 6 | `Menu`, `MenuItem`, `Modal`, `Alert`, `Toast`, `Loading` |
 | Chat | 2 | `Message`, `Composer` |
 

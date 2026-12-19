@@ -69,7 +69,7 @@
             "a_desc": "Compiled directly to Jetpack Compose with Material 3 top bar and navigation pill."
         },
         "ui_kicker": "Design System · Saola UI",
-        "ui_title": "61 ready-to-use components, synchronized across 4 targets",
+        "ui_title": "67 ready-to-use components, synchronized across 4 targets",
         "ui_sub": "Try real Saola UI controls live right here. Every component below shares one JSON spec and compiles to Web CSS, SwiftUI, Jetpack Compose, and Rust Desktop.",
         "ui_demo_actions": "Theme, Badges & Interactive Actions",
         "ui_demo_inputs": "Inputs, Segments & Reactive Progress",
@@ -130,9 +130,9 @@
         }
     },
     "ui": {
-        "kicker": "Saola UI · 61 Components",
+        "kicker": "Saola UI · 67 Components",
         "groups_title": "Component Groups",
-        "search_placeholder": "Search 61 components...",
+        "search_placeholder": "Search 67 components...",
         "preview_title": "Live Preview",
         "preview_sub": "Rendered live using real saola-ui components compiled for Web, Desktop, iOS & Android.",
         "import_title": "Import",
