@@ -1,11 +1,11 @@
 ---
-title: Danh mục 76 Component Saola UI & Thư viện tùy chỉnh
-description: Bảng tra cứu đầy đủ 76 thành phần saola-ui đồng bộ trên Web, SwiftUI, Jetpack Compose và Rust Desktop, cùng cách đóng gói thư viện UI riêng.
+title: Danh mục 77 Component Saola UI & Thư viện tùy chỉnh
+description: Bảng tra cứu đầy đủ 77 thành phần saola-ui đồng bộ trên Web, SwiftUI, Jetpack Compose và Rust Desktop, cùng cách đóng gói thư viện UI riêng.
 ---
 
-# Danh mục 76 Component Saola UI & Thư viện tùy chỉnh
+# Danh mục 77 Component Saola UI & Thư viện tùy chỉnh
 
-`saola-ui` định nghĩa **76 component** từ một đặc tả JSON duy nhất và đồng bộ qua bốn đích: Web (`.sao`), iOS/macOS (`SaolaUI` Swift), Android (`dev.saola.ui` Compose) và Desktop Rust (`saola-ui::desktop`).
+`saola-ui` định nghĩa **77 component** từ một đặc tả JSON duy nhất và đồng bộ qua bốn đích: Web (`.sao`), iOS/macOS (`SaolaUI` Swift), Android (`dev.saola.ui` Compose) và Desktop Rust (`saola-ui::desktop`).
 
 ## Cách nạp component
 
@@ -17,7 +17,7 @@ Nạp nhiều component từ gốc hoặc chỉ định rõ nhóm con:
 @use saolaui::overlays::{ Menu, MenuItem, Modal }
 ```
 
-## Đầy đủ 76 component theo nhóm
+## Đầy đủ 77 component theo nhóm
 
 | Nhóm | Số lượng | Các component |
 |---|---|---|
@@ -25,7 +25,7 @@ Nạp nhiều component từ gốc hoặc chỉ định rõ nhóm con:
 | Layout | 13 | `Scaffold`, `ScrollView`, `Box`, `Row`, `Stack`, `Grid`, `Card`, `Accordion`, `Carousel`, `Divider`, `Spacer`, `Hero`, `Footer` |
 | Actions | 5 | `Button`, `IconButton`, `Fab`, `Chip`, `Link` |
 | Inputs | 11 | `TextField`, `SearchField`, `Checkbox`, `Radio`, `Switch`, `Slider`, `Select`, `SelectOption`, `Segment`, `SegmentItem`, `DatePicker` |
-| Navigation | 9 | `TopAppBar`, `NavBar`, `NavRail`, `NavItem`, `Breadcrumbs`, `Breadcrumb`, `Tabs`, `TabItem`, `Pagination` |
+| Navigation | 10 | `TopAppBar`, `NavBar`, `NavRail`, `NavItem`, `Shortcut`, `Breadcrumbs`, `Breadcrumb`, `Tabs`, `TabItem`, `Pagination` |
 | Data | 15 | `ListItem`, `SectionHeader`, `Badge`, `Cover`, `Rating`, `ReorderList`, `ReorderItem`, `SwipeItem`, `SwipeAction`, `Stat`, `MediaCard`, `MiniPlayer`, `Table`, `TableRow`, `TableCell` |
 | Feedback | 5 | `Spinner`, `ProgressBar`, `Skeleton`, `Banner`, `EmptyState` |
 | Overlays | 6 | `Menu`, `MenuItem`, `Modal`, `Alert`, `Toast`, `Loading` |

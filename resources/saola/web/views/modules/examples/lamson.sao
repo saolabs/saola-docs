@@ -1,81 +1,118 @@
-@use saolaui::{ Hero, Footer, Grid, Card, Stack, Text, Icon, Accordion, Surface, Badge }
-
+{{-- Trang chủ lamson.ai dựng bằng Saola UI. Màu và cỡ chữ riêng: `.ex-lamson` trong app.css. Chỉ để trình diễn: các mục không dẫn đi đâu. --}}
+@use saolaui::{ Theme, Scaffold, NavRail, NavItem, NavBar, Divider, Row, Button, Segment, SegmentItem, Menu, MenuItem, Image, Text, Composer, IconButton, Shortcut, SectionHeader, Grid, ListItem, Avatar, Hero }
 @props {
     heading: string = '',
     pages: any[] = [],
     demo: Record<string, any> = {},
     seo: Record<string, any> = {}
 }
+@state drawer: boolean = false
 
 @await
 
 <template>
-    @extends(__layout__ + 'site', { seo: seo, tab: 'examples', drawer: false })
-    @section('meta:title', heading + ' — Saola')
-    @section('meta:canonical', seo.canonical)
-    @block('content')
-        <div class="ex">
-            <a class="ex-back" href="{{ href(__site.rp + 'examples.index') }}">← {{ trans('web.nav.examples') }}</a>
-            <Hero :eyebrow="demo.eyebrow" :title="demo.title" :subtitle="demo.lead">
-                <a class="btn btn-solid" href="https://lamson.ai/agents/explore" rel="noopener" data-nav="false">{{ demo.cta }}</a>
-                <a class="btn btn-line" href="https://lamson.ai/workspace" rel="noopener" data-nav="false">{{ demo.cta2 }}</a>
-            </Hero>
-            <Text align="center" color="onSurfaceVariant">{{ demo.note }}</Text>
-
-            <Card variant="outlined" :title="demo.demoTitle" :subtitle="demo.demoInput">
-                <Grid minItemWidth="220" gap="md">
-                    <Stack gap="xs" #foreach="demo.demoSteps as step">
-                        <Text weight="semibold">{{ step.title }}</Text>
-                        <Text variant="bodySmall" color="onSurfaceVariant">{{ step.text }}</Text>
-                    </Stack>
-                </Grid>
-                <Surface tone="primaryContainer" shape="md" padding="md"><Text>{{ demo.demoResult }}</Text></Surface>
-            </Card>
-
-            <h2 class="ex-h2">{{ demo.ecoTitle }}</h2>
-            <p class="ex-lead">{{ demo.ecoLead }}</p>
-            <Grid minItemWidth="300" gap="md">
-                <Card variant="filled" #foreach="demo.showcase as item">
-                    <Stack gap="sm" align="start">
-                        <Badge :label="item.tag" />
-                        <Text variant="titleMedium">{{ item.title }}</Text>
-                        <Text color="onSurfaceVariant">{{ item.text }}</Text>
-                    </Stack>
-                </Card>
-            </Grid>
-
-            <h2 class="ex-h2">{{ demo.featuresTitle }}</h2>
-            <Grid minItemWidth="260" gap="md">
-                <Card variant="outlined" #foreach="demo.features as feature">
-                    <Stack gap="sm">
-                        <Icon :name="feature.icon" :size="28" color="primary" />
-                        <Text variant="titleMedium">{{ feature.title }}</Text>
-                        <Text color="onSurfaceVariant">{{ feature.text }}</Text>
-                    </Stack>
-                </Card>
-            </Grid>
-
-            <h2 class="ex-h2">{{ demo.stepsTitle }}</h2>
-            <ol class="ex-steps">
-                <li #foreach="demo.steps as step">{{ step }}</li>
-            </ol>
-
-            <h2 class="ex-h2">{{ demo.faqTitle }}</h2>
-            <Stack gap="sm">
-                <Accordion #foreach="demo.faqs as faq" :title="faq.q">
-                    <Text>{{ faq.a }}</Text>
-                </Accordion>
-            </Stack>
-
-            <Surface tone="primaryContainer" shape="xl">
-                <Hero :title="demo.bandTitle" :subtitle="demo.bandText">
-                    <a class="btn btn-solid" href="https://lamson.ai/workspace" rel="noopener" data-nav="false">{{ demo.cta2 }}</a>
-                </Hero>
-            </Surface>
-
-            <Footer note="Lam Sơn AI — demo dựng bằng saola-ui">
-                <Text color="onSurfaceVariant">Trang thật: lamson.ai</Text>
-            </Footer>
-        </div>
-    @endblock
+    @section('meta:title', 'Lam Sơn AI')
+    <div class="ex-lamson">
+        <Theme surface="neutral" mode="light">
+            <Scaffold :drawerOpen="drawer" :drawerOnly="!drawer" :sidebarWidth="260" @drawerClose(setDrawer(false))>
+                    <NavRail #slot="rail" :compact="true">
+                        <template #slot="header">
+                            <a href="{{ href(__site.rp + 'examples.index') }}" aria-label="{{ trans('web.nav.examples') }}"><div class="ex-lamson__mark ex-lamson__mark--28"><Image src="/examples/lamson-mark.png" alt="Lam Sơn" fit="contain" /></div></a>
+                            <IconButton icon="chevron-right" label="Mở thanh bên" size="sm" @click(setDrawer(!drawer)) />
+                        </template>
+                        <NavItem icon="message-circle" label="Trò chuyện" :compact="true" :active="true" />
+                        <NavItem icon="palette" label="Thiết kế" :compact="true" />
+                        <NavItem icon="sparkles" label="Trợ lý" :compact="true" />
+                        <Divider />
+                        <NavItem icon="briefcase" label="Làm Việc" :compact="true" />
+                        <NavItem icon="book-closed" label="Giáo dục" :compact="true" />
+                        <Divider />
+                        <NavItem icon="file-text" label="Tài liệu" :compact="true" />
+                        <NavItem icon="layout" label="Studio" :compact="true" />
+                        <template #slot="footer">
+                            <IconButton icon="pencil" label="Gửi góp ý" />
+                            <IconButton icon="power" label="Đăng nhập" variant="filled" size="sm" />
+                        </template>
+                    </NavRail>
+                    <div #slot="sidebar" class="ex-lamson__drawer">
+                    <ListItem icon="message-circle" headline="Trò chuyện" :selected="true" />
+                    <ListItem icon="palette" headline="Thiết kế" />
+                    <ListItem icon="sparkles" headline="Trợ lý" />
+                    <ListItem icon="briefcase" headline="Làm Việc" />
+                    <ListItem icon="book-closed" headline="Giáo dục" />
+                    <ListItem icon="file-text" headline="Tài liệu" />
+                    <ListItem icon="layout" headline="Studio" />
+                </div>
+                    <div #slot="header" class="ex-lamson__bar">
+                        <Row><Button variant="text" size="sm" icon="history-dashed">Chat tạm thời</Button></Row>
+                        <Segment>
+                            <SegmentItem label="Trò chuyện" icon="message-circle" :selected="true" />
+                            <SegmentItem label="Làm Việc" icon="briefcase" />
+                            <SegmentItem label="Giáo dục" icon="book-closed" />
+                        </Segment>
+                        <Row gap="sm" justify="end">
+                            <Button variant="text" size="sm">Giới thiệu</Button>
+                            <Menu icon="globe" label="VI">
+                                <MenuItem label="Tiếng Việt" :selected="true" />
+                                <MenuItem label="English" />
+                            </Menu>
+                        </Row>
+                    </div>
+                    <div #slot="topBar" class="ex-lamson__bar ex-lamson__bar--narrow">
+                        <Row gap="sm">
+                            <IconButton icon="menu" label="Mở thanh bên" @click(setDrawer(true)) />
+                            <div class="ex-lamson__mark ex-lamson__mark--28"><Image src="/examples/lamson-mark.png" alt="Lam Sơn" fit="contain" /></div>
+                        </Row>
+                        <Row gap="sm" justify="end">
+                            <Button variant="text" size="sm">Giới thiệu</Button>
+                            <IconButton icon="history-dashed" label="Chat tạm thời" />
+                            <Menu icon="globe" label="VI">
+                                <MenuItem label="Tiếng Việt" :selected="true" />
+                                <MenuItem label="English" />
+                            </Menu>
+                        </Row>
+                    </div>
+                    <NavBar #slot="bottomBar" variant="floating">
+                        <NavItem icon="message-circle" label="Trò chuyện" :active="true" />
+                        <NavItem icon="sparkles" label="Agent" />
+                        <NavItem icon="file-text" label="Tài liệu" />
+                        <NavItem icon="grid" label="Thêm" @click(setDrawer(true)) />
+                    </NavBar>
+                <div class="ex-lamson__scroll">
+                    <div class="ex-lamson__welcome">
+                        <div class="ex-lamson__mark ex-lamson__mark--64"><Image src="/examples/lamson-mark.png" alt="" fit="contain" /></div>
+                        <Hero title="Hôm nay bạn muốn tìm hiểu gì?" subtitle="Hỏi nhanh, tra cứu web có nguồn, hoặc giao AI nghiên cứu sâu." />
+                    </div>
+                    <Composer sendIcon="arrow-up" placeholder="Hỏi bất cứ điều gì… · gõ / để dùng kỹ năng">
+                            <IconButton #slot="leading" icon="plus" label="Thêm tệp hoặc tài liệu" />
+                        <template #slot="trailing">
+                            <IconButton icon="message-circle" label="Chế độ trả lời" />
+                            <IconButton icon="gauge" label="Chọn model" />
+                        </template>
+                    </Composer>
+                    <Row justify="center" :wrap="true" gap="sm">
+                        <Shortcut icon="palette" label="Thiết kế" tone="accent" />
+                        <Shortcut icon="sparkles" label="Trợ lý" tone="default" />
+                        <Shortcut icon="briefcase" label="Làm Việc" tone="default" />
+                        <Shortcut icon="file-text" label="Tài liệu" tone="default" />
+                        <Shortcut icon="book-closed" label="Giáo dục" tone="default" />
+                        <Shortcut icon="plus" label="Thêm" tone="muted" />
+                    </Row>
+                    <SectionHeader title="Tổng hợp" actionLabel="Xem thêm" />
+                    <Grid :minItemWidth="240" gap="sm">
+                        <ListItem variant="outlined" :lines="3" headline="Báo cáo điều hành cuối ngày" supporting="Tổng hợp cập nhật phòng ban thành báo cáo điều hành có số liệu nguồn, rủi ro, quyết định và việc theo dõi.">
+                                <Avatar #slot="leading" name="Báo cáo điều hành cuối ngày" shape="rounded" :size="34" />
+                        </ListItem>
+                        <ListItem variant="outlined" :lines="3" headline="Trợ lý tư vấn bán hàng đa kênh" supporting="Soạn câu trả lời tư vấn và báo giá dựa trên hội thoại, danh mục và chính sách do người dùng cung cấp.">
+                                <Avatar #slot="leading" name="Trợ lý tư vấn bán hàng đa kênh" shape="rounded" :size="34" />
+                        </ListItem>
+                        <ListItem variant="outlined" :lines="3" headline="Trợ lý vận hành gian hàng thương mại điện tử" supporting="Rà bản xuất đơn hàng/sản phẩm, phân loại vấn đề và soạn danh sách xử lý để người vận hành duyệt.">
+                                <Avatar #slot="leading" name="Trợ lý vận hành gian hàng thương mại điện tử" shape="rounded" :size="34" />
+                        </ListItem>
+                    </Grid>
+                    <Text variant="bodySmall" color="onSurfaceVariant" align="center">AI có thể sai. Hãy kiểm tra thông tin quan trọng.</Text>
+                </div>
+            </Scaffold>
+        </Theme>
+    </div>
 </template>

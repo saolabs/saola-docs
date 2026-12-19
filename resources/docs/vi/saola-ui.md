@@ -73,11 +73,11 @@ Luôn dựng bộ chọn ngôn ngữ bằng `Menu` có `caret="true"` và `MenuI
 |---|---|
 | Nền tảng (Foundation) | `Theme`, `Surface`, `Text`, `Strong`, `Em`, `Icon`, `Image`, `Divider`, `Spacer`, `Box` |
 | Bố cục (Layout) | `Scaffold`, `ScrollView`, `Row`, `Stack`, `Grid`, `SectionHeader` |
-| Điều hướng (Navigation) | `TopAppBar`, `NavBar`, `NavRail`, `NavItem`, `Breadcrumbs`, `Breadcrumb`, `Tabs`, `TabItem`, `Pagination`, `Link` |
+| Điều hướng (Navigation) | `TopAppBar`, `NavBar`, `NavRail`, `NavItem`, `Shortcut`, `Breadcrumbs`, `Breadcrumb`, `Tabs`, `TabItem`, `Pagination`, `Link` |
 | Hành động & Nhập liệu | `Button`, `IconButton`, `Fab`, `TextField`, `SearchField`, `Select`, `Checkbox`, `Radio`, `Switch`, `Slider`, `DatePicker`, `Composer` |
 | Lớp phủ & Phản hồi | `Menu`, `MenuItem`, `Modal`, `Alert`, `Toast`, `Badge`, `Spinner`, `ProgressBar`, `Skeleton`, `Banner`, `EmptyState`, `Stat` |
 
-Bảng props, sự kiện và slot của cả 76 thành phần nằm ở `resources/COMPONENTS.md` trong `saola-ui` (sinh từ đặc tả).
+Bảng props, sự kiện và slot của cả 77 thành phần nằm ở `resources/COMPONENTS.md` trong `saola-ui` (sinh từ đặc tả).
 
 ### Bước tiếp theo
 

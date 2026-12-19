@@ -16,11 +16,11 @@ const PAGES: [(&str, &str, [&str; 2], [&str; 2]); 6] = [
         "sparkles",
         [
             "Lam Son AI home",
-            "A product landing page: hero, features, FAQ and footer (in Vietnamese).",
+            "The lamson.ai home page built from Saola UI: rail, composer, shortcuts and featured assistants.",
         ],
         [
             "Trang chủ Lam Sơn AI",
-            "Trang giới thiệu sản phẩm: phần mở đầu, tính năng, hỏi đáp và chân trang.",
+            "Trang chủ lamson.ai dựng bằng Saola UI: thanh bên, ô hỏi, lối tắt và các trợ lý mẫu.",
         ],
     ),
     (
@@ -128,7 +128,6 @@ async fn render(locale: Locale, slug: Option<&'static str>, request: Request) ->
 /// Sample content of one demo.
 fn demo(slug: &str) -> Value {
     match slug {
-        "lamson" => serde_json::from_str(include_str!("lamson.json")).expect("lamson.json is valid"),
         "music" => json!({
             "albums": [
                 { "title": "Night Drive", "artist": "The Saolas" },

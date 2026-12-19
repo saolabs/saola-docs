@@ -433,9 +433,7 @@ const GROUPS: &[GroupDef] = &[
                 name: "Footer",
                 desc_en: "Site footer with free content and a closing note.",
                 desc_vi: "Chân trang với nội dung tự do và dòng ghi chú cuối.",
-                props: &[
-                    ("note", "string", "''"),
-                ],
+                props: &[("note", "string", "''")],
                 slots: "default",
                 code: "<Footer note=\"© 2026 Saola\">\n    <Link to=\"web.home\">Home</Link>\n</Footer>",
             },
@@ -647,7 +645,7 @@ const GROUPS: &[GroupDef] = &[
         title_vi: "Điều hướng (Navigation)",
         summary_en: "Top app bars, bottom navigation bars, desktop side rails, nav items, breadcrumb trails, tabs and pagination.",
         summary_vi: "Thanh tiêu đề ứng dụng, thanh tab dưới, thanh điều hướng bên desktop breadcrumb, tab và phân trang.",
-        import_line: "@use saolaui::{ TopAppBar, NavBar, NavRail, NavItem, Breadcrumbs, Breadcrumb, Tabs, TabItem, Pagination }",
+        import_line: "@use saolaui::{ TopAppBar, NavBar, NavRail, NavItem, Shortcut, Breadcrumbs, Breadcrumb, Tabs, TabItem, Pagination }",
         components: &[
             CompDef {
                 name: "TopAppBar",
@@ -690,6 +688,18 @@ const GROUPS: &[GroupDef] = &[
                 ],
                 slots: "",
                 code: "<NavItem icon=\"sparkles\" label=\"Saola UI\" :active=\"true\" badge=\"61\" to=\"web.ui.show\" :params=\"{ group: 'foundation' }\" />",
+            },
+            CompDef {
+                name: "Shortcut",
+                desc_en: "Round icon tile with a label underneath, for the shortcuts on a home screen.",
+                desc_vi: "Ô tròn chứa icon, nhãn bên dưới: lối tắt trên trang chủ.",
+                props: &[
+                    ("icon", "icon", "required"),
+                    ("label", "string", "required"),
+                    ("tone", "string", "'default'"),
+                ],
+                slots: "",
+                code: "<Shortcut icon=\"palette\" label=\"Design\" tone=\"accent\" />",
             },
             CompDef {
                 name: "Breadcrumbs & Breadcrumb",
@@ -860,9 +870,7 @@ const GROUPS: &[GroupDef] = &[
                 name: "Table",
                 desc_en: "Data table built from TableRow and TableCell; columns share the width equally.",
                 desc_vi: "Bảng dữ liệu ghép từ TableRow và TableCell; các cột chia đều bề ngang.",
-                props: &[
-                    ("label", "string", "''"),
-                ],
+                props: &[("label", "string", "''")],
                 slots: "default",
                 code: "<Table label=\"Invoices\">\n    <TableRow :header=\"true\"><TableCell text=\"Plan\" /><TableCell text=\"Price\" align=\"end\" /></TableRow>\n    <TableRow><TableCell text=\"Pro\" /><TableCell text=\"299.000 đ\" align=\"end\" /></TableRow>\n</Table>",
             },
@@ -870,10 +878,7 @@ const GROUPS: &[GroupDef] = &[
                 name: "TableRow",
                 desc_en: "One row of a Table.",
                 desc_vi: "Một hàng của Table.",
-                props: &[
-                    ("header", "boolean", "false"),
-                    ("selected", "boolean", "false"),
-                ],
+                props: &[("header", "boolean", "false"), ("selected", "boolean", "false")],
                 slots: "default",
                 code: "<TableRow :selected=\"true\" @click(pick())><TableCell text=\"Pro\" /></TableRow>",
             },
@@ -881,10 +886,7 @@ const GROUPS: &[GroupDef] = &[
                 name: "TableCell",
                 desc_en: "One cell, with plain text or any content.",
                 desc_vi: "Một ô, chứa chữ hoặc nội dung bất kỳ.",
-                props: &[
-                    ("text", "string", "''"),
-                    ("align", "start | end", "'start'"),
-                ],
+                props: &[("text", "string", "''"), ("align", "start | end", "'start'")],
                 slots: "default",
                 code: "<TableCell text=\"299.000 đ\" align=\"end\" />",
             },
@@ -1055,10 +1057,7 @@ const GROUPS: &[GroupDef] = &[
                 name: "CodeBlock",
                 desc_en: "Monospace code with its language and a copy button.",
                 desc_vi: "Khối mã đơn cách kèm tên ngôn ngữ và nút sao chép.",
-                props: &[
-                    ("code", "string", "required"),
-                    ("language", "string", "''"),
-                ],
+                props: &[("code", "string", "required"), ("language", "string", "''")],
                 slots: "",
                 code: "<CodeBlock language=\"bash\" code=\"cargo add saola-ui\" />",
             },
@@ -1066,9 +1065,7 @@ const GROUPS: &[GroupDef] = &[
                 name: "TypingIndicator",
                 desc_en: "Three pulsing dots while a reply is on its way.",
                 desc_vi: "Ba chấm nhấp nháy khi đang chờ trả lời.",
-                props: &[
-                    ("label", "string", "'Đang trả lời'"),
-                ],
+                props: &[("label", "string", "'Đang trả lời'")],
                 slots: "",
                 code: "<TypingIndicator />",
             },

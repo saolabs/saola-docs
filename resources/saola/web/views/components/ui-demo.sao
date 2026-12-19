@@ -1,4 +1,4 @@
-@use saolaui::{ Theme, Surface, Text, Strong, Em, Icon, Image, Avatar, ScrollView, Box, Row, Stack, Grid, Card, Accordion, Carousel, Divider, Spacer, Button, IconButton, Fab, Chip, Link, TextField, SearchField, Checkbox, Radio, Switch, Slider, Select, SelectOption, Segment, SegmentItem, DatePicker, TopAppBar, NavBar, NavItem, Breadcrumbs, Breadcrumb, ListItem, SectionHeader, Badge, Cover, Rating, ReorderList, ReorderItem, SwipeItem, SwipeAction, Spinner, ProgressBar, Skeleton, Menu, MenuItem, Modal, Alert, Toast, Loading, Message, Composer, Tabs, TabItem, Pagination, Banner, EmptyState, Stat, MediaCard, MiniPlayer, Table, TableRow, TableCell, Hero, Footer, CodeBlock, TypingIndicator }
+@use saolaui::{ Theme, Surface, Text, Strong, Em, Icon, Image, Avatar, ScrollView, Box, Row, Stack, Grid, Card, Accordion, Carousel, Divider, Spacer, Button, IconButton, Fab, Chip, Link, TextField, SearchField, Checkbox, Radio, Switch, Slider, Select, SelectOption, Segment, SegmentItem, DatePicker, TopAppBar, NavBar, NavItem, Breadcrumbs, Breadcrumb, ListItem, SectionHeader, Badge, Cover, Rating, ReorderList, ReorderItem, SwipeItem, SwipeAction, Spinner, ProgressBar, Skeleton, Menu, MenuItem, Modal, Alert, Toast, Loading, Message, Composer, Tabs, TabItem, Pagination, Banner, EmptyState, Stat, MediaCard, MiniPlayer, Table, TableRow, TableCell, Hero, Footer, CodeBlock, TypingIndicator, Shortcut }
 
 @prop name: string = ''
 
@@ -102,6 +102,12 @@
                     <NavItem icon="book" label="Docs" :active="demoTab === 1" @click(setDemoTab(1)) />
                 </NavBar>
             </Surface>
+        @elseif(name === 'Shortcut')
+            <Row gap="sm">
+                <Shortcut icon="palette" label="Design" tone="accent" />
+                <Shortcut icon="briefcase" label="Work" />
+                <Shortcut icon="plus" label="More" tone="muted" />
+            </Row>
         @elseif(name === 'ScrollView')
             <Surface shape="md" :border="true" padding="sm">
                 <div class="ui-scroll-preview">

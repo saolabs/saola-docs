@@ -22,7 +22,7 @@ Saola là hệ sinh thái phát triển ứng dụng toàn diện xây trên **L
 1. **`saola-kit` (Backend Rust & Contexts)** — Tổ chức ứng dụng theo context (`web`, `admin`, `api`), module hóa tính năng (`SaolaModule`), phản hồi trang `SaolaPage`, Repository/Mask, phân quyền RBAC, token Sanctum, gửi Mail và bộ lệnh `saola:*`.
 2. **Ngôn ngữ view `.sao`** — Viết mỗi màn hình một lần với khai báo tường minh `@use`, `@prop`, `@state`, `@computed`, template quen thuộc và tập con TypeScript chặt chẽ.
 3. **`rust-saoc` (`saola-compiler`)** — Trình biên dịch duy nhất sinh ra **MiniJinja** (SSR), **TypeScript/JS** (SPA trình duyệt), **SwiftUI** (iOS & macOS) và **Jetpack Compose** (Android).
-4. **`saola-ui`** — Bộ 76 thành phần giao diện thích ứng (`Theme`, `Scaffold`, `Button`, `TextField`, `SearchField`, `Menu`, `Modal`, `NavBar`...) từ một đặc tả JSON dùng chung cho Web, SwiftUI, Compose và Rust desktop.
+4. **`saola-ui`** — Bộ 77 thành phần giao diện thích ứng (`Theme`, `Scaffold`, `Button`, `TextField`, `SearchField`, `Menu`, `Modal`, `NavBar`...) từ một đặc tả JSON dùng chung cho Web, SwiftUI, Compose và Rust desktop.
 5. **`@saolabs/client` (Web Runtime)** — Runtime trình duyệt gọn nhẹ đảm nhiệm hydrate SSR, router history/hash, state phản ứng, dịch vụ HTTP và đa ngôn ngữ.
 6. **`saola-native` (Native Runtime & Bridges)** — Thư viện Swift, Kotlin và Rust cung cấp `SaolaRouter`, `SaolaHttp`, Keychain/EncryptedPrefs, sinh trắc học, camera, chọn tệp và `jsmod`.
 
