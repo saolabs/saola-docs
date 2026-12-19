@@ -1,0 +1,47 @@
+@use saolaui::{ Message, Composer, CodeBlock, TypingIndicator, Text, Stack, Chip, Row }
+
+@props {
+    heading: string = '',
+    pages: any[] = [],
+    demo: Record<string, any> = {},
+    seo: Record<string, any> = {}
+}
+
+@state sent: string[] = []
+
+<script setup lang="ts">
+    function send(text: string) {
+        if (text.trim()) setSent([...sent, text.trim()]);
+    }
+</script>
+
+@await
+
+<template>
+    @extends(__layout__ + 'site', { seo: seo, tab: 'examples', drawer: false })
+    @section('meta:title', heading + ' — Saola')
+    @section('meta:canonical', seo.canonical)
+    @block('content')
+        <div class="ex">
+            <a class="ex-back" href="{{ href(__site.rp + 'examples.index') }}">← {{ trans('web.nav.examples') }}</a>
+            <Stack gap="md">
+                <Message role="user" name="You"><Text>How do I add the component library?</Text></Message>
+                <Message role="assistant" name="Assistant">
+                    <Stack gap="sm">
+                        <Text>Add the crate, then import what you need in a view.</Text>
+                        <CodeBlock language="bash" code="cargo add saola-ui" />
+                    </Stack>
+                </Message>
+                <Message role="user" name="You" #foreach="sent as message"><Text>{{ message }}</Text></Message>
+                @if(sent.length)
+                    <TypingIndicator />
+                @endif
+                <Row gap="sm" wrap="true">
+                    <Chip label="Show a table" @click(send('Show a table')) />
+                    <Chip label="Build for iOS" @click(send('Build for iOS')) />
+                </Row>
+                <Composer placeholder="Ask anything…" @send(send($event)) />
+            </Stack>
+        </div>
+    @endblock
+</template>

@@ -1,0 +1,42 @@
+@use saolaui::{ Grid, Stat, Table, TableRow, TableCell, Badge, SectionHeader }
+
+@props {
+    heading: string = '',
+    pages: any[] = [],
+    demo: Record<string, any> = {},
+    seo: Record<string, any> = {}
+}
+
+@await
+
+<template>
+    @extends(__layout__ + 'site', { seo: seo, tab: 'examples', drawer: false })
+    @section('meta:title', heading + ' — Saola')
+    @section('meta:canonical', seo.canonical)
+    @block('content')
+        <div class="ex">
+            <a class="ex-back" href="{{ href(__site.rp + 'examples.index') }}">← {{ trans('web.nav.examples') }}</a>
+            <h1 class="ex-title">{{ heading }}</h1>
+            <Grid minItemWidth="200" gap="md">
+                <Stat #foreach="demo.stats as stat" :label="stat.label" :value="stat.value" :hint="stat.hint" :tone="stat.tone" />
+            </Grid>
+            <SectionHeader title="Recent invoices" />
+            <Table label="Recent invoices">
+                <TableRow header="true">
+                    <TableCell text="Invoice" />
+                    <TableCell text="Customer" />
+                    <TableCell text="Amount" align="end" />
+                    <TableCell text="Status" align="end" />
+                </TableRow>
+                <TableRow #foreach="demo.invoices as invoice" #key="invoice.id">
+                    <TableCell :text="invoice.id" />
+                    <TableCell :text="invoice.customer" />
+                    <TableCell :text="invoice.amount" align="end" />
+                    <TableCell align="end">
+                        <Badge :label="invoice.status" :tone="invoice.status === 'Overdue' ? 'error' : 'neutral'" />
+                    </TableCell>
+                </TableRow>
+            </Table>
+        </div>
+    @endblock
+</template>

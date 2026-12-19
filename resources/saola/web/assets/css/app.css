@@ -371,3 +371,13 @@ a { color: var(--brand-deep); }
     .pager-title { font-size: 14.5px; }
     .ui-comp-head { flex-direction: column; align-items: flex-start; }
 }
+
+/* /examples — demo pages */
+.ex { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 1040px; margin: 0 auto; padding: 24px 20px 56px; box-sizing: border-box; }
+.ex-back { align-self: flex-start; font-size: 14px; }
+.ex-title { margin: 0; font-size: 32px; line-height: 1.2; }
+.ex-h2 { margin: 24px 0 0; font-size: 24px; line-height: 1.3; text-align: center; }
+.ex-lead { max-width: 640px; margin: 0 auto; text-align: center; }
+.ex-card { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+.ex-steps { display: flex; flex-direction: column; gap: 8px; margin: 0; padding-inline-start: 24px; }
+.ex-player { position: sticky; bottom: 8px; }

@@ -1,0 +1,48 @@
+@use saolaui::{ Card, Stack, TextField, Switch, Slider, Button, Avatar, Row, Text, Banner }
+
+@props {
+    heading: string = '',
+    pages: any[] = [],
+    demo: Record<string, any> = {},
+    seo: Record<string, any> = {}
+}
+
+@state fullName: string = 'An Nguyen'
+@state notify: boolean = true
+@state textSize: number = 15
+@state saved: boolean = false
+
+@await
+
+<template>
+    @extends(__layout__ + 'site', { seo: seo, tab: 'examples', drawer: false })
+    @section('meta:title', heading + ' — Saola')
+    @section('meta:canonical', seo.canonical)
+    @block('content')
+        <div class="ex">
+            <a class="ex-back" href="{{ href(__site.rp + 'examples.index') }}">← {{ trans('web.nav.examples') }}</a>
+            <h1 class="ex-title">{{ heading }}</h1>
+            @if(saved)
+                <Banner tone="success" title="Saved" message="This demo keeps changes only until you leave the page." />
+            @endif
+            <Card variant="outlined" title="Profile">
+                <Stack gap="md">
+                    <Row gap="md" align="center">
+                        <Avatar :name="fullName" :size="56" />
+                        <Text variant="titleMedium">{{ fullName }}</Text>
+                    </Row>
+                    <TextField label="Display name" :value="fullName" @input(setFullName($event)) />
+                    <TextField label="About" multiline="true" placeholder="A few words about you" />
+                </Stack>
+            </Card>
+            <Card variant="outlined" title="Preferences">
+                <Stack gap="md">
+                    <Switch label="Email notifications" :checked="notify" @change(setNotify($event)) />
+                    <Text>Text size: {{ textSize }}</Text>
+                    <Slider :value="textSize" :min="12" :max="20" @change(setTextSize($event)) />
+                </Stack>
+            </Card>
+            <Button @click(setSaved(true))>Save</Button>
+        </div>
+    @endblock
+</template>

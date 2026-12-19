@@ -1,0 +1,53 @@
+@use saolaui::{ SectionHeader, Carousel, MediaCard, ListItem, MiniPlayer, Text, Box }
+
+@props {
+    heading: string = '',
+    pages: any[] = [],
+    demo: Record<string, any> = {},
+    seo: Record<string, any> = {}
+}
+
+@state track: string = 'Headlights'
+@state artist: string = 'The Saolas'
+@state playing: boolean = false
+
+<script setup lang="ts">
+    function play(name: string, by: string) {
+        setTrack(name);
+        setArtist(by);
+        setPlaying(true);
+    }
+</script>
+
+@await
+
+<template>
+    @extends(__layout__ + 'site', { seo: seo, tab: 'examples', drawer: false })
+    @section('meta:title', heading + ' — Saola')
+    @section('meta:canonical', seo.canonical)
+    @block('content')
+        <div class="ex">
+            <a class="ex-back" href="{{ href(__site.rp + 'examples.index') }}">← {{ trans('web.nav.examples') }}</a>
+            <h1 class="ex-title">{{ heading }}</h1>
+            <SectionHeader title="New releases" />
+            <Carousel gap="md" padding="xs">
+                <Box width="160" #foreach="demo.albums as album">
+                    <MediaCard :title="album.title" :subtitle="album.artist" icon="play" @click(play(album.title, album.artist)) />
+                </Box>
+            </Carousel>
+            <SectionHeader title="Artists" />
+            <Carousel gap="md" padding="xs">
+                <Box width="128" #foreach="demo.artists as artist">
+                    <MediaCard :title="artist" shape="circle" icon="user" />
+                </Box>
+            </Carousel>
+            <SectionHeader title="Top tracks" />
+            <ListItem #foreach="demo.tracks as item" :headline="item.title" :supporting="item.artist" icon="play" :selected="track === item.title" @click(play(item.title, item.artist))>
+                <Text #slot="trailing" variant="bodySmall" color="onSurfaceVariant" tabularNums="true">{{ item.time }}</Text>
+            </ListItem>
+            <div class="ex-player">
+                <MiniPlayer :title="track" :subtitle="artist" :playing="playing" :progress="40" @toggle(setPlaying(!playing)) />
+            </div>
+        </div>
+    @endblock
+</template>

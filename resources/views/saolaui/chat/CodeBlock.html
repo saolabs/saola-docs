@@ -1,0 +1,8 @@
+{% set language = language | default('') %}{% set suiLayoutStyle = suiLayoutStyle | default('') %}{% set suiHidden = suiHidden | default(false) %}{% set suiClass = suiClass | default('') %}{% set suiStyle = suiStyle | default('') %}<!--s:v:{{ __VIEW_ID__ }}-s--><div class="{{ __VIEW_ID__ }}-e1 sui-code {{ 'sui-hidden' if truthy(suiHidden) else '' }} {{ '' if (suiClass) is none else (suiClass) }}"{% set __a = (suiLayoutStyle + suiStyle) %}{% if __a is not none and __a is not false %} style="{{ __a }}"{% endif %}>
+        <div class="{{ __VIEW_ID__ }}-e11 sui-code__head">
+            <span class="{{ __VIEW_ID__ }}-e111"><!--s:o:{{ __VIEW_ID__ }}-e111o1-s-->{{ '' if (language) is none else (language) }}<!--s:o:{{ __VIEW_ID__ }}-e111o1-e--></span>
+            <button class="{{ __VIEW_ID__ }}-e112 sui-code__copy" type="button" aria-label="Sao chép">
+<!--s:c:{{ __VIEW_ID__ }}-e112c1-s-->{% with name='copy', size=18, __VIEW_ID__=__VIEW_ID__ ~ '-e112c1' %}{% include 'saolaui.foundation.Icon' %}{% endwith %}<!--s:c:{{ __VIEW_ID__ }}-e112c1-e--></button>
+        </div>
+        <pre class="{{ __VIEW_ID__ }}-e12 sui-code__body"><code class="{{ __VIEW_ID__ }}-e121"><!--s:o:{{ __VIEW_ID__ }}-e121o1-s-->{{ '' if (code) is none else (code) }}<!--s:o:{{ __VIEW_ID__ }}-e121o1-e--></code></pre>
+    </div><!--s:v:{{ __VIEW_ID__ }}-e-->

@@ -1,4 +1,4 @@
-@use saolaui::{ Theme, Surface, Text, Strong, Em, Icon, Image, Avatar, ScrollView, Box, Row, Stack, Grid, Card, Accordion, Carousel, Divider, Spacer, Button, IconButton, Fab, Chip, Link, TextField, SearchField, Checkbox, Radio, Switch, Slider, Select, SelectOption, Segment, SegmentItem, DatePicker, TopAppBar, NavBar, NavItem, Breadcrumbs, Breadcrumb, ListItem, SectionHeader, Badge, Cover, Rating, ReorderList, ReorderItem, SwipeItem, SwipeAction, Spinner, ProgressBar, Skeleton, Menu, MenuItem, Modal, Alert, Toast, Loading, Message, Composer, Tabs, TabItem, Pagination, Banner, EmptyState, Stat }
+@use saolaui::{ Theme, Surface, Text, Strong, Em, Icon, Image, Avatar, ScrollView, Box, Row, Stack, Grid, Card, Accordion, Carousel, Divider, Spacer, Button, IconButton, Fab, Chip, Link, TextField, SearchField, Checkbox, Radio, Switch, Slider, Select, SelectOption, Segment, SegmentItem, DatePicker, TopAppBar, NavBar, NavItem, Breadcrumbs, Breadcrumb, ListItem, SectionHeader, Badge, Cover, Rating, ReorderList, ReorderItem, SwipeItem, SwipeAction, Spinner, ProgressBar, Skeleton, Menu, MenuItem, Modal, Alert, Toast, Loading, Message, Composer, Tabs, TabItem, Pagination, Banner, EmptyState, Stat, MediaCard, MiniPlayer, Table, TableRow, TableCell, Hero, Footer, CodeBlock, TypingIndicator }
 
 @prop name: string = ''
 
@@ -29,6 +29,31 @@
                     </Row>
                 </Surface>
             </Theme>
+        @elseif(name === 'MediaCard')
+            <Row gap="md">
+                <Box width="140"><MediaCard title="Night Drive" subtitle="Saola Band" /></Box>
+                <Box width="140"><MediaCard title="Saola Band" shape="circle" icon="users" /></Box>
+            </Row>
+        @elseif(name === 'MiniPlayer')
+            <MiniPlayer title="Night Drive" subtitle="Saola Band" :progress="40" />
+        @elseif(name === 'Table' || name === 'TableRow' || name === 'TableCell')
+            <Table label="Invoices">
+                <TableRow :header="true"><TableCell text="Plan" /><TableCell text="Price" align="end" /></TableRow>
+                <TableRow><TableCell text="Free" /><TableCell text="0 đ" align="end" /></TableRow>
+                <TableRow :selected="true"><TableCell text="Pro" /><TableCell text="299.000 đ" align="end" /></TableRow>
+            </Table>
+        @elseif(name === 'Hero')
+            <Hero eyebrow="saola-ui" title="Write once" subtitle="Web and native from one source">
+                <Button>Get started</Button>
+            </Hero>
+        @elseif(name === 'Footer')
+            <Footer note="© 2026 Saola">
+                <Text>Docs · Components · GitHub</Text>
+            </Footer>
+        @elseif(name === 'CodeBlock')
+            <CodeBlock language="bash" code="cargo add saola-ui" />
+        @elseif(name === 'TypingIndicator')
+            <TypingIndicator />
         @elseif(name === 'Surface')
             <Surface tone="surfaceContainerLow" shape="lg" :border="true" padding="md">
                 <Text variant="titleMedium" weight="semibold">System status: Operational</Text>

@@ -33,6 +33,7 @@
                             <a @class({ 'topnav-link': true, 'topnav-on': tab === 'home' }) href="{{ href(__site.rp + 'home') }}">{{ trans('web.nav.home') }}</a>
                             <a @class({ 'topnav-link': true, 'topnav-on': tab === 'docs' }) href="{{ href(__site.rp + 'docs.show', { slug: 'introduction' }) }}">{{ trans('web.nav.docs') }}</a>
                             <a @class({ 'topnav-link': true, 'topnav-on': tab === 'ui' }) href="{{ href(__site.rp + 'ui.show', { group: 'foundation' }) }}">{{ trans('web.nav.ui') }}</a>
+                            <a @class({ 'topnav-link': true, 'topnav-on': tab === 'examples' }) href="{{ href(__site.rp + 'examples.index') }}">{{ trans('web.nav.examples') }}</a>
                             <a @class({ 'topnav-link': true, 'topnav-on': tab === 'native' }) href="{{ href(__site.rp + 'docs.show', { slug: 'native' }) }}">{{ trans('web.nav.native') }}</a>
                         </nav>
                     </div>
@@ -56,6 +57,7 @@
                 <NavItem icon="home" :label="trans('web.nav.home')" :active="tab === 'home'" :to="__site.rp + 'home'" />
                 <NavItem icon="book" :label="trans('web.nav.docs')" :active="tab === 'docs'" :to="__site.rp + 'docs.show'" :params="{ slug: 'introduction' }" />
                 <NavItem icon="sparkles" :label="trans('web.nav.ui')" :active="tab === 'ui'" :to="__site.rp + 'ui.show'" :params="{ group: 'foundation' }" />
+                <NavItem icon="panel-left" :label="trans('web.nav.examples')" :active="tab === 'examples'" :to="__site.rp + 'examples.index'" />
             </NavBar>
             <ScrollView fill="true">
                 <div class="shell-frame">

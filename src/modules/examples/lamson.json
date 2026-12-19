@@ -1,0 +1,100 @@
+{
+  "eyebrow": "Nền tảng AI Agent & Không gian làm việc số",
+  "title": "Lam Sơn AI: trợ lý AI thông minh cho mọi công việc chuyên môn",
+  "lead": "Lam Sơn AI giúp bạn làm việc và học tập hằng ngày với Lam Sơn Cowork, Lam Sơn Edu, Lam Sơn Docs, Lam Sơn Design và Lam Sơn Studio. Bạn có thể dùng trợ lý theo từng nghiệp vụ hoặc kết nối máy chủ AI riêng của đơn vị.",
+  "cta": "Khám phá kho trợ lý",
+  "cta2": "Tìm hiểu Không gian làm việc",
+  "note": "Thư mục hồ sơ đa ngành · Bảo mật dữ liệu & máy chủ AI riêng · Lam Sơn Docs & MCP",
+  "demoTitle": "Ví dụ minh họa · Xử lý hồ sơ",
+  "demoInput": "Thư mục làm việc · Tệp PDF scan (OCR tiếng Việt) · Bảng số liệu",
+  "demoResult": "Mở tài liệu trong Lam Sơn Docs để rà soát và biên tập.",
+  "demoSteps": [
+    {
+      "title": "Đọc tệp, OCR & Bóc tách thông tin",
+      "text": "Trích xuất văn bản kèm số trang [Trang N], tự động bóc tách số ký hiệu, cơ quan ban hành và kiểm soát độ mật."
+    },
+    {
+      "title": "Tính toán chính xác & Đối chiếu chuyên môn",
+      "text": "Tính toán số liệu chính xác (calc, number_to_words), đếm ngày làm việc và tra cứu căn cứ pháp lý."
+    },
+    {
+      "title": "Xuất tài liệu mới vào thư mục làm việc",
+      "text": "Tạo văn bản Word chuẩn thể thức NĐ 30/2020 hoặc slide thuyết trình kèm trích dẫn kiểm chứng."
+    }
+  ],
+  "ecoTitle": "Một hệ sinh thái AI Agent đồng bộ cho công việc chuyên sâu",
+  "ecoLead": "Từ trợ lý chuyên môn, thư mục hồ sơ minh bạch nguồn gốc, Lam Sơn Docs đến Studio dựng trang web và bảo mật dữ liệu cấp doanh nghiệp.",
+  "showcase": [
+    {
+      "tag": "Không gian làm việc số",
+      "title": "Lam Sơn Cowork: Tối ưu cho từng chuyên môn",
+      "text": "Quản lý tài liệu theo cây thư mục có nguồn gốc rõ ràng (File Lineage), trao đổi với Trợ lý trực tiếp trên tệp đang mở và tích hợp sẵn các gói nghiệp vụ cho Hành chính, Kế toán, Marketing, Kỹ thuật, Nhân sự và Pháp lý."
+    },
+    {
+      "tag": "Trợ lý & Tự động hóa",
+      "title": "Trình tạo trợ lý và luồng làm việc",
+      "text": "Chọn chế độ Cơ bản cho tác vụ đơn giản hoặc Nâng cao cho quy trình nhiều bước; dùng Trợ lý hướng dẫn tạo khi cần gợi ý cấu hình. Tích hợp sẵn công cụ tính toán chính xác, đọc số thành chữ, tính ngày làm việc và OCR tiếng Việt."
+    }
+  ],
+  "featuresTitle": "Giải pháp làm việc thông minh, an toàn cho mọi chuyên môn",
+  "features": [
+    {
+      "icon": "folder",
+      "title": "Lam Sơn Cowork đa ngành",
+      "text": "Tổ chức tài liệu theo cây thư mục gắn nhãn nguồn gốc, tự động bóc tách số ký hiệu, trích yếu và tích hợp công cụ chuyên sâu cho hành chính, kế toán, marketing, kỹ thuật, nhân sự."
+    },
+    {
+      "icon": "bot",
+      "title": "Bảo mật & máy chủ AI riêng",
+      "text": "Dữ liệu được bảo mật trên hệ thống và không dùng để huấn luyện AI. Hỗ trợ kết nối máy chủ AI riêng (On-Premise / OpenAI-compatible) khép kín, đồng thời công khai minh bạch chính sách của từng đối tác AI."
+    },
+    {
+      "icon": "pencil",
+      "title": "Lam Sơn Docs",
+      "text": "Soạn thảo Word chuẩn thể thức Nghị định 30/2020/NĐ-CP, xử lý Bảng tính Univer đồng bộ Google Sheets, dựng Slide 16:9 và đọc, điền biểu mẫu, OCR, chuyển PDF sang Word."
+    },
+    {
+      "icon": "book",
+      "title": "AI thiết kế luồng",
+      "text": "Chỉ cần mô tả công việc bằng tiếng Việt, AI sẽ tự phân tích, lập kế hoạch và sinh sẵn quy trình đọc tệp, tính toán số liệu, rẽ nhánh và xuất kết quả."
+    },
+    {
+      "icon": "settings",
+      "title": "Kho trợ lý & Trò chuyện",
+      "text": "Dùng thử hàng chục trợ lý theo ngành nghề. Gọi @trợ lý hoặc đính kèm kỹ năng /skill ngay trong ô chat để giải quyết công việc tức thì."
+    },
+    {
+      "icon": "check-circle",
+      "title": "Studio: Landing Page & Code",
+      "text": "Dựng landing page từng bước từ mô tả ngắn hoặc chỉnh sửa mã nguồn đa tệp bằng Monaco Editor, đồng bộ GitHub và gắn tên miền riêng có HTTPS."
+    }
+  ],
+  "stepsTitle": "Bốn bước làm chủ nền tảng",
+  "steps": [
+    "Khám phá Kho trợ lý Chọn một trợ lý phù hợp với công việc của bạn và thử chạy với dữ liệu mẫu.",
+    "Tổ chức thư mục làm việc theo nghiệp vụ Chọn gói thư mục mẫu (Hành chính, Kế toán, Marketing...), tải tài liệu lên và bóc tách thông tin tự động.",
+    "Biên tập trên Lam Sơn Docs Chuyển kết quả sang trình soạn Word, Bảng tính Univer, Slide 16:9 hoặc mở tệp PDF để tra cứu sâu.",
+    "Đặt lịch cho trợ lý Chọn trợ lý đã phát hành và thiết lập giờ chạy trong mục Lịch tự động."
+  ],
+  "faqTitle": "Câu hỏi thường gặp",
+  "faqs": [
+    {
+      "q": "Lam Sơn Cowork phục vụ những loại công việc chuyên môn nào?",
+      "a": "Lam Sơn Cowork (/cowork) được tối ưu cho nhiều nhóm công việc chuyên môn: Văn phòng & Hành chính công (bóc số ký hiệu, cơ quan ban hành, soạn thảo theo chuẩn NĐ 30/2020), Kế toán & Tài chính (bóc hóa đơn, tính toán xác định, đọc số thành chữ), Marketing & Bán hàng (phân tích số liệu, tạo slide tự động), Kỹ thuật & Sản phẩm (đặc tả PRD, biên bản họp), Nhân sự (sàng lọc CV, quy chế nội bộ) và Pháp lý (đối chiếu hiệu lực văn bản)."
+    },
+    {
+      "q": "Dữ liệu của người dùng được bảo mật tại hệ thống như thế nào?",
+      "a": "Tại hệ thống Lam Sơn AI của Gomee, toàn bộ tài liệu, tệp tin và hội thoại của bạn được mã hóa an toàn (AES-256 / TLS) và phân quyền chặt chẽ theo không gian làm việc. Gomee cam kết không bán dữ liệu và không sử dụng dữ liệu của người dùng để huấn luyện mô hình AI."
+    },
+    {
+      "q": "Nếu cơ quan hoặc doanh nghiệp có máy chủ AI riêng thì cấu hình thế nào?",
+      "a": "Lam Sơn AI hỗ trợ cấu hình kết nối chuẩn OpenAI-compatible tới các máy chủ AI riêng (vLLM, Ollama, LocalAI, GPU server on-premise). Khi kết nối máy chủ AI riêng, toàn bộ dữ liệu chỉ luân chuyển trực tiếp giữa Lam Sơn AI và máy chủ của đơn vị bạn, hoàn toàn khép kín trong hạ tầng nội bộ và không đi qua bên thứ ba."
+    },
+    {
+      "q": "Lam Sơn Cowork phù hợp cho những đối tượng nào?",
+      "a": "Lam Sơn Cowork phù hợp cho mọi cá nhân và tổ chức cần xử lý khối lượng tài liệu nghiệp vụ lớn: từ văn phòng hành chính nhà nước, bộ phận kế toán tài chính, đội ngũ marketing, nhóm kỹ thuật công nghệ đến phòng nhân sự và pháp chế."
+    }
+  ],
+  "bandTitle": "Trải nghiệm hệ sinh thái Lam Sơn AI ngay hôm nay",
+  "bandText": "Khám phá không gian làm việc Lam Sơn Cowork đa ngành, kho trợ lý có sẵn hoặc tìm hiểu chính sách bảo mật."
+}

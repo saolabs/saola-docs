@@ -77,7 +77,7 @@ Luôn dựng bộ chọn ngôn ngữ bằng `Menu` có `caret="true"` và `MenuI
 | Hành động & Nhập liệu | `Button`, `IconButton`, `Fab`, `TextField`, `SearchField`, `Select`, `Checkbox`, `Radio`, `Switch`, `Slider`, `DatePicker`, `Composer` |
 | Lớp phủ & Phản hồi | `Menu`, `MenuItem`, `Modal`, `Alert`, `Toast`, `Badge`, `Spinner`, `ProgressBar`, `Skeleton`, `Banner`, `EmptyState`, `Stat` |
 
-Bảng props, sự kiện và slot của cả 67 thành phần nằm ở `resources/COMPONENTS.md` trong `saola-ui` (sinh từ đặc tả).
+Bảng props, sự kiện và slot của cả 76 thành phần nằm ở `resources/COMPONENTS.md` trong `saola-ui` (sinh từ đặc tả).
 
 ### Bước tiếp theo
 

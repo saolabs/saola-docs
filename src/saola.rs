@@ -5,7 +5,7 @@ use saola_kit::SaolaServiceProvider;
 use saola_kit::context::{ContextSpec, ContextTarget};
 use saola_kit::i18n::FileLanguageStore;
 
-use crate::modules::{docs::Docs, home::Home, ui::Ui};
+use crate::modules::{docs::Docs, examples::Examples, home::Home, ui::Ui};
 
 pub fn provider() -> SaolaServiceProvider {
     SaolaServiceProvider::new()
@@ -21,5 +21,6 @@ pub fn provider() -> SaolaServiceProvider {
         .with_module(Home)
         .with_module(Docs)
         .with_module(Ui)
+        .with_module(Examples)
         .with_minijinja_helpers()
 }

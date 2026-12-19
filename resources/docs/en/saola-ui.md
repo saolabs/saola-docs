@@ -77,7 +77,7 @@ Always render the language switcher as a `Menu` dropdown with `caret="true"` and
 | Actions & Inputs | `Button`, `IconButton`, `Fab`, `TextField`, `SearchField`, `Select`, `Checkbox`, `Radio`, `Switch`, `Slider`, `DatePicker`, `Composer` |
 | Overlays & Feedback | `Menu`, `MenuItem`, `Modal`, `Alert`, `Toast`, `Badge`, `Spinner`, `ProgressBar`, `Skeleton`, `Banner`, `EmptyState`, `Stat` |
 
-Props, events and slots of all 67 components are listed in `resources/COMPONENTS.md` inside `saola-ui` (generated from the specs).
+Props, events and slots of all 76 components are listed in `resources/COMPONENTS.md` inside `saola-ui` (generated from the specs).
 
 ### Next steps
 

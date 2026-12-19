@@ -287,7 +287,7 @@ const GROUPS: &[GroupDef] = &[
         title_vi: "Bố cục (Layout)",
         summary_en: "Adaptive application shell (Scaffold), stacks, rows, responsive grids, cards, accordions, carousels, and scrolling.",
         summary_vi: "Khung ứng dụng thích ứng Scaffold, bố cục Row/Stack/Grid, thẻ Card, Accordion, Carousel và cuộn.",
-        import_line: "@use saolaui::{ Scaffold, ScrollView, Box, Row, Stack, Grid, Card, Accordion, Carousel, Divider, Spacer }",
+        import_line: "@use saolaui::{ Scaffold, ScrollView, Box, Row, Stack, Grid, Card, Accordion, Carousel, Divider, Spacer, Hero, Footer }",
         components: &[
             CompDef {
                 name: "Scaffold",
@@ -415,6 +415,29 @@ const GROUPS: &[GroupDef] = &[
                 props: &[("size", "space", "'md'")],
                 slots: "",
                 code: "<Spacer size=\"lg\" />",
+            },
+            CompDef {
+                name: "Hero",
+                desc_en: "Page opening block: eyebrow, large title, subtitle and actions.",
+                desc_vi: "Khối mở đầu trang: dòng dẫn, tiêu đề lớn, mô tả và nút hành động.",
+                props: &[
+                    ("title", "string", "required"),
+                    ("subtitle", "string", "''"),
+                    ("eyebrow", "string", "''"),
+                    ("align", "center | start", "'center'"),
+                ],
+                slots: "default",
+                code: "<Hero title=\"Write once\" subtitle=\"Web and native from one source\">\n    <Button>Get started</Button>\n</Hero>",
+            },
+            CompDef {
+                name: "Footer",
+                desc_en: "Site footer with free content and a closing note.",
+                desc_vi: "Chân trang với nội dung tự do và dòng ghi chú cuối.",
+                props: &[
+                    ("note", "string", "''"),
+                ],
+                slots: "default",
+                code: "<Footer note=\"© 2026 Saola\">\n    <Link to=\"web.home\">Home</Link>\n</Footer>",
             },
         ],
     },
@@ -710,7 +733,7 @@ const GROUPS: &[GroupDef] = &[
         title_vi: "Hiển thị Dữ liệu (Data)",
         summary_en: "List rows, section headers, status badges, media covers, ratings, drag-reorder lists, swipe-to-act rows and key figures.",
         summary_vi: "Dòng danh sách, tiêu đề nhóm, huy hiệu, ảnh bìa, đánh giá sao, kéo thả sắp xếp vuốt thao tác và ô chỉ số.",
-        import_line: "@use saolaui::{ ListItem, SectionHeader, Badge, Cover, Rating, ReorderList, ReorderItem, SwipeItem, SwipeAction, Stat }",
+        import_line: "@use saolaui::{ ListItem, SectionHeader, Badge, Cover, Rating, ReorderList, ReorderItem, SwipeItem, SwipeAction, Stat, MediaCard, MiniPlayer, Table, TableRow, TableCell }",
         components: &[
             CompDef {
                 name: "ListItem",
@@ -804,6 +827,66 @@ const GROUPS: &[GroupDef] = &[
                 ],
                 slots: "",
                 code: "<Stat label=\"Builds\" value=\"128\" hint=\"+12 this week\" tone=\"success\" />",
+            },
+            CompDef {
+                name: "MediaCard",
+                desc_en: "Square artwork tile with a title and subtitle, for albums, artists or products.",
+                desc_vi: "Thẻ ảnh vuông kèm tên và phụ đề, dùng cho album, nghệ sĩ, sản phẩm.",
+                props: &[
+                    ("title", "string", "required"),
+                    ("subtitle", "string", "''"),
+                    ("src", "string", "''"),
+                    ("shape", "rounded | circle", "'rounded'"),
+                    ("icon", "icon", "'image'"),
+                ],
+                slots: "",
+                code: "<MediaCard title=\"Night Drive\" subtitle=\"Saola Band\" @click(open()) />",
+            },
+            CompDef {
+                name: "MiniPlayer",
+                desc_en: "Now-playing bar with artwork, play or pause, next and a progress line.",
+                desc_vi: "Thanh đang phát: bìa, phát hoặc dừng, bài kế và vạch tiến độ.",
+                props: &[
+                    ("title", "string", "required"),
+                    ("subtitle", "string", "''"),
+                    ("src", "string", "''"),
+                    ("playing", "boolean", "false"),
+                    ("progress", "number (0–100)", "0"),
+                ],
+                slots: "",
+                code: "<MiniPlayer title=\"Night Drive\" subtitle=\"Saola Band\" :progress=\"40\" @toggle(toggle()) />",
+            },
+            CompDef {
+                name: "Table",
+                desc_en: "Data table built from TableRow and TableCell; columns share the width equally.",
+                desc_vi: "Bảng dữ liệu ghép từ TableRow và TableCell; các cột chia đều bề ngang.",
+                props: &[
+                    ("label", "string", "''"),
+                ],
+                slots: "default",
+                code: "<Table label=\"Invoices\">\n    <TableRow :header=\"true\"><TableCell text=\"Plan\" /><TableCell text=\"Price\" align=\"end\" /></TableRow>\n    <TableRow><TableCell text=\"Pro\" /><TableCell text=\"299.000 đ\" align=\"end\" /></TableRow>\n</Table>",
+            },
+            CompDef {
+                name: "TableRow",
+                desc_en: "One row of a Table.",
+                desc_vi: "Một hàng của Table.",
+                props: &[
+                    ("header", "boolean", "false"),
+                    ("selected", "boolean", "false"),
+                ],
+                slots: "default",
+                code: "<TableRow :selected=\"true\" @click(pick())><TableCell text=\"Pro\" /></TableRow>",
+            },
+            CompDef {
+                name: "TableCell",
+                desc_en: "One cell, with plain text or any content.",
+                desc_vi: "Một ô, chứa chữ hoặc nội dung bất kỳ.",
+                props: &[
+                    ("text", "string", "''"),
+                    ("align", "start | end", "'start'"),
+                ],
+                slots: "default",
+                code: "<TableCell text=\"299.000 đ\" align=\"end\" />",
             },
         ],
     },
@@ -946,7 +1029,7 @@ const GROUPS: &[GroupDef] = &[
         title_vi: "Hội thoại & AI (Chat)",
         summary_en: "Turn-based user/assistant chat bubbles and auto-expanding multi-row message composers.",
         summary_vi: "Bong bóng tin nhắn hai chiều (người dùng / trợ lý) và khung soạn tin tự co giãn.",
-        import_line: "@use saolaui::{ Message, Composer }",
+        import_line: "@use saolaui::{ Message, Composer, CodeBlock, TypingIndicator }",
         components: &[
             CompDef {
                 name: "Message",
@@ -967,6 +1050,27 @@ const GROUPS: &[GroupDef] = &[
                 ],
                 slots: "leading",
                 code: "<Composer placeholder=\"Ask Saola docs...\" :maxRows=\"4\" @send(sendPrompt($event))>\n    <IconButton #slot=\"leading\" icon=\"paperclip\" label=\"Attach\" />\n</Composer>",
+            },
+            CompDef {
+                name: "CodeBlock",
+                desc_en: "Monospace code with its language and a copy button.",
+                desc_vi: "Khối mã đơn cách kèm tên ngôn ngữ và nút sao chép.",
+                props: &[
+                    ("code", "string", "required"),
+                    ("language", "string", "''"),
+                ],
+                slots: "",
+                code: "<CodeBlock language=\"bash\" code=\"cargo add saola-ui\" />",
+            },
+            CompDef {
+                name: "TypingIndicator",
+                desc_en: "Three pulsing dots while a reply is on its way.",
+                desc_vi: "Ba chấm nhấp nháy khi đang chờ trả lời.",
+                props: &[
+                    ("label", "string", "'Đang trả lời'"),
+                ],
+                slots: "",
+                code: "<TypingIndicator />",
             },
         ],
     },
