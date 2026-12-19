@@ -32,7 +32,7 @@ async fn all_docs_pages_render_complete_content_in_both_languages(app: Applicati
             slugs.push(slug.as_str().unwrap().to_string());
         }
     }
-    assert_eq!(slugs.len(), 35);
+    assert_eq!(slugs.len(), 42);
     for slug in slugs {
         for prefix in ["", "/vi"] {
             let res = app.get(format!("{prefix}/docs/{slug}")).await;

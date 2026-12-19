@@ -64,7 +64,3 @@ async fn show(Params(slug): Params<String>, request: Request) -> laravel::Result
 
 - **Trình duyệt truy cập trực tiếp (GET)**: Render template MiniJinja đã biên dịch vào `resources/views/_system/app.html` kèm dữ liệu `APP_CONFIGS` và `saola-ssr`.
 - **SPA / `Accept: application/json` / Native `SaolaHttp`**: Trả về JSON envelope gọn gồm `view`, `data`, `title`, `locale`, `site`, `i18n` và `auth`.
-
-### Bước tiếp theo
-
-Tìm hiểu cơ chế render ở server và hydrate ở trình duyệt trong [SSR & Hydration](ssr).

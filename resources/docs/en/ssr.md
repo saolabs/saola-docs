@@ -49,7 +49,3 @@ These map directly to `{% block section__meta_title %}`, `{% block section__meta
 ## `@await` and `SaolaPageData`
 
 Add `@await`, after the declarations, to any page whose data comes from a Rust handler. On Web SPA navigation, `@saolabs/client` waits for the JSON envelope before mounting the new view. On SwiftUI and Jetpack Compose, `SaolaPageData` renders immediately using `@props` defaults and refreshes as soon as `GET <apiUrl><route.path>` resolves.
-
-### Next steps
-
-Learn how authentication works across SSR and packaged targets in [Authentication](auth).

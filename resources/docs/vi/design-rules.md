@@ -37,7 +37,3 @@ Dùng nền trắng hoặc xám trung tính (`<Theme seed="#d93a11" mode="system
 ## 4. Thiếu khả năng thì bổ sung vào `saola-ui`
 
 Khi một layout hoặc widget còn thiếu prop trên Web, SwiftUI hay Compose, hãy bổ sung vào đặc tả `saola-ui` và cả bốn đích thay vì vá tạm bằng CSS cục bộ hoặc nhân đôi file `.native.sao`.
-
-### Bước tiếp theo
-
-Tìm hiểu cơ chế định tuyến bằng tên route trong [Router](router).

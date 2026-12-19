@@ -79,7 +79,3 @@ Cuối trang HTML SSR, shell hệ thống (`resources/views/_system/app.html` qu
 ```
 
 Client đọc thẻ này khi tải trang, hydrate `#app-root` sạch sẽ, và từ đó tiếp quản mọi click liên kết nội bộ bằng điều hướng SPA tức thì.
-
-### Bước tiếp theo
-
-Xem thêm cách Router tiếp quản chuyển trang ở [Bộ định tuyến](router) hoặc cấu hình SSR ở phía server tại [SSR & Hydration (Backend)](ssr).

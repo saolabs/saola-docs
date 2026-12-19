@@ -68,7 +68,3 @@ cargo run -- saola:config:show
 | `--device` | Biên dịch iOS cho thiết bị thật (`iphoneos` `arm64`) thay vì Simulator |
 | `--release` | Bật tối ưu chế độ phát hành |
 | `--skip-export` | Tái sử dụng `storage/saola/dist-runtime.json` hiện có |
-
-### Bước tiếp theo
-
-Xem hướng dẫn build gói web lên production trong [Web](web).

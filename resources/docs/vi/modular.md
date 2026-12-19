@@ -141,7 +141,3 @@ Khi khởi động, `ModuleRegistry`:
 ## Dùng chung backend module cho nhiều app đóng gói
 
 Nhờ tách bạch route `api.*` và các trang `.page("<ctx>.modules.<feature>.<view>")`, nhiều sản phẩm đóng gói trong `sao.config.json` (ví dụ `main`, `admin`, `mobile`) có thể gọi chung một server Rust trong khi vẫn biên dịch bộ giao diện riêng biệt.
-
-### Bước tiếp theo
-
-Tìm hiểu sâu về context tại [Contexts](contexts), phân quyền route tại [Phân quyền & Ma trận Route](permissions), hoặc chi tiết handler trong [Module & Trang](modules-and-pages).

@@ -78,7 +78,3 @@ Always render the language switcher as a `Menu` dropdown with `caret="true"` and
 | Overlays & Feedback | `Menu`, `MenuItem`, `Modal`, `Alert`, `Toast`, `Badge`, `Spinner`, `ProgressBar`, `Skeleton`, `Banner`, `EmptyState`, `Stat` |
 
 Props, events and slots of all 77 components are listed in `resources/COMPONENTS.md` inside `saola-ui` (generated from the specs).
-
-### Next steps
-
-Learn how client-side routing works with named routes in [Router](router).

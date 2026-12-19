@@ -12,7 +12,7 @@
         "tauri": "tauri"
     },
     "dependencies": {
-        "@saolabs/client": "^1.18.0"
+        "@saolabs/client": "^1.18.1"
     },
     "devDependencies": {
         "@saolabs/builder": "file:../builder",

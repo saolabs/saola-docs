@@ -100,7 +100,3 @@ await nextFrame()
 expect(counter.text()).toContain('4')
 counter.destroy()
 ```
-
-### Bước tiếp theo
-
-Tìm hiểu cơ chế nhận DOM từ HTML của server trong [Cơ chế Hydration & Marker SSR](hydration) hoặc chi tiết điều hướng trong [Bộ định tuyến](router).

@@ -79,7 +79,3 @@ At the end of an SSR response, the system shell (`resources/views/_system/app.ht
 ```
 
 The client reads this JSON once on boot, hydrates `#app-root` cleanly, and intercepts internal `<a href>` clicks from then on as instant SPA transitions.
-
-### Next steps
-
-Read about SPA route transitions in [Router](router) or backend SSR configuration in [SSR & Hydration (Backend)](ssr).

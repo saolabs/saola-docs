@@ -40,7 +40,3 @@ await App.Auth.logout()
 ```
 
 On iOS, macOS, and Windows/Linux desktop, `saola-native` stores Bearer tokens inside the OS Keychain / Credential Manager, isolated per app bundle ID (`sao.config.json` `apps.<name>.id`).
-
-### Next steps
-
-Deploy your web context to production in [Web](web).

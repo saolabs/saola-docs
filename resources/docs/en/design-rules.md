@@ -37,7 +37,3 @@ Keep backgrounds crisp white or neutral gray (`<Theme seed="#d93a11" mode="syste
 ## 4. Fix missing capabilities in `saola-ui`
 
 If a layout or interactive widget lacks a prop across Web, SwiftUI, or Compose, add it to the `saola-ui` spec and all four targets rather than patching around it in project CSS or `.native.sao` files.
-
-### Next steps
-
-Learn how named routes and `App.Router` work in [Router](router).

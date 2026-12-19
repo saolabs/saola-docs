@@ -50,7 +50,3 @@ SAOLA_DIST_API_URL=https://api.example.com cargo run -- saola:build desktop --re
 ```
 
 `sao-dist` tự động chuyển router client sang chế độ hash (hoặc tệp tĩnh), trỏ `App.Http` về `SAOLA_DIST_API_URL` và chuyển `App.Auth` sang Bearer token.
-
-### Bước tiếp theo
-
-Biên dịch thẳng ra SwiftUI và Jetpack Compose không qua WebView trong [App Native](native).

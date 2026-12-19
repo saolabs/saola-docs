@@ -59,7 +59,3 @@ rust-saoc native-build resources/saola/web/views \
 ```
 
 Fix any `UNSUPPORTED` lines or layout/CSS warnings at the compiler, runtime (`saola-native`), or `.sao`/CSS source — **never** edit files inside `platforms/*/generated/`.
-
-### Next steps
-
-Prepare debug and store builds across all platforms in [Build & Release](build-release) and [Production Deployment & CI/CD](deployment).

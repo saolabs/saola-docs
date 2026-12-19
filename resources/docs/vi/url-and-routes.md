@@ -73,7 +73,3 @@ Khai báo `productionUrl` và `apiUrl` qua `sao.config.json` hoặc biến môi 
 
 - **Kiểm tra tên route (`saola-kit`)**: ném `ContextError::UnnamedRoutes` nếu thiếu `.name(...)` ngoài context `api`.
 - **Kiểm tra URL viết cứng (`sao-dist`)**: chạy `builder/src/url-lint.js` quét toàn bộ `.sao` trước khi build; gặp `href="/..."`, `action="/..."`, `navigate('/...')`, hoặc `location.href = '/...'` sẽ dừng build và báo chính xác tệp và dòng.
-
-### Bước tiếp theo
-
-Xem cách `@saolabs/client` chặn click SPA và bảo vệ form trong [Bộ định tuyến](router) và [Kiến trúc Web Client](client-overview).

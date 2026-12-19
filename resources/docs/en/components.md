@@ -66,7 +66,3 @@ When targeting SwiftUI and Jetpack Compose alongside Web:
 - Scope CSS classes to elements inside the same component — avoid descendant selectors crossing component boundaries (like `.parent .child-class`).
 - Prefer `display: flex` and `grid-template-columns: repeat(N, minmax(0, 1fr))` over `position: absolute` or `flex-wrap`.
 - Keep interactive states in state/props (`@class({ 'active': isOpen })`) rather than relying only on `:hover`.
-
-### Next steps
-
-Explore the built-in cross-platform component library in [Saola UI](saola-ui).

@@ -72,7 +72,3 @@ View names use dot notation rooted at the context's `views/` directory:
 - `resources/saola/web/views/layouts/site.sao` → `layouts.site` (`__layout__ + 'site'`)
 - `resources/saola/web/views/components/docs-nav.sao` → `components.docs-nav` (`__component__ + 'docs-nav'`)
 - `resources/saola/web/views/modules/docs/show.sao` → `web.modules.docs.show`
-
-### Next steps
-
-Dive into the view format in [The .sao File](sao-file).

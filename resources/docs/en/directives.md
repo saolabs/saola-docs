@@ -75,7 +75,3 @@ Pass content into named slots of layout or UI library components:
     <main>Default content slot</main>
 </Scaffold>
 ```
-
-### Next steps
-
-Learn how to compose reusable components in [Components](components).

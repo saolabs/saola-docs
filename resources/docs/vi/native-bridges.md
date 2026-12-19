@@ -57,7 +57,3 @@ rust-saoc native-build resources/saola/web/views \
 ```
 
 Mọi lỗi `UNSUPPORTED` hoặc sai lệch giao diện đều phải sửa ở compiler, runtime (`saola-native`) hoặc nguồn `.sao`/CSS — **tuyệt đối không** sửa tay vào `platforms/*/generated/`.
-
-### Bước tiếp theo
-
-Xem quy trình đóng gói bản phát hành và tự động hóa CI/CD tại [Đóng gói & Phát hành](build-release) và [Triển khai Production & CI/CD](deployment).

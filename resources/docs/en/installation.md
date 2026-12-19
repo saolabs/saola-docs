@@ -24,6 +24,9 @@ Install these tools on your machine:
 ```bash
 laravel new my-app --rust
 cd my-app
+```
+
+```bash
 cargo add saola-kit --features page,tokens
 ```
 
@@ -40,6 +43,8 @@ Run the installer to scaffold `src/saola.rs`, default contexts, `.sao` starter v
 ```bash
 cargo run -- saola:install
 ```
+
+If you use Claude Code, Codex or Cursor, run `cargo run -- saola:agents` right after this step: see [Working with AI coding agents](ai-agents).
 
 If your database uses sessions or migrations, configure `DATABASE_URL` in `.env` and run:
 
@@ -80,7 +85,3 @@ cargo run -- serve --host 127.0.0.1 --port 8000
 ```
 
 Open `http://127.0.0.1:8000` in your browser to see your SSR + hydrated `.sao` application.
-
-### Next steps
-
-Learn how files are organized in [Project Structure](project-structure).

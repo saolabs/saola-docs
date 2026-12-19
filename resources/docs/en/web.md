@@ -38,7 +38,3 @@ Because `WebHydrate` contexts render real HTML on GET requests:
 - Every page sets `<title>`, `<meta name="description">`, and `<link rel="canonical">` via `@section('meta:...')`.
 - Multilingual sites emit `<link rel="alternate" hreflang="...">` tags in `_system/app.html` and expose `/sitemap.xml` with `xhtml:link` alternates.
 - All primary links (`<a href="{{ href(...) }}">` and `saolaui::NavItem :to`) render standard `<a>` elements with crawlable URLs.
-
-### Next steps
-
-Package your app for macOS, Windows and Linux in [Desktop](desktop).

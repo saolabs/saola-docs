@@ -78,7 +78,3 @@ Luôn dựng bộ chọn ngôn ngữ bằng `Menu` có `caret="true"` và `MenuI
 | Lớp phủ & Phản hồi | `Menu`, `MenuItem`, `Modal`, `Alert`, `Toast`, `Badge`, `Spinner`, `ProgressBar`, `Skeleton`, `Banner`, `EmptyState`, `Stat` |
 
 Bảng props, sự kiện và slot của cả 77 thành phần nằm ở `resources/COMPONENTS.md` trong `saola-ui` (sinh từ đặc tả).
-
-### Bước tiếp theo
-
-Tìm hiểu cơ chế định tuyến bằng tên route trong [Router](router).

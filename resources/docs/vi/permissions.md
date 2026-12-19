@@ -80,7 +80,3 @@ impl SaolaModule for CategoriesModule {
 1. **Chặn truy cập tại runtime**: khách chưa đăng nhập nhận `401`; tài khoản thiếu quyền thao tác (`Operation`) nhận `403`.
 2. **Điền ma trận quyền**: mọi route trong khối `ctx.require` / `.permission(...)` tự đăng ký vào `PermissionManager` để trang quản trị phân vai trò theo module.
 3. **Lọc liên kết xuất ra client**: danh sách liên kết trong cấu hình boot tự loại bỏ các route mà người dùng hiện tại không có quyền, tránh hiện menu sai trên giao diện.
-
-### Bước tiếp theo
-
-Xem cách chuẩn hóa phân trang và che dữ liệu nhạy cảm ở [Repository, Phân trang & Mask dữ liệu](repositories-and-masks).

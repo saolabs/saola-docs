@@ -75,7 +75,3 @@ Truyền nội dung vào từng vùng của layout hoặc component thư viện:
     <main>Nội dung chính mặc định</main>
 </Scaffold>
 ```
-
-### Bước tiếp theo
-
-Tìm hiểu cách tách và tái sử dụng giao diện trong [Components](components).

@@ -85,7 +85,3 @@ Gắn `data-nav="false"` cho liên kết cần tải lại toàn trang (tải fi
 ```
 
 Trên app native SwiftUI/Compose, mọi liên kết `https://` ngoài hoặc đường dẫn nằm ngoài context đã đăng ký của app tự động mở bằng trình duyệt hệ điều hành (`SaolaNative.openUrl`).
-
-### Bước tiếp theo
-
-Tìm hiểu 3 tầng lưu trữ và phản ứng dữ liệu trong [Trạng thái & Lưu trữ](state).

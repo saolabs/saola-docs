@@ -10,8 +10,8 @@ publish = false
 name = "app"
 
 [dependencies]
-laravel-rust = { version = "0.3", features = ["database-sqlite"] }
-saola-kit = { version = "0.7", features = ["page", "database-sqlite"] }
+laravel-rust = { version = "0.4", features = ["database-sqlite"] }
+saola-kit = { version = "0.8", features = ["page", "database-sqlite"] }
 # `.sao` component library (Scaffold, NavBar…) the layout `layouts/site.sao` uses.
 saola-ui = { version = "0.2", path = "../saola-ui" }
 mimalloc = "0.1"
@@ -28,7 +28,3 @@ debug = "line-tables-only"
 
 [profile.dev.package."*"]
 debug = false
-
-# Latest kit from the workspace (native app entry, context lang store); drop once the next saola-kit is on crates.io.
-[patch.crates-io]
-saola-kit = { path = "../saola-kit" }

@@ -73,7 +73,3 @@ Configure `productionUrl` and `apiUrl` in `sao.config.json` or environment varia
 
 - **Route table guard (`saola-kit`)**: throws `ContextError::UnnamedRoutes` at route-index build time if a non-`api` route lacks a name.
 - **View URL linter (`sao-dist`)**: runs `builder/src/url-lint.js` across every `.sao` file before bundling. Any literal `href="/..."`, `action="/..."`, `navigate('/...')`, or `location.href = '/...'` fails the build with the exact file and line number.
-
-### Next steps
-
-See how the browser runtime intercepts clicks and handles guards in [Router](router) and [Client Overview](client-overview).

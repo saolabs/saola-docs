@@ -65,7 +65,3 @@ Whenever `set_mail_mode_provider` is registered, it runs right before every outg
 | `SmtpTls::Implicit` | TLS from first byte (`smtps`, default port `465`) |
 | `SmtpTls::StartTls` | Plain connection upgraded via `STARTTLS` (`587`) |
 | `SmtpTls::None` | Unencrypted — rejected unless connecting to a loopback host without credentials |
-
-### Next steps
-
-Learn how CLI build and config presets tie your backend together in [CLI Reference](cli-reference).

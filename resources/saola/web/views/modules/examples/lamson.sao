@@ -1,5 +1,5 @@
 {{-- Trang chủ lamson.ai dựng bằng Saola UI. Màu và cỡ chữ riêng: `.ex-lamson` trong app.css. Chỉ để trình diễn: các mục không dẫn đi đâu. --}}
-@use saolaui::{ Theme, Scaffold, NavRail, NavItem, NavBar, Divider, Row, Button, Segment, SegmentItem, Menu, MenuItem, Image, Text, Composer, IconButton, Shortcut, SectionHeader, Grid, ListItem, Avatar, Hero }
+@use saolaui::{ Theme, Scaffold, NavRail, NavItem, NavBar, Divider, Row, Button, Segment, SegmentItem, Menu, MenuItem, Image, Text, Composer, IconButton, Shortcut, SectionHeader, Grid, ListItem, Avatar, Hero, ScrollView }
 @props {
     heading: string = '',
     pages: any[] = [],
@@ -7,6 +7,7 @@
     seo: Record<string, any> = {}
 }
 @state drawer: boolean = false
+@state tab: number = 0
 
 @await
 
@@ -73,11 +74,12 @@
                         </Row>
                     </div>
                     <NavBar #slot="bottomBar" variant="floating">
-                        <NavItem icon="message-circle" label="Trò chuyện" :active="true" />
-                        <NavItem icon="sparkles" label="Agent" />
-                        <NavItem icon="file-text" label="Tài liệu" />
+                        <NavItem icon="message-circle" label="Trò chuyện" :active="tab === 0" @click(setTab(0)) />
+                        <NavItem icon="sparkles" label="Agent" :active="tab === 1" @click(setTab(1)) />
+                        <NavItem icon="file-text" label="Tài liệu" :active="tab === 2" @click(setTab(2)) />
                         <NavItem icon="grid" label="Thêm" @click(setDrawer(true)) />
                     </NavBar>
+                <ScrollView fill="true">
                 <div class="ex-lamson__scroll">
                     <div class="ex-lamson__welcome">
                         <div class="ex-lamson__mark ex-lamson__mark--64"><Image src="/examples/lamson-mark.png" alt="" fit="contain" /></div>
@@ -112,6 +114,7 @@
                     </Grid>
                     <Text variant="bodySmall" color="onSurfaceVariant" align="center">AI có thể sai. Hãy kiểm tra thông tin quan trọng.</Text>
                 </div>
+                </ScrollView>
             </Scaffold>
         </Theme>
     </div>

@@ -125,7 +125,3 @@ cargo run -- saola:config:show
 
 - **Tìm context**: `macos`/`windows`/`linux` → `desktop` → `app.context` → (`app` hoặc `web`); `ios`/`android` → `mobile` → `app.context` → (`app` hoặc `web`).
 - **Chế độ xác thực**: `web (ssr)` mặc định dùng `cookie` (session HttpOnly + CSRF); mọi đích đóng gói và native (`desktop`, `mobile`, `ios`, `android`, `macos`, `windows`, `linux`, `web (spa)`) mặc định dùng `bearer`.
-
-### Bước tiếp theo
-
-Xem cách tổ chức tính năng theo module gắn vào từng context ở [Kiến trúc Modular](modular) và [Module & Trang](modules-and-pages).

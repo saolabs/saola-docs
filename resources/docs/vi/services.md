@@ -49,14 +49,15 @@ Trước khi gửi request, client ghi nhận `auth.revision`. Phản hồi ch�
 
 ```ts
 const url = App.Router.href('api.todos.store')
-const res = await App.Http.post(url, { title })
-if (res.ok) {
+try {
+    const res = await App.Http.post(url, { title })
     setItems([...items, res.data.todo])
-} else {
-    // Giữ nguyên HTTP status + message & errors từng trường (vd 422 Laravel)
-    setError(res.message ?? 'Gửi yêu cầu thất bại')
+} catch (err: any) {
+    setError(err.message ?? 'Gửi yêu cầu thất bại')
 }
 ```
+
+`res.status` là `true` khi HTTP 2xx. Mã lỗi (vd 422) được **ném ra** dưới dạng `Error`: `err.message` là message của server, `err.response.data` còn đủ `errors` từng trường.
 
 - **Chế độ Web SSR**: tự gửi cookie phiên cùng origin kèm CSRF token.
 - **Chế độ `dist` / App Native**: gọi đúng `apiUrl` kèm `Authorization: Bearer <access_token>` (`credentials: 'omit'`), tự xoay vòng access token ngắn hạn (`15 phút`) trước khi hết hạn (`30 giây` đệm) bằng refresh token xoay vòng một lần (`30 ngày`) và tự thử lại 1 lần khi gặp `401`.
@@ -88,7 +89,3 @@ resources/saola/web/app/services/
 ```
 
 Khi cần gọi API hệ điều hành sâu hơn bằng Swift/Kotlin, khai báo chữ ký `declare function` kết hợp cặp cầu nối `*.native.swift` / `*.native.kt`.
-
-### Bước tiếp theo
-
-Tìm hiểu hệ thống đa ngôn ngữ, SEO `hreflang` và đồng bộ catalog trong [Đa ngôn ngữ (i18n)](i18n).

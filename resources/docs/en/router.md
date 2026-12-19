@@ -85,7 +85,3 @@ Add `data-nav="false"` on links that should bypass SPA interception (full browse
 ```
 
 On native SwiftUI/Compose apps, external `https://` links and out-of-context internal links automatically open in the OS browser via `SaolaNative.openUrl`.
-
-### Next steps
-
-Manage local signals, RAM stores, and persistent storage in [State & Storage](state).

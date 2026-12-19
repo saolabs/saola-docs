@@ -141,7 +141,3 @@ During boot, `ModuleRegistry`:
 ## Sharing modules across multi-app deliverables
 
 Because backend modules expose named `api.*` routes alongside context-specific `.page("<ctx>.modules.<feature>.<view>")` routes, multiple packaged apps (`main`, `admin`, `mobile`) configured in `sao.config.json` can share one Rust server while compiling completely separate UI shells.
-
-### Next steps
-
-Learn how contexts and presentation modes work in [Contexts](contexts), route-level RBAC in [Permissions & Route Matrix](permissions), or handlers in [Modules & Pages](modules-and-pages).

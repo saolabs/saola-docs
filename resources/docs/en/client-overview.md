@@ -104,7 +104,3 @@ await nextFrame()
 expect(counter.text()).toContain('4')
 counter.destroy()
 ```
-
-### Next steps
-
-Inspect how `@saolabs/client` attaches to server-rendered HTML in [SSR Hydration & Markers](hydration) or explore [Router](router).

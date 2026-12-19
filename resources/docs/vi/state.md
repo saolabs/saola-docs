@@ -88,7 +88,3 @@ Phát và lắng nghe sự kiện tách rời giữa các module đang chạy:
 const off = App.Event.on('todos:updated', () => refreshList())
 App.Event.emit('todos:updated')
 ```
-
-### Bước tiếp theo
-
-Tìm hiểu giao thức HTTP, phong bì JSON, SSE live stream và cặp tệp `.native.ts` tại [Dịch vụ & Giao thức mạng](services).

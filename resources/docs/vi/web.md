@@ -38,7 +38,3 @@ Vì context `WebHydrate` trả về HTML thật cho mọi GET request:
 - Mỗi trang đặt `<title>`, `<meta name="description">` và `<link rel="canonical">` qua `@section('meta:...')`.
 - Trang đa ngôn ngữ sinh thẻ `<link rel="alternate" hreflang="...">` trong `_system/app.html` và xuất `/sitemap.xml` kèm `xhtml:link`.
 - Mọi liên kết chính (`<a href="{{ href(...) }}">` và `saolaui::NavItem :to`) render thành thẻ `<a>` chuẩn để máy tìm kiếm thu thập được.
-
-### Bước tiếp theo
-
-Đóng gói ứng dụng cho macOS, Windows và Linux trong [Desktop](desktop).

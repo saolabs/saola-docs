@@ -61,7 +61,3 @@ SAOLA_IOS_PROVISION_PROFILE=/duong-dan/app.mobileprovision \
 - Không còn đường dẫn nội bộ viết cứng trong `.sao` (URL linter của `sao-dist` đạt 0 lỗi).
 - Các biến `APP_URL`, `SAOLA_DIST_API_URL`, `SAOLA_DIST_PRODUCTION_URL` trỏ đúng tên miền HTTPS thật.
 - Giữ cố định `id` ứng dụng (`com.example.myapp`) sau khi phát hành để không mất dữ liệu Keychain / Keystore của người dùng.
-
-### Bước tiếp theo
-
-Tra cứu toàn bộ lệnh và cờ mở rộng trong [Tham khảo CLI](cli-reference).

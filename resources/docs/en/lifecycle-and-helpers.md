@@ -65,7 +65,3 @@ onUnmounted(() => {
    <input type="checkbox" :checked="agreed" @change(setAgreed(checked(event)))>
    ```
 3. Never read DOM elements via `document.getElementById(...)` or `new FormData(form)` — both fail on SwiftUI and Jetpack Compose. Always read from `@state`.
-
-### Next steps
-
-Explore the cross-platform component library in [Saola UI](saola-ui).

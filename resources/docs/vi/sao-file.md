@@ -63,7 +63,3 @@ Trang kế thừa layout bằng `@extends` và điền nội dung vào các `@bl
 - `@section('meta:title', 'Tiêu đề')`, `@section('meta:description', '...')`, `@section('meta:canonical', seo.canonical)`
 
 Layout gốc (`layouts/*`) và trang độc lập (`modules/*` không có `@extends`) tự động được bọc vào `resources/views/_system/app.html` khi biên dịch SSR — không cần tự viết chỉ thị nào.
-
-### Bước tiếp theo
-
-Xem đầy đủ cú pháp khai báo trong [Khai báo](declarations).

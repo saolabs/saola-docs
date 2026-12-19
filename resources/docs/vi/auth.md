@@ -40,7 +40,3 @@ await App.Auth.logout()
 ```
 
 Trên iOS, macOS và desktop Windows/Linux, `saola-native` lưu Bearer token trong Keychain / Credential Manager của hệ điều hành, tách biệt theo `apps.<name>.id` trong `sao.config.json`.
-
-### Bước tiếp theo
-
-Triển khai web lên môi trường chạy thật trong [Web](web).

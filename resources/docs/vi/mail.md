@@ -63,7 +63,3 @@ Mỗi lần chuẩn bị gửi thư, hệ thống hỏi lại provider để c�
 | `SmtpTls::Implicit` | Mã hóa TLS ngay từ byte đầu (`smtps`, thường cổng `465`) |
 | `SmtpTls::StartTls` | Kết nối thường rồi nâng cấp `STARTTLS` (thường cổng `587`) |
 | `SmtpTls::None` | Không mã hóa — hệ thống từ chối trừ khi chạy loopback không kèm mật khẩu |
-
-### Bước tiếp theo
-
-Xem toàn bộ lệnh dòng lệnh cấu hình và đóng gói ở [Tham khảo CLI](cli-reference).

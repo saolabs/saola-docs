@@ -50,7 +50,3 @@ SAOLA_DIST_API_URL=https://api.example.com cargo run -- saola:build desktop --re
 ```
 
 `sao-dist` switches the client router to hash mode (or static file resolution), points `App.Http` at `SAOLA_DIST_API_URL`, and switches `App.Auth` to Bearer token mode.
-
-### Next steps
-
-Compile directly to SwiftUI and Jetpack Compose without a WebView in [Native Apps](native).

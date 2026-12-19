@@ -1,0 +1,129 @@
+name: Desktop installers
+
+# Chạy tay (Actions → Desktop installers → Run workflow) hoặc khi đẩy tag v*.
+# Bộ cài chưa ký số: macOS Gatekeeper và Windows SmartScreen sẽ cảnh báo.
+on:
+    workflow_dispatch:
+        inputs:
+            api_url:
+                description: Địa chỉ server mà app gọi tới (để trống thì dùng biến SAOLA_DIST_API_URL của repo)
+                required: false
+    push:
+        tags: ["v*"]
+
+permissions:
+    contents: read
+
+jobs:
+    build:
+        name: ${{ matrix.name }}
+        runs-on: ${{ matrix.os }}
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - name: Windows
+                      os: windows-latest
+                      exe: .exe
+                    - name: Linux
+                      os: ubuntu-22.04
+                      exe: ""
+                    - name: macOS
+                      os: macos-latest
+                      exe: ""
+        env:
+            CARGO_TERM_COLOR: always
+            CARGO_INCREMENTAL: 0
+            # để trống thì sao.config.json dùng http://127.0.0.1:8030, chỉ chạy được khi server ở cùng máy
+            SAOLA_DIST_API_URL: ${{ inputs.api_url || vars.SAOLA_DIST_API_URL }}
+            SAOLA_COMPILER: ${{ github.workspace }}/saola-compiler/target/debug/rust-saoc${{ matrix.exe }}
+        defaults:
+            run:
+                shell: bash
+                working-directory: saola-docs
+        steps:
+            # compiler .sao đọc nguồn theo dòng: giữ LF trên Windows
+            - run: git config --global core.autocrlf false
+              working-directory: .
+
+            # Cargo.toml and package.json point at sibling folders, so check the ecosystem out side by side.
+            - uses: actions/checkout@v7
+              with:
+                  path: saola-docs
+            - uses: actions/checkout@v7
+              with:
+                  repository: saolabs/saola-kit
+                  path: saola-kit
+            - uses: actions/checkout@v7
+              with:
+                  repository: saolabs/saola-permission
+                  path: saola-permission
+            - uses: actions/checkout@v7
+              with:
+                  repository: saolabs/saola-ui
+                  path: saola-ui
+            - uses: actions/checkout@v7
+              with:
+                  repository: saolabs/saola-native
+                  path: saola-native
+            - uses: actions/checkout@v7
+              with:
+                  repository: saolabs/saola-compiler
+                  path: saola-compiler
+            - uses: actions/checkout@v7
+              with:
+                  repository: saolabs/builder
+                  path: builder
+
+            - name: Install Linux packages
+              if: runner.os == 'Linux'
+              run: |
+                  sudo apt-get update
+                  sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libxdo-dev libssl-dev libdbus-1-dev
+
+            - uses: dtolnay/rust-toolchain@stable
+
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+
+            - uses: Swatinem/rust-cache@v2
+              with:
+                  workspaces: |
+                      saola-docs
+                      saola-docs/platforms/tauri/src-tauri
+                      saola-compiler
+                  cache-on-failure: true
+
+            - name: Build the .sao compiler
+              working-directory: saola-compiler
+              run: cargo build --bin rust-saoc
+
+            - name: Install builder dependencies
+              working-directory: builder
+              run: npm ci
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Build the app's web files
+              run: |
+                  cp .env.example .env
+                  npm run build
+                  npm run dist:app
+
+            - name: Build installers
+              working-directory: saola-docs/platforms/tauri
+              run: npx tauri build
+
+            - uses: actions/upload-artifact@v5
+              with:
+                  name: saola-${{ matrix.name }}
+                  if-no-files-found: error
+                  path: |
+                      saola-docs/platforms/tauri/src-tauri/target/release/bundle/nsis/*.exe
+                      saola-docs/platforms/tauri/src-tauri/target/release/bundle/msi/*.msi
+                      saola-docs/platforms/tauri/src-tauri/target/release/bundle/deb/*.deb
+                      saola-docs/platforms/tauri/src-tauri/target/release/bundle/rpm/*.rpm
+                      saola-docs/platforms/tauri/src-tauri/target/release/bundle/appimage/*.AppImage
+                      saola-docs/platforms/tauri/src-tauri/target/release/bundle/dmg/*.dmg

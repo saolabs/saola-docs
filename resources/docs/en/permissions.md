@@ -80,7 +80,3 @@ impl SaolaModule for CategoriesModule {
 1. **Runtime enforcement**: unauthenticated callers receive `401`; authenticated users lacking the required `Operation` receive `403`.
 2. **Permission matrix generation**: every route attached to `ctx.require` / `.permission(...)` registers into `PermissionManager` so admin UIs can assign roles to modules cleanly.
 3. **Client route visibility filtering**: `APP_CONFIGS` / exported route link lists omit protected links when the signed-in user lacks ability, keeping navigation menus accurate without manual duplicated checks.
-
-### Next steps
-
-See how module handlers load paginated data cleanly in [Repositories & Data Masks](repositories-and-masks).

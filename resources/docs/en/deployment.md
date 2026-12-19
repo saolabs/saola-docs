@@ -61,7 +61,3 @@ SAOLA_IOS_PROVISION_PROFILE=/path/to/app.mobileprovision \
 - Zero hardcoded internal paths remain in `.sao` files (`sao-dist` URL linter exits 0).
 - `APP_URL`, `SAOLA_DIST_API_URL`, and `SAOLA_DIST_PRODUCTION_URL` match your TLS domains.
 - App bundle IDs (`com.example.myapp`) are locked before store submission because iOS Keychain / Android Keystore token namespaces depend on them.
-
-### Next steps
-
-Review available commands and environment flags in [CLI Reference](cli-reference).

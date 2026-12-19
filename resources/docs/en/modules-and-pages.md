@@ -64,7 +64,3 @@ async fn show(Params(slug): Params<String>, request: Request) -> laravel::Result
 
 - **Standard browser GET**: Renders the compiled MiniJinja template into `resources/views/_system/app.html` with `APP_CONFIGS` and `saola-ssr` boot JSON.
 - **SPA / `Accept: application/json` / Native `SaolaHttp`**: Returns a compact JSON envelope containing `view`, `data`, `title`, `locale`, `site`, `i18n`, and `auth` metadata.
-
-### Next steps
-
-Understand how SSR rendering and hydration connect in [SSR & Hydration](ssr).

@@ -68,7 +68,3 @@ cargo run -- saola:config:show
 | `--device` | Compile iOS for physical hardware (`iphoneos` `arm64`) instead of Simulator |
 | `--release` | Enable release optimizations |
 | `--skip-export` | Reuse existing `storage/saola/dist-runtime.json` |
-
-### Next steps
-
-Learn how to deploy web bundles in [Web](web).

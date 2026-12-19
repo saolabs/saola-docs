@@ -63,7 +63,3 @@ Pages inherit a layout with `@extends` and fill named blocks:
 - `@section('meta:title', 'Page Title')`, `@section('meta:description', '...')`, `@section('meta:canonical', seo.canonical)`
 
 Root layouts (`layouts/*`) and standalone pages (`modules/*` without `@extends`) are automatically wrapped into `resources/views/_system/app.html` during SSR compilation — no manual directives are required.
-
-### Next steps
-
-See all declaration directives in [Declarations](declarations).

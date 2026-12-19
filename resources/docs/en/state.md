@@ -88,7 +88,3 @@ Publish decoupled cross-module events within the running client:
 const off = App.Event.on('todos:updated', () => refreshList())
 App.Event.emit('todos:updated')
 ```
-
-### Next steps
-
-Explore wire protocol headers, HTTP envelopes, SSE live streams, and `.native.ts` bridges in [Services & Wire Protocol](services).

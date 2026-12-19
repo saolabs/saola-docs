@@ -66,7 +66,3 @@ resources = "resources"
    ```
 
    Khi đó view có thể viết `@use kit::actions::Button` thay cho `saolaui`.
-
-### Bước tiếp theo
-
-Xem bộ quy tắc giao diện bắt buộc tại [Quy tắc Thiết kế](design-rules) hoặc kỹ thuật mở rộng native tại [Cầu nối Native & CSS](native-bridges).

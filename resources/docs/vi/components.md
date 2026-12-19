@@ -66,7 +66,3 @@ Khi hướng tới SwiftUI và Jetpack Compose cùng lúc với Web:
 - Selector CSS của component chỉ khớp phần tử trong chính component đó — tránh viết `.cha .con` xuyên qua ranh giới component.
 - Ưu tiên `display: flex` và `grid-template-columns: repeat(N, minmax(0, 1fr))` thay vì `position: absolute` hoặc `flex-wrap`.
 - Quản lý trạng thái tương tác bằng state/props (`@class({ 'active': isOpen })`) thay vì phụ thuộc hoàn toàn vào `:hover`.
-
-### Bước tiếp theo
-
-Khám phá bộ thành phần giao diện đa nền tảng tích hợp sẵn trong [Saola UI](saola-ui).

@@ -49,14 +49,15 @@ Before each request dispatches, the client snapshots `auth.revision`. A response
 
 ```ts
 const url = App.Router.href('api.todos.store')
-const res = await App.Http.post(url, { title })
-if (res.ok) {
+try {
+    const res = await App.Http.post(url, { title })
     setItems([...items, res.data.todo])
-} else {
-    // Preserves HTTP status + server validation message & field errors (422)
-    setError(res.message ?? 'Request failed')
+} catch (err: any) {
+    setError(err.message ?? 'Request failed')
 }
 ```
+
+`res.status` is `true` for HTTP 2xx. An error status (422, for example) is **thrown** as an `Error`: `err.message` is the server message and `err.response.data` keeps the per-field `errors`.
 
 - **Web SSR mode**: automatically includes same-origin cookies and CSRF tokens.
 - **Packaged `dist` / Native mode**: targets configured `apiUrl` with `Authorization: Bearer <access_token>` (`credentials: 'omit'`), refreshes short-lived access tokens (`15m`) cleanly inside a `30s` expiry buffer using single-use rotating refresh tokens (`30d`), and retries once on `401`.
@@ -88,7 +89,3 @@ resources/saola/web/app/services/
 ```
 
 For custom Swift/Kotlin system calls on mobile, declare `declare function` stubs and pair them with `*.native.swift` / `*.native.kt`.
-
-### Next steps
-
-Learn how file-backed translations and multi-language SEO work in [Internationalization](i18n).

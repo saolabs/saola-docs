@@ -74,7 +74,3 @@ Cả ba runtime giao diện (`@saolabs/client`, SwiftUI `SaolaNative` và Compos
 | `src/modules/**`, `src/saola.rs`, `sao.config.json` | Backend & cấu hình dự án | Có |
 | `platforms/apple/Info.plist`, `SaolaNativeApp.swift`, Gradle, `tauri.conf.json` | Sinh lần đầu qua `saola:platform:init` | Có (không bị ghi đè trừ khi truyền `--force`) |
 | `platforms/web/generated/**`, `platforms/apple/generated/*.swift`, `platforms/android/generated/*.kt` | Mã do `rust-saoc` sinh | **Không** — bị ghi đè mỗi lần build |
-
-### Bước tiếp theo
-
-Xem bố cục thư mục trong [Cấu trúc dự án](project-structure) và cách tổ chức tính năng theo module ở [Kiến trúc Modular](modular).

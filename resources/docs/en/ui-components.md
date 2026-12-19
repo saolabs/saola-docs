@@ -66,7 +66,3 @@ resources = "resources"
    ```
 
    This lets templates write `@use kit::actions::Button` instead of `saolaui`.
-
-### Next steps
-
-Review visual consistency rules in [Design Rules](design-rules) or native extension details in [Native Bridges & CSS](native-bridges).

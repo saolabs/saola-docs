@@ -125,7 +125,3 @@ cargo run -- saola:config:show
 
 - **Target fallback**: `macos`/`windows`/`linux` → `desktop` → `app.context` → (`app` or `web`); `ios`/`android` → `mobile` → `app.context` → (`app` or `web`).
 - **Auth mode**: `web (ssr)` defaults to `cookie` (HttpOnly session + CSRF); `desktop`, `mobile`, `ios`, `android`, `macos`, `windows`, `linux`, and `web (spa)` default to `bearer`.
-
-### Next steps
-
-Learn how vertical Rust features wire into contexts in [Modular Architecture](modular) and [Modules & Pages](modules-and-pages).

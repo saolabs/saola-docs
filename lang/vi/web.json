@@ -122,9 +122,11 @@
         "next": "Tiếp",
         "untranslated": "Trang này chưa được dịch. Bạn đang đọc bản tiếng Anh.",
         "sections": {
+            "agents": "AI coding agent",
+            "tools": "Công cụ",
             "getting_started": "Bắt đầu",
             "kit": "Backend & Kiến trúc (Saola Kit)",
-            "sao": "Ngôn ngữ .sao",
+            "sao": "Saola Template (.sao)",
             "ui": "Saola UI",
             "client": "Web Client (@saolabs/client)",
             "platforms": "Nền tảng & Triển khai"

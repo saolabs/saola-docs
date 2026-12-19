@@ -87,7 +87,3 @@ let list = mask_all::<User, PublicUserMask>(&users);
 | `PiiMask::mask_email` | `"alice@example.com"` | `"a***e@example.com"` |
 | `PiiMask::mask_phone` | `"+84 912 345 678"` | `"+** *** **5 678"` |
 | `PiiMask::mask_secret` | `"sk_live_123456"` | `"sk****56"` |
-
-### Bước tiếp theo
-
-Tìm hiểu cách đổi cấu hình gửi email SMTP động ngay trong trang quản trị tại [Gửi thư & SMTP động](mail).

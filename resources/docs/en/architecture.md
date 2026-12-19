@@ -74,7 +74,3 @@ All three UI runtimes (`@saolabs/client`, SwiftUI `SaolaNative`, and Compose `Sa
 | `src/modules/**`, `src/saola.rs`, `sao.config.json` | Your backend & config | Yes |
 | `platforms/apple/Info.plist`, `SaolaNativeApp.swift`, Gradle files, `tauri.conf.json` | Scaffolded once by `saola:platform:init` | Yes (never overwritten without `--force`) |
 | `platforms/web/generated/**`, `platforms/apple/generated/*.swift`, `platforms/android/generated/*.kt` | Compiler output (`rust-saoc`) | **No** — regenerated on every build |
-
-### Next steps
-
-See how folders and Rust modules fit together in [Project Structure](project-structure) and [Modular Architecture](modular).

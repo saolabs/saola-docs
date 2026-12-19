@@ -93,7 +93,3 @@ cargo run -- saola:build main:macos --no-installer
 1. **`data-native-model="tenState"`**: Biến phần tử `contenteditable` thành ô nhập nhiều dòng hai chiều gắn với `@state tenState: string`.
 2. **`<tên>.native.ts`**: Đặt cạnh `<tên>.ts` với cùng export khi service bọc DOM hoặc thư viện npm chỉ chạy trên trình duyệt.
 3. **`<tên>.native.sao`**: Đặt cạnh `<tên>.sao` cho widget phức tạp thuần trình duyệt (trình soạn code, khung PDF, cảnh 3D). Không tách riêng cho layout.
-
-### Bước tiếp theo
-
-Xem quy trình đóng gói phát hành đa nền tảng trong [Build & Phát hành](build-release).

@@ -67,7 +67,3 @@ Single-prop form (`@prop`, parentheses optional):
 ## View-level directives (`@await`, `@cache`)
 
 Place `@await` after the declarations on a page that receives async data from a handler or needs `SaolaPageData` loading on native targets.
-
-### Next steps
-
-Learn template control flow and event bindings in [Directives](directives).

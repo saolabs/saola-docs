@@ -67,7 +67,3 @@ Dạng một prop (`@prop`, có thể bỏ ngoặc):
 ## Chỉ thị cấp view (`@await`, `@cache`)
 
 Đặt `@await` sau các khai báo ở trang cần chờ dữ liệu từ handler Rust hoặc nạp `SaolaPageData` trên app native.
-
-### Bước tiếp theo
-
-Xem các chỉ thị điều khiển trong template tại [Directive](directives).

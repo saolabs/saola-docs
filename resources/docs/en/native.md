@@ -93,7 +93,3 @@ cargo run -- saola:build main:macos --no-installer
 1. **`data-native-model="stateName"`**: Turns a `contenteditable` element into a two-way native multiline input bound to `@state stateName: string`.
 2. **`<name>.native.ts`**: Placed beside `<name>.ts` with identical exports when a service wraps DOM or browser-only npm packages.
 3. **`<name>.native.sao`**: Placed beside `<name>.sao` for isolated browser-only widgets (rich editors, PDF viewers, 3D scenes). Never duplicate layout files.
-
-### Next steps
-
-Prepare production packages across all targets in [Build & Release](build-release).

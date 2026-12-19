@@ -3,23 +3,10 @@
     "section": "getting_started",
     "pages": [
       "introduction",
-      "architecture",
       "installation",
-      "project-structure"
-    ]
-  },
-  {
-    "section": "kit",
-    "pages": [
-      "contexts",
-      "modular",
-      "modules-and-pages",
-      "url-and-routes",
-      "ssr",
-      "auth",
-      "permissions",
-      "repositories-and-masks",
-      "mail"
+      "tutorial",
+      "project-structure",
+      "configuration"
     ]
   },
   {
@@ -33,22 +20,38 @@
     ]
   },
   {
-    "section": "ui",
+    "section": "kit",
     "pages": [
-      "saola-ui",
-      "ui-components",
-      "design-rules"
+      "architecture",
+      "contexts",
+      "modular",
+      "modules-and-pages",
+      "url-and-routes",
+      "ssr",
+      "auth",
+      "permissions",
+      "repositories-and-masks",
+      "mail",
+      "admin"
     ]
   },
   {
     "section": "client",
     "pages": [
       "client-overview",
-      "hydration",
       "router",
       "state",
       "services",
+      "hydration",
       "i18n"
+    ]
+  },
+  {
+    "section": "ui",
+    "pages": [
+      "saola-ui",
+      "ui-components",
+      "design-rules"
     ]
   },
   {
@@ -58,10 +61,24 @@
       "desktop",
       "native",
       "native-bridges",
-      "cli-reference",
       "testing",
       "build-release",
       "deployment"
+    ]
+  },
+  {
+    "section": "agents",
+    "pages": [
+      "ai-agents",
+      "agent-skills"
+    ]
+  },
+  {
+    "section": "tools",
+    "pages": [
+      "cli-reference",
+      "editor-and-compiler",
+      "troubleshooting"
     ]
   }
 ]

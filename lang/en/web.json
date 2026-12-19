@@ -122,9 +122,11 @@
         "next": "Next",
         "untranslated": "This page is not translated yet. You are reading the English version.",
         "sections": {
+            "agents": "AI coding agents",
+            "tools": "Tools",
             "getting_started": "Getting started",
             "kit": "Backend & Architecture (Saola Kit)",
-            "sao": "The .sao language",
+            "sao": "Saola Template (.sao)",
             "ui": "Saola UI",
             "client": "Web Client (@saolabs/client)",
             "platforms": "Platforms & Deployment"

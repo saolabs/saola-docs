@@ -24,6 +24,9 @@ Cài đặt sẵn trên máy phát triển:
 ```bash
 laravel new my-app --rust
 cd my-app
+```
+
+```bash
 cargo add saola-kit --features page,tokens
 ```
 
@@ -40,6 +43,8 @@ Chạy lệnh cài đặt để tạo `src/saola.rs`, các context mặc định
 ```bash
 cargo run -- saola:install
 ```
+
+Dùng Claude Code, Codex hay Cursor thì chạy `cargo run -- saola:agents` ngay sau bước này: xem [Làm việc với AI coding agent](ai-agents).
 
 Nếu dự án dùng session hoặc bảng trong database, cấu hình `DATABASE_URL` trong `.env` rồi chạy:
 
@@ -80,7 +85,3 @@ cargo run -- serve --host 127.0.0.1 --port 8000
 ```
 
 Mở `http://127.0.0.1:8000` trên trình duyệt để xem ứng dụng `.sao` render SSR và hydrate hoạt động.
-
-### Bước tiếp theo
-
-Xem cách sắp xếp thư mục và quy ước đặt tên trong [Cấu trúc dự án](project-structure).
