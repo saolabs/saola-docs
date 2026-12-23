@@ -1,6 +1,6 @@
 ---
 title: Giới thiệu
-description: Tổng quan hệ sinh thái Saola, các ưu điểm nổi bật (SSR, SPA hydration, SEO, bảo mật route/auth) và cách chọn đúng mảnh ghép từ Web đến Tauri/Electron và Native thuần.
+description: Saola là gì, các ưu điểm về SSR, SPA hydration, chuẩn SEO và cách triển khai linh hoạt từ Web, Tauri/Electron đến ứng dụng Native thuần.
 ---
 
 # Giới thiệu

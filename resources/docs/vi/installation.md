@@ -1,6 +1,6 @@
 ---
 title: Cài đặt
-description: Hướng dẫn cài đặt Saola theo nhu cầu thực tế: chỉ làm Web (SSR/SPA/SEO), Web + Tauri/Electron, hay đầy đủ Native thuần (SwiftUI & Compose), kèm hướng dẫn khi nào cần saola-ui.
+description: Hướng dẫn cài đặt Saola theo từng nhu cầu: chỉ làm Web (SSR/SPA/SEO), đóng gói Tauri/Electron hoặc biên dịch Native thuần (SwiftUI & Compose).
 ---
 
 # Cài đặt
