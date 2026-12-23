@@ -62,7 +62,7 @@
             <ScrollView fill="true">
                 <div class="shell-frame">
                     <div class="shell-split" @class({ 'shell-split-boxed': drawer })>
-                        <aside #if="drawer" class="shell-sidebar">
+                        <aside class="shell-sidebar" @class({ 'shell-sidebar-off': !drawer })>
                             @useBlock('sidebar')
                         </aside>
                         <main class="shell-main">

@@ -15,7 +15,7 @@ cargo tree -d
 
 ## Trang hiện chữ nhưng bấm không có gì
 
-Xem mã nguồn trang: nếu không có thẻ `<script type="module">` thì view được biên dịch mà chưa bọc vỏ `_system.app`, thường do `rust-saoc` cũ trên PATH. `rust-saoc --version` phải in ra số phiên bản.
+Xem mã nguồn trang: nếu không có thẻ `<script type="module">` thì view được biên dịch mà chưa bọc layout gốc `_system.app`, thường do `rust-saoc` cũ trên PATH. `rust-saoc --version` phải in ra số phiên bản.
 
 ```bash
 cargo install saola-compiler --force

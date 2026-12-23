@@ -1,6 +1,6 @@
 ---
-title: Luật URL, tên route & origin
-description: Bộ luật bắt buộc cấm viết cứng đường dẫn trong view, chuẩn đặt tên route theo context và cơ chế phân giải origin bản dist/native.
+title: Quy tắc URL, tên route & origin
+description: Quy tắc bắt buộc không viết cứng đường dẫn trong view, chuẩn đặt tên route theo context và cơ chế phân giải origin bản dist/native.
 ---
 
 # Luật URL, tên route & origin

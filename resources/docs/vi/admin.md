@@ -1,6 +1,6 @@
 ---
 title: Khu quản trị (saola-admin)
-description: Settings, Resource/CRUD, media, ngôn ngữ và giao diện quản trị dùng chung; phần nào của gói, phần nào của dự án.
+description: Settings, Resource/CRUD, media, ngôn ngữ và giao diện quản trị dùng chung; phần nào thuộc gói, phần nào thuộc dự án.
 ---
 
 # Khu quản trị (`saola-admin`)

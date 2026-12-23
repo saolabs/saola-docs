@@ -82,7 +82,7 @@ let list = mask_all::<User, PublicUserMask>(&users);
 
 ## 4. Tiện ích che PII & chuỗi bí mật (`PiiMask`)
 
-| Hàm | Đầu vào mẫu | Kết quả che |
+| Hàm | Dữ liệu mẫu | Kết quả sau khi che |
 |---|---|---|
 | `PiiMask::mask_email` | `"alice@example.com"` | `"a***e@example.com"` |
 | `PiiMask::mask_phone` | `"+84 912 345 678"` | `"+** *** **5 678"` |

@@ -29,13 +29,13 @@ cargo run -- saola:export-dist
 ## Lệnh build phát hành
 
 ```bash
-# 1. Kiểm tra bảng đích và URL đã phân giải
+# 1. Kiểm tra danh sách target và URL đã phân giải
 SAOLA_DIST_API_URL=https://docs.saolabs.dev cargo run -- saola:config:show
 
-# 2. Build toàn bộ đích đã bật
+# 2. Build toàn bộ target đã bật
 SAOLA_DIST_API_URL=https://docs.saolabs.dev cargo run -- saola:build all --release
 
-# 3. Hoặc build từng đích riêng lẻ
+# 3. Hoặc build từng target riêng lẻ
 cargo run -- saola:build web --release
 cargo run -- saola:build main:desktop --release
 cargo run -- saola:build main:ios --device --release

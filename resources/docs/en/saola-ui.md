@@ -12,13 +12,18 @@ description: Cross-platform component library with one JSON spec and four implem
 - **Android**: Jetpack Compose (`dev.saola.ui`)
 - **Linux & Windows**: Rust desktop (`saola-ui` `desktop` feature on `saola-native`)
 
+## When is `saola-ui` optional vs. needed?
+
+- **Web only (SSR + SPA) or Tauri / Electron**: `saola-ui` is **optional**. You can write `.sao` views using plain HTML/CSS, Tailwind CSS, or any web styling library. Add `saola-ui` only if you want its 77 adaptive components or plan to share views with True Native later.
+- **True Native apps (SwiftUI, Jetpack Compose, Rust desktop)**: **`saola-ui` is used** so `.sao` views map cleanly to native OS widgets across all platforms.
+
 ## Setup in a project
 
-Add `saola-ui` to your `Cargo.toml`:
+Add `saola-ui` to your `Cargo.toml` (or run `cargo add saola-ui`):
 
 ```toml
 [dependencies]
-saola-ui = "0.1"
+saola-ui = "0.2"
 ```
 
 `saola-kit` discovers any Cargo dependency carrying `[package.metadata.saola] ui = "saolaui"` automatically during `saola:build`, registers it in `storage/saola/ui-libraries.json`, and wires its CSS, Swift package and Android Gradle module.

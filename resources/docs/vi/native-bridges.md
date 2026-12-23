@@ -14,7 +14,7 @@ Khi biên dịch `.sao` trực tiếp thành SwiftUI, Jetpack Compose và Rust D
 | `<tên>.native.ts` + `<tên>.ts` | Thay module dùng API DOM (`document`, `window`) hoặc gói npm web bằng mã tương thích native | Giữ nguyên chữ ký hàm export |
 | `<tên>.native.sao` + `<tên>.sao` | Thay riêng thành phần HTML/SVG phức tạp (vd code block tô màu cú pháp trên web vs `<pre>` gọn trên native) | Chỉ dùng cho **component**; không tách `layout.native.sao` vì `Scaffold` tự thích ứng |
 | Thuộc tính `data-native-*` | Gợi ý hành vi riêng trên app native mà không ảnh hưởng DOM web | An toàn trong template dùng chung |
-| `declare function` + `*.native.swift` / `*.native.kt` | Gọi trực tiếp API phần cứng hoặc SDK iOS/Android từ `<script setup>` | Compiler nối thẳng vào biểu tượng Swift/Kotlin của bạn |
+| `declare function` + `*.native.swift` / `*.native.kt` | Gọi trực tiếp API phần cứng hoặc SDK iOS/Android từ `<script setup>` | Compiler liên kết thẳng tới symbol Swift/Kotlin của bạn |
 
 ### Ví dụ cặp `native.sao` cho component
 

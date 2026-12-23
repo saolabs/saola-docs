@@ -1,6 +1,6 @@
 ---
 title: Mail & SMTP động
-description: Cấu hình gửi mail SMTP thay đổi nóng lúc chạy (use_runtime_mailer, MailMode, set_mail_mode_provider, SmtpTls) không cần khởi động lại server.
+description: Cấu hình gửi mail SMTP cập nhật nóng khi đang chạy (use_runtime_mailer, MailMode, set_mail_mode_provider, SmtpTls) không cần khởi động lại server.
 ---
 
 # Mail & SMTP động

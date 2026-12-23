@@ -54,7 +54,7 @@ cargo run -- saola:config:show
 
 | Lệnh | Mục đích |
 |---|---|
-| `saola:add [targets...]` | Cài gói npm và vỏ nền tảng (`web`, `native`, `electron`, `ios`, `android`) |
+| `saola:add [targets...]` | Cài gói npm và khung nền tảng (shell) (`web`, `native`, `electron`, `ios`, `android`) |
 | `saola:platform:init` | Tạo các tệp thiếu như `Info.plist`, `SaolaNativeApp.swift`, cấu hình Gradle Android và Electron |
 | `saola:export-dist` | Xuất bảng route và URL liên context ra `storage/saola/dist-runtime.json` |
 | `saola:build [spec]` | Build `all`, `web`, `desktop`, `ios`, `android`, `macos`, `windows`, `linux` hoặc `<app>:<target>` |

@@ -7,7 +7,7 @@ description: Cách Laravel for Rust, .sao, Saola UI, @saolabs/client và saola-n
 
 Saola được thiết kế để một mã nguồn duy nhất biên dịch thành trang web SSR chuẩn SEO, ứng dụng SPA trên trình duyệt, app desktop (Tauri / Electron) và app native thuần (SwiftUI, Jetpack Compose, Rust desktop) — không phải duy trì hai bộ giao diện hay logic điều hướng tách rời.
 
-Thay vì dịch máy móc kiểu JavaScript sang Swift hay Kotlin, mỗi nền tảng cài đặt **cùng một chuẩn hành vi** bằng cơ chế tự nhiên của chính hệ điều hành đó.
+Thay vì dịch máy móc kiểu JavaScript sang Swift hay Kotlin, mỗi nền tảng triển khai **cùng một chuẩn hành vi** bằng cơ chế tự nhiên của chính hệ điều hành đó.
 
 ## Các mảnh ghép trong hệ sinh thái
 
@@ -15,9 +15,17 @@ Thay vì dịch máy móc kiểu JavaScript sang Swift hay Kotlin, mỗi nền t
 |---|---|---|
 | `laravel-rust` + `saola-kit` | Nền tảng HTTP Rust, `SaolaServiceProvider`, `ContextRegistry`, `ModuleRegistry`, MiniJinja SSR, `TokenStore`, CLI (`saola:*`) | Server (`x86_64` / `arm64`) & điều phối build |
 | `saola-compiler` (`rust-saoc`) | Biên dịch `.sao` + CSS + TypeScript sang MiniJinja, JS trình duyệt, SwiftUI, Jetpack Compose và desktop Rust | Thời điểm biên dịch |
-| `saola-ui` | Một đặc tả JSON sinh 4 cài đặt đồng bộ (`Scaffold`, `Theme`, `Menu`, `NavBar`, `TopAppBar`, `Icon`, …) | Web, SwiftUI, Compose, Rust desktop |
+| `saola-ui` | Một đặc tả JSON sinh 4 cài đặt đồng bộ (`Scaffold`, `Theme`, `Menu`, `NavBar`, `TopAppBar`, `Icon`, …) | Tùy chọn cho Web/Tauri/Electron; dùng cho SwiftUI, Compose, Rust desktop |
 | `@saolabs/client` | Runtime SPA trình duyệt: hydrate SSR, nhận DOM marker, reactive signal, router, `HttpService`, `BearerAuthClient` | Web SSR+SPA, Tauri, Electron |
-| `saola-native` | Runtime Swift (`SaolaNative`) và Kotlin (`dev.saola.saolanative`): Keychain/Keystore, `SaolaRouter`, `SaolaHttp`, `SaolaAppState` | iOS, macOS, Android |
+| `saola-native` | Runtime Swift (`SaolaNative`) và Kotlin (`dev.saola.saolanative`): Keychain/Keystore, `SaolaRouter`, `SaolaHttp`, `SaolaAppState` | iOS, macOS, Android (Native thuần) |
+
+## Chọn tầng theo mô hình triển khai
+
+| Mô hình | Tầng sử dụng | Không cần cài |
+|---|---|---|
+| **Chỉ Web (SSR + SPA + SEO)** | `saola-kit` + `rust-saoc` + `@saolabs/client` | `saola-ui` (tùy chọn), `saola-tauri`, `saola-native` |
+| **Web + Tauri / Electron** | Như Web + `sao-dist` + `saola-tauri` / `@saolabs/electron` | `saola-ui` (tùy chọn), `saola-native` |
+| **Web + Native thuần** | Toàn bộ + `saola-ui` + `saola-native` | `saola-tauri` / Electron (trừ khi dùng song song) |
 
 ## Luồng biên dịch hai nhánh
 

@@ -1,24 +1,29 @@
 ---
 title: Saola UI
-description: Thư viện giao diện đa nền tảng từ một đặc tả JSON cho bốn đích: Web, SwiftUI, Jetpack Compose và Rust desktop.
+description: Thư viện giao diện đa nền tảng từ một đặc tả JSON cho bốn nền tảng: Web, SwiftUI, Jetpack Compose và Rust desktop.
 ---
 
 # Saola UI
 
-`saola-ui` là thư viện thành phần giao diện chính thức của hệ sinh thái Saola (`@use saolaui::...`). Mỗi thành phần xuất phát từ một đặc tả JSON duy nhất và được cài đặt đồng bộ trên bốn đích:
+`saola-ui` là thư viện thành phần giao diện chính thức của hệ sinh thái Saola (`@use saolaui::...`). Mỗi thành phần xuất phát từ một đặc tả JSON duy nhất và được triển khai đồng bộ trên bốn nền tảng:
 
 - **Web**: `.sao` + CSS (`resources/sao/`)
 - **Apple (iOS & macOS)**: SwiftUI (`SaolaUI`)
 - **Android**: Jetpack Compose (`dev.saola.ui`)
 - **Linux & Windows**: Rust desktop (`saola-ui` feature `desktop` trên `saola-native`)
 
+## Khi nào cần (và không cần) `saola-ui`?
+
+- **Chỉ làm Web (SSR + SPA) hoặc đóng gói Tauri / Electron**: `saola-ui` là **tùy chọn**. Bạn hoàn toàn có thể viết `.sao` bằng HTML/CSS thuần, Tailwind CSS hoặc bất kỳ hệ thống style web nào. Chỉ cài `saola-ui` nếu bạn muốn dùng sẵn 77 thành phần thích ứng hoặc dự định mở rộng sang Native thuần.
+- **Làm app Native thuần (SwiftUI, Jetpack Compose, Rust desktop)**: **Cần cài `saola-ui`** để các view `.sao` ánh xạ nhất quán sang widget native trên từng hệ điều hành.
+
 ## Tích hợp vào dự án
 
-Thêm `saola-ui` vào `Cargo.toml`:
+Thêm `saola-ui` vào `Cargo.toml` (hoặc chạy `cargo add saola-ui`):
 
 ```toml
 [dependencies]
-saola-ui = "0.1"
+saola-ui = "0.2"
 ```
 
 Khi chạy `saola:build`, `saola-kit` tự phát hiện mọi crate có `[package.metadata.saola] ui = "saolaui"`, ghi vào `storage/saola/ui-libraries.json`, rồi tự động nối CSS, gói Swift và module Gradle Android.
@@ -54,7 +59,7 @@ Mỗi context chỉ dùng một layout `Scaffold` cho cả web lẫn di động:
 ```
 
 - **Bề ngang >= 900px**: `Scaffold` hiện `header` (hoặc `rail` cho app làm việc) và ẩn `topBar`/`bottomBar`.
-- **Bề ngang < 900px**: `Scaffold` hiện `topBar` + `bottomBar`, đồng thời biến `sidebar` thành ngăn kéo trượt ngang.
+- **Bề ngang < 900px**: `Scaffold` hiện `topBar` + `bottomBar`, đồng thời chuyển `sidebar` thành drawer trượt ngang.
 - **`surface="neutral"`**: Giữ nền trắng hoặc xám trung tính, màu `seed` chỉ dùng cho nút chính, mục đang chọn và đường nhấn.
 
 ## Mẫu bộ chọn ngôn ngữ

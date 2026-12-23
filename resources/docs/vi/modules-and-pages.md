@@ -1,6 +1,6 @@
 ---
 title: Module & Page
-description: Cài đặt SaolaModule, đăng ký route có tên theo context và trả về phản hồi SaolaPage.
+description: Triển khai SaolaModule, đăng ký route có tên theo context và trả về SaolaPage.
 ---
 
 # Module & Page

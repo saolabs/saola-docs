@@ -1,6 +1,6 @@
 ---
-title: Tạo cấu hình và build
-description: Context, app, target, engine và chế độ trình bày; sinh cấu hình bằng CLI và kiểm bằng saola:config:show.
+title: Cấu hình & Build
+description: Context, app, target, engine và chế độ trình bày; sinh cấu hình bằng CLI và kiểm tra bằng saola:config:show.
 ---
 
 # Tạo cấu hình và build
@@ -106,7 +106,7 @@ Sửa xong chạy lại `saola:config:show`.
 
 | Muốn | Lệnh (đặt `cargo run --` phía trước) |
 |---|---|
-| Cài vỏ native (làm trước khi build app) | `saola:add native` |
+| Cài khung native (làm trước khi build app) | `saola:add native` |
 | Tạo tệp dự án còn thiếu (không ghi đè tệp bạn sửa) | `saola:platform:init` |
 | Bộ cài desktop | `saola:build main:desktop --release` |
 | App iOS cho simulator (engine `swiftui`) | `saola:build main:ios` |

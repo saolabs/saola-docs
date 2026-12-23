@@ -1,30 +1,44 @@
 ---
 title: Introduction
-description: Why Saola exists and how one Rust + .sao codebase ships SSR web apps, desktop installers, and true native iOS & Android binaries.
+description: Overview of the Saola ecosystem, its key advantages (SSR, SPA hydration, SEO, route/auth safety), and how to adopt only the pieces you need from Web to Tauri/Electron and True Native.
 ---
 
 # Introduction
 
-Saola is an end-to-end application ecosystem built on **Laravel for Rust**. Instead of maintaining separate codebases for a backend API, a web frontend, a desktop wrapper, and iOS/Android mobile apps, you build your entire product in **one unified Rust + `.sao` codebase**.
+Saola is an end-to-end application ecosystem built on **Laravel for Rust**. Instead of stitching together a separate backend API, web frontend, desktop wrapper, and iOS/Android apps, you build your product in **one unified Rust + `.sao` codebase** — while **installing only what your target needs** (Web-only, Tauri/Electron packaging, or True Native).
 
-## Why one codebase?
+## Key advantages of the Saola ecosystem
+
+- **Instant SSR + Seamless SPA Hydration**: On the web, Rust renders full HTML with **MiniJinja** on the very first byte for fast First Contentful Paint. `@saolabs/client` then attaches listeners and restores state directly onto the existing DOM (zero flicker, no heavy Virtual DOM) for smooth SPA navigation.
+- **Built-in SEO**: Every GET web route returns real HTML to search crawlers, with `@section('meta:title' | 'meta:description' | 'meta:canonical')`, automatic `hreflang` alternates for i18n, `/sitemap.xml`, `robots.txt`, and semantic `<a href>` links.
+- **Laravel Ergonomics at Rust Speed (`saola-kit`)**: Multi-context isolation (`web`, `admin`, `api`), modular feature slices (`SaolaModule`), typed `SaolaPage` payloads, Repositories & Masks, RBAC permissions, Sanctum tokens, Mail, migrations, and queues — compiled into a single fast Rust binary.
+- **Compile-time Route, URL & Auth Safety**: Hardcoded internal URLs are disallowed; navigation uses named routes (`href('todos.index')`). Web SSR uses Cookie + CSRF automatically, while packaged targets (`sao-dist` for static SPA, Tauri, Electron, or Native) switch automatically to Bearer tokens stored in OS secure storage.
+- **Progressive Target Adoption**:
+  - **Web only**: SSR + SPA + SEO (or static SPA via `sao-dist`). No Xcode, Android SDK, or `saola-ui` required.
+  - **Web + Desktop/Mobile via Tauri or Electron**: Packages any web context with `sao-dist` and OS keychain bridges (`saola-tauri` / `@saolabs/electron`), keeping all your existing HTML/CSS/Tailwind views.
+  - **True Native (Zero WebView)**: Compiles `.sao`, CSS, and TypeScript directly to **SwiftUI** (iOS & macOS), **Jetpack Compose** (Android), and **Rust desktop** (`saola-native` + `saola-ui`).
+- **No forced `saola-ui` for Web & Tauri/Electron**: For Web or Tauri/Electron apps, you can write plain HTML/CSS, Tailwind, or any web styling. Add `saola-ui` only when you want its 77 adaptive components or when targeting **True Native**.
+
+## Traditional Split Stack vs. Saola
 
 | Capability | Traditional Split Stack | Saola Ecosystem |
 |---|---|---|
 | Backend & API | Separate Node/Go/Rails server | Built on **Laravel for Rust** (`saola-kit`) |
 | Web SEO & Speed | Separate Next/Nuxt/Vite app | **MiniJinja SSR** + instant **SPA hydration** |
-| Mobile Apps | Separate React Native / Flutter / Swift + Kotlin teams | **Zero WebView**: `.sao` compiles directly to **SwiftUI** & **Jetpack Compose** |
-| Desktop Apps | Custom Electron/Tauri wiring per route | Same contexts packaged via `sao-dist` (**Windows / macOS / Linux**) |
+| Desktop / WebView Apps | Custom Electron/Tauri wiring per route | Any context packaged via `sao-dist` (**Windows / macOS / Linux**) |
+| True Native Mobile | Separate React Native / Flutter / Swift + Kotlin teams | **Zero WebView**: `.sao` compiles directly to **SwiftUI** & **Jetpack Compose** |
 | Routes, Auth & i18n | Duplicated client configs & hardcoded URLs | Shared named routes, Cookie+CSRF / Bearer auto-switch, single `lang/` store |
 
-## The 6 pillars of Saola
+## The 6 pillars (adopt what you need)
 
-1. **`saola-kit` (Rust Backend & Contexts)** — Organizes your app into contexts (`web`, `admin`, `api`), modular feature slices (`SaolaModule`), typed `SaolaPage` responses, repositories/masks, RBAC permissions, Sanctum tokens, mail, and `saola:*` CLI commands.
-2. **`.sao` View Language** — Write each screen once with declarative `@use`, `@prop`, `@state`, `@computed`, HTML-like templates, and a typed TypeScript subset.
-3. **`rust-saoc` (`saola-compiler`)** — One compiler targeting **MiniJinja** (SSR), **TypeScript/JS** (browser SPA), **SwiftUI** (iOS & macOS), and **Jetpack Compose** (Android).
-4. **`saola-ui`** — 77 adaptive UI components (`Theme`, `Scaffold`, `Button`, `TextField`, `SearchField`, `Menu`, `Modal`, `NavBar`...) defined by one spec with matching implementations for Web, SwiftUI, Compose, and Rust desktop.
-5. **`@saolabs/client` (Web Runtime)** — Lightweight browser engine handling SSR hydration, history/hash SPA routing, reactive state, HTTP services, and client-side i18n.
-6. **`saola-native` (Native Runtime & Bridges)** — Swift, Kotlin, and Rust libraries providing `SaolaRouter`, `SaolaHttp`, OS Keychain / EncryptedPrefs auth, biometrics, camera, file pickers, and `jsmod`.
+| Piece | Role | When do you need it? |
+|---|---|---|
+| **`saola-kit`** | Rust backend, Contexts, `SaolaModule`, `SaolaPage`, MiniJinja SSR, Auth/RBAC, `saola:*` CLI | **Always** (core foundation) |
+| **`.sao` & `rust-saoc`** | Write views once (`@prop`, `@state`, `@computed`, templates, typed TS) and compile to targets | **Always** when using `.sao` views |
+| **`@saolabs/client`** | Browser runtime: SSR hydration, history/hash router, reactive state, HTTP & i18n | **Web, Tauri & Electron** |
+| **`saola-ui`** | 77 adaptive UI components (`Theme`, `Scaffold`, `Button`, `Menu`...) from one spec | **Optional** for Web/Tauri/Electron; **used for True Native** |
+| **`saola-tauri` / `@saolabs/electron`** | OS secure storage bridges & app shell packaging | **When packaging with Tauri or Electron** |
+| **`saola-native`** | Native Swift, Kotlin & Rust desktop runtime (`SaolaRouter`, `SaolaHttp`, Keychain, biometrics...) | **When building True Native** (SwiftUI / Compose) |
 
 ## Lifecycle of one screen
 
@@ -52,6 +66,8 @@ impl SaolaModule for Todos {
 ```
 
 ### Step 2: Write the `.sao` view once
+
+For Web or Tauri/Electron, you can use standard HTML/CSS or `saola-ui`. The example below uses `saola-ui` so the same view also compiles to True Native:
 
 ```sao
 @use saolaui::{ Surface, TextField, Button }
@@ -82,17 +98,18 @@ function addTodo(): void {
 </template>
 ```
 
-### Step 3: Build & ship every target
+### Step 3: Build only the targets you want
 
 ```bash
 cargo run -- saola:build web          # SSR MiniJinja + Vite SPA bundle
-cargo run -- saola:build main:desktop # Desktop bundle (Windows / macOS / Linux)
-cargo run -- saola:build main:ios     # True native SwiftUI iOS binary
-cargo run -- saola:build main:android # True native Jetpack Compose Android APK
+cargo run -- saola:build main:desktop # Desktop app (Tauri/Electron or Rust native)
+cargo run -- saola:build main:ios     # iOS app (Tauri or true native SwiftUI)
+cargo run -- saola:build main:android # Android app (Tauri or true native Jetpack Compose)
 ```
 
 ## Recommended reading path
 
-- Understand the system layout in [Architecture](architecture) and create your first workspace in [Installation](installation).
+- Follow the setup path that matches your goal (**Web only**, **Web + Tauri/Electron**, or **True Native**) in [Installation](installation).
+- Understand the system layout in [Architecture](architecture) and [SSR & Hydration](ssr).
 - Learn how Rust serves contexts and modules in [Contexts](contexts) and [URL & Route Rules](url-and-routes).
-- Master the `.sao` syntax in [The .sao File](sao-file), then explore [Saola UI](saola-ui) and [Native Apps](native).
+- Master the `.sao` syntax in [The .sao File](sao-file), then explore [Saola UI](saola-ui), [Desktop](desktop), and [Native Apps](native).

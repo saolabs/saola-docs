@@ -5,7 +5,7 @@ description: Bảng tra cứu đầy đủ 77 thành phần saola-ui đồng b�
 
 # Danh mục 77 Component Saola UI & Thư viện tùy chỉnh
 
-`saola-ui` định nghĩa **77 component** từ một đặc tả JSON duy nhất và đồng bộ qua bốn đích: Web (`.sao`), iOS/macOS (`SaolaUI` Swift), Android (`dev.saola.ui` Compose) và Desktop Rust (`saola-ui::desktop`).
+`saola-ui` định nghĩa **77 component** từ một đặc tả JSON duy nhất và đồng bộ trên bốn nền tảng: Web (`.sao`), iOS/macOS (`SaolaUI` Swift), Android (`dev.saola.ui` Compose) và Desktop Rust (`saola-ui::desktop`).
 
 ## Cách nạp component
 

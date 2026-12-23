@@ -1,6 +1,6 @@
 ---
 title: Kiểm thử (Testing)
-description: Viết kiểm thử tích hợp SSR bằng Rust, kiểm tra nhanh native-build và kiểm thử đồng bộ đa nền tảng.
+description: Viết integration test SSR bằng Rust, kiểm tra nhanh native-build và kiểm thử đồng bộ đa nền tảng.
 ---
 
 # Kiểm thử (Testing)

@@ -15,9 +15,17 @@ Rather than mechanically porting JavaScript semantics to Swift or Kotlin, every 
 |---|---|---|
 | `laravel-rust` + `saola-kit` | Backend HTTP framework, `SaolaServiceProvider`, `ContextRegistry`, `ModuleRegistry`, MiniJinja SSR, `TokenStore`, CLI (`saola:*`) | Server (`x86_64` / `arm64`) & build orchestrator |
 | `saola-compiler` (`rust-saoc`) | Compiles `.sao` + CSS + TypeScript into MiniJinja, browser JS, SwiftUI, Jetpack Compose, and native Rust | Compile time |
-| `saola-ui` | One JSON spec compiled to 4 implementations (`Scaffold`, `Theme`, `Menu`, `NavBar`, `TopAppBar`, `Icon`, …) | Web, SwiftUI, Compose, Rust desktop |
+| `saola-ui` | One JSON spec compiled to 4 implementations (`Scaffold`, `Theme`, `Menu`, `NavBar`, `TopAppBar`, `Icon`, …) | Optional for Web/Tauri/Electron; used for SwiftUI, Compose, Rust desktop |
 | `@saolabs/client` | Browser SPA runtime: SSR hydration, marker claiming, reactive signals, router, `HttpService`, `BearerAuthClient` | Web SSR+SPA, Tauri, Electron |
-| `saola-native` | Native Swift (`SaolaNative`) and Kotlin (`dev.saola.saolanative`) runtime: Keychain/Keystore, `SaolaRouter`, `SaolaHttp`, `SaolaAppState` | iOS, macOS, Android |
+| `saola-native` | Native Swift (`SaolaNative`) and Kotlin (`dev.saola.saolanative`) runtime: Keychain/Keystore, `SaolaRouter`, `SaolaHttp`, `SaolaAppState` | iOS, macOS, Android (True Native) |
+
+## Layers active per delivery mode
+
+| Delivery mode | Active layers | Not required |
+|---|---|---|
+| **Web only (SSR + SPA + SEO)** | `saola-kit` + `rust-saoc` + `@saolabs/client` | `saola-ui` (optional), `saola-tauri`, `saola-native` |
+| **Web + Tauri / Electron** | Same as Web + `sao-dist` + `saola-tauri` / `@saolabs/electron` | `saola-ui` (optional), `saola-native` |
+| **Web + True Native** | All layers + `saola-ui` + `saola-native` | `saola-tauri` / Electron (unless used alongside) |
 
 ## Dual compilation pipeline
 

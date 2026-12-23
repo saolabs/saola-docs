@@ -1,6 +1,6 @@
 ---
-title: Trình soạn thảo & trình biên dịch
-description: Extension VS Code cho tệp .sao và các lệnh rust-saoc để xem mã sinh ra, bắt cảnh báo.
+title: Trình soạn thảo & Trình biên dịch
+description: Extension VS Code cho tệp .sao và các lệnh rust-saoc để xem mã sinh ra và kiểm tra cảnh báo.
 ---
 
 # Trình soạn thảo & trình biên dịch

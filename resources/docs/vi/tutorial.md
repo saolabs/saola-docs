@@ -5,7 +5,7 @@ description: Từ dự án trống tới trang ghi chú có SSR, gọi API bằn
 
 # Hướng dẫn từng bước
 
-Bài này dựng một trang ghi chú: server render danh sách, form thêm mục mà không tải lại trang. Chuẩn bị công cụ theo [Cài đặt](installation).
+Bài hướng dẫn này xây dựng một trang ghi chú: server render danh sách và thêm mục qua form mà không tải lại trang. Chuẩn bị công cụ theo [Cài đặt](installation).
 
 ## 1. Tạo dự án
 
@@ -32,7 +32,7 @@ cargo add saola-kit --features page,tokens
 cargo run -- saola:install
 ```
 
-`saola:install` tạo `src/saola.rs`, các context, màn hình mẫu và vỏ HTML `resources/views/_system/app.html`.
+`saola:install` tạo `src/saola.rs`, các context, màn hình mẫu và khung HTML `resources/views/_system/app.html`.
 
 ## 3. Viết module
 

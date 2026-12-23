@@ -27,7 +27,7 @@ Mọi giao diện Saola — Web (SSR + SPA), iOS, Android, macOS và desktop —
 - **Không tách `site.native.sao` riêng cho layout**. Mỗi context chỉ dùng một `site.sao` bọc trong `saolaui::Scaffold`.
 - **Đổi bố cục theo bề ngang (`900px`)**, không kiểm tra nền tảng lúc chạy:
   - **Từ `900px` trở lên**: `Scaffold` hiện `#slot="header"` (cho website/tài liệu) hoặc `#slot="rail"` (cho app làm việc).
-  - **Nhỏ hơn `900px`**: `Scaffold` hiện `#slot="topBar"` và `#slot="bottomBar"` (`NavBar`), đồng thời biến `#slot="sidebar"` thành ngăn kéo mở bằng nút `IconButton icon="menu"`.
+  - **Nhỏ hơn `900px`**: `Scaffold` hiện `#slot="topBar"` và `#slot="bottomBar"` (`NavBar`), đồng thời chuyển `#slot="sidebar"` thành drawer mở bằng nút `IconButton icon="menu"`.
 - **Điều hướng phụ trên màn hẹp**: Đặt mục lục hoặc bộ lọc vào `@block('drawer')` và truyền `drawerOnly="true"` cho `Scaffold` khi bản desktop hiển thị cột điều hướng đó ngay trong thân trang.
 
 ## 3. Nền trung tính, chỉ nhấn bằng màu thương hiệu
@@ -36,4 +36,4 @@ Dùng nền trắng hoặc xám trung tính (`<Theme seed="#d93a11" mode="system
 
 ## 4. Thiếu khả năng thì bổ sung vào `saola-ui`
 
-Khi một layout hoặc widget còn thiếu prop trên Web, SwiftUI hay Compose, hãy bổ sung vào đặc tả `saola-ui` và cả bốn đích thay vì vá tạm bằng CSS cục bộ hoặc nhân đôi file `.native.sao`.
+Khi một layout hoặc widget còn thiếu prop trên Web, SwiftUI hay Compose, hãy bổ sung vào đặc tả `saola-ui` và cả bốn nền tảng thay vì vá tạm bằng CSS cục bộ hoặc nhân đôi file `.native.sao`.

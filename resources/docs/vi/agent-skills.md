@@ -1,6 +1,6 @@
 ---
 title: Các skill Saola
-description: saola-plan, saola-name, saola-config, saola-urls-and-auth, saola-ui và saola-native, khi nào dùng, gọi thế nào và kết quả nhận được.
+description: saola-plan, saola-name, saola-config, saola-urls-and-auth, saola-ui và saola-native, khi nào dùng, cách gọi và kết quả trả về.
 ---
 
 # Các skill Saola

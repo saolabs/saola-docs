@@ -79,6 +79,7 @@ a { color: var(--brand-deep); }
 .shell-split { display: flex; flex-direction: row; align-items: flex-start; width: 100%; background-color: var(--paper); }
 .shell-split-boxed { max-width: 1600px; margin: 0 auto; }
 .shell-sidebar { display: flex; flex-direction: column; width: 268px; flex-shrink: 0; position: sticky; top: 0; align-self: flex-start; max-height: calc(100dvh - 68px); overflow-y: auto; border-right: 1px solid var(--rule); background-color: var(--paper); }
+.shell-sidebar-off { display: none; }
 .shell-main { display: flex; flex-direction: column; flex: 1; min-width: 0; background-color: var(--paper); }
 .sidebar-inner { padding: 20px 18px 40px 20px; }
 .page-body { background-color: var(--paper); }

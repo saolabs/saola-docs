@@ -9,7 +9,7 @@ async fn home_renders_in_every_language(app: Application) {
     app.get("/vi")
         .await
         .assert_ok()
-        .assert_see("Một mã nguồn. Mọi nền tảng.");
+        .assert_see("Một codebase. Mọi nền tảng.");
 }
 
 #[laravel::test]
