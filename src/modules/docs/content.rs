@@ -175,6 +175,7 @@ fn render(markdown: &str) -> (Vec<Value>, Vec<Heading>) {
     let mut list: Option<(bool, Vec<Value>)> = None;
     let mut list_depth = 0;
     let mut code: Option<(String, String)> = None;
+    let mut image: Option<(String, String)> = None;
     let mut table: Option<(Vec<Value>, Vec<Value>, Vec<Value>)> = None; // head, rows, current row
     let mut in_quote = false;
     let mut seen_h1 = false;
@@ -187,6 +188,17 @@ fn render(markdown: &str) -> (Vec<Value>, Vec<Heading>) {
             Event::End(TagEnd::Emphasis) => em = false,
             Event::Start(Tag::Link { dest_url, .. }) => link = Some(target(&dest_url)),
             Event::End(TagEnd::Link) => link = None,
+            Event::Start(Tag::Image { dest_url, .. }) => image = Some((dest_url.to_string(), String::new())),
+            Event::End(TagEnd::Image) => {
+                if let Some((src, alt)) = image.take() {
+                    if !spans.is_empty() {
+                        blocks.push(
+                            json!({ "t": if in_quote { "quote" } else { "p" }, "spans": std::mem::take(&mut spans) }),
+                        );
+                    }
+                    blocks.push(json!({ "t": "img", "src": src, "alt": alt }));
+                }
+            }
             Event::Start(Tag::List(start)) => {
                 list_depth += 1;
                 let (_, items) = list.get_or_insert((start.is_some(), Vec::new()));
@@ -222,11 +234,16 @@ fn render(markdown: &str) -> (Vec<Value>, Vec<Heading>) {
                 }
             }
             Event::Text(text) if code.is_some() => code.as_mut().unwrap().1.push_str(&text),
+            Event::Text(text) if image.is_some() => image.as_mut().unwrap().1.push_str(&text),
             Event::Text(text) => push_span(&mut spans, &text, false, strong, em, link.as_ref()),
             Event::Code(text) => push_span(&mut spans, &text, true, strong, em, link.as_ref()),
             Event::SoftBreak | Event::HardBreak => push_span(&mut spans, " ", false, false, false, link.as_ref()),
             Event::End(TagEnd::Paragraph) if list.is_none() && table.is_none() => {
-                blocks.push(json!({ "t": if in_quote { "quote" } else { "p" }, "spans": std::mem::take(&mut spans) }));
+                if !spans.is_empty() {
+                    blocks.push(
+                        json!({ "t": if in_quote { "quote" } else { "p" }, "spans": std::mem::take(&mut spans) }),
+                    );
+                }
             }
             Event::End(TagEnd::Paragraph) if list.is_some() => push_span(&mut spans, " ", false, false, false, None),
             Event::Start(Tag::BlockQuote(_)) => in_quote = true,

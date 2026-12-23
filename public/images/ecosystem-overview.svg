@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect width="920" height="420" rx="14" fill="#fafafa" stroke="#e5e7eb"/>
+  <text x="460" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">Hệ sinh thái Saola — Một mã nguồn, chọn đúng phần bạn cần</text>
+
+  <!-- Core Layer -->
+  <rect x="40" y="56" width="840" height="86" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+  <text x="64" y="84" font-size="14" font-weight="700" fill="#c2410c">Nền tảng lõi: Rust + Laravel for Rust (saola-kit) + View .sao (rust-saoc)</text>
+  <text x="64" y="106" font-size="12.5" fill="#4b5563">Context (web, admin, api) · SaolaModule · SaolaPage · Repository &amp; Mask · RBAC · Sanctum · Mail · Named Routes · i18n (lang/)</text>
+  <text x="64" y="126" font-size="12" fill="#9a3412">Chống hardcode URL lúc build · Tự động đổi Cookie+CSRF (Web SSR) ↔ Bearer Token + OS Keychain (App)</text>
+
+  <!-- Arrows -->
+  <line x1="180" y1="142" x2="180" y2="178" stroke="#9ca3af" stroke-width="2"/>
+  <polygon points="175,174 185,174 180,184" fill="#9ca3af"/>
+  <line x1="460" y1="142" x2="460" y2="178" stroke="#9ca3af" stroke-width="2"/>
+  <polygon points="455,174 465,174 460,184" fill="#9ca3af"/>
+  <line x1="740" y1="142" x2="740" y2="178" stroke="#9ca3af" stroke-width="2"/>
+  <polygon points="735,174 745,174 740,184" fill="#9ca3af"/>
+
+  <!-- Path 1: Web Only -->
+  <rect x="40" y="186" width="260" height="204" rx="12" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5"/>
+  <rect x="56" y="202" width="96" height="22" rx="6" fill="#eff6ff"/>
+  <text x="104" y="217" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">LỘ TRÌNH 1</text>
+  <text x="56" y="244" font-size="15" font-weight="700" fill="#111827">Chỉ làm Web</text>
+  <text x="56" y="264" font-size="12.5" fill="#4b5563">MiniJinja SSR + @saolabs/client</text>
+  <text x="56" y="286" font-size="12" fill="#374151">• HTML ngay từ byte đầu, chuẩn SEO</text>
+  <text x="56" y="305" font-size="12" fill="#374151">• Hydrate SPA mượt, không Virtual DOM</text>
+  <text x="56" y="324" font-size="12" fill="#374151">• Dùng HTML/CSS, Tailwind tùy ý</text>
+  <rect x="56" y="344" width="228" height="30" rx="6" fill="#f3f4f6"/>
+  <text x="170" y="363" text-anchor="middle" font-size="11.5" font-weight="600" fill="#374151">saola-ui: Không bắt buộc · Lệnh: saola:add web</text>
+
+  <!-- Path 2: Web + Tauri / Electron -->
+  <rect x="330" y="186" width="260" height="204" rx="12" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5"/>
+  <rect x="346" y="202" width="96" height="22" rx="6" fill="#f0fdf4"/>
+  <text x="394" y="217" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">LỘ TRÌNH 2</text>
+  <text x="346" y="244" font-size="15" font-weight="700" fill="#111827">Web + Tauri / Electron</text>
+  <text x="346" y="264" font-size="12.5" fill="#4b5563">sao-dist + saola-tauri / @saolabs/electron</text>
+  <text x="346" y="286" font-size="12" fill="#374151">• Đóng gói Desktop (Win/macOS/Linux)</text>
+  <text x="346" y="305" font-size="12" fill="#374151">• Tái sử dụng nguyên HTML/CSS/Tailwind</text>
+  <text x="346" y="324" font-size="12" fill="#374151">• Keychain OS + Bearer auth tự động</text>
+  <rect x="346" y="344" width="228" height="30" rx="6" fill="#f3f4f6"/>
+  <text x="460" y="363" text-anchor="middle" font-size="11.5" font-weight="600" fill="#374151">saola-ui: Tùy chọn · saola:add web native</text>
+
+  <!-- Path 3: True Native -->
+  <rect x="620" y="186" width="260" height="204" rx="12" fill="#ffffff" stroke="#fb923c" stroke-width="1.5"/>
+  <rect x="636" y="202" width="96" height="22" rx="6" fill="#fff7ed"/>
+  <text x="684" y="217" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">LỘ TRÌNH 3</text>
+  <text x="636" y="244" font-size="15" font-weight="700" fill="#111827">Web + Native thuần</text>
+  <text x="636" y="264" font-size="12.5" fill="#4b5563">saola-ui + saola-native (Zero WebView)</text>
+  <text x="636" y="286" font-size="12" fill="#374151">• Biên dịch thẳng SwiftUI (iOS/macOS)</text>
+  <text x="636" y="305" font-size="12" fill="#374151">• Biên dịch thẳng Compose (Android)</text>
+  <text x="636" y="324" font-size="12" fill="#374151">• Sinh trắc học, Camera, Keychain thuần</text>
+  <rect x="636" y="344" width="228" height="30" rx="6" fill="#fff7ed"/>
+  <text x="750" y="363" text-anchor="middle" font-size="11.5" font-weight="600" fill="#c2410c">saola-ui: Dùng để ánh xạ · --preset native</text>
+</svg>

@@ -52,6 +52,10 @@
                                 </tbody>
                             </table>
                         </div>
+                        <figure #elseif="b.t === 'img'" class="pr-figure">
+                            <img class="pr-img" :src="b.src" :alt="b.alt" loading="lazy" />
+                            <figcaption #if="b.alt" class="pr-figcaption">{{ b.alt }}</figcaption>
+                        </figure>
                         <hr #elseif="b.t === 'hr'" class="pr-hr">
                     @endforeach
                 </div>

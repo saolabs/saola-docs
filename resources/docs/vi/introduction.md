@@ -1,33 +1,80 @@
 ---
 title: Giới thiệu
-description: Saola là gì, các ưu điểm về SSR, SPA hydration, chuẩn SEO và cách triển khai linh hoạt từ Web, Tauri/Electron đến ứng dụng Native thuần.
+description: Saola là gì, các ưu điểm về SSR, SPA hydration, chuẩn SEO, hiệu năng thực tế và cách triển khai linh hoạt từ Web, Tauri/Electron đến ứng dụng Native thuần.
 ---
 
 # Giới thiệu
 
-Saola là hệ sinh thái phát triển ứng dụng toàn diện xây trên **Laravel for Rust**. Thay vì phải ghép nối rời rạc giữa backend API, web frontend SSR/SPA, app desktop và ứng dụng iOS/Android, Saola cho phép bạn xây dựng sản phẩm trong **một bộ mã nguồn Rust + `.sao` duy nhất** — và **chọn đúng những mảnh ghép bạn cần** (chỉ làm Web, bọc app bằng Tauri/Electron, hay biên dịch Native thuần).
+**Saola** là hệ sinh thái phát triển ứng dụng toàn diện xây dựng trên **Laravel for Rust**. Thay vì phải tách rời backend API, web SSR/SPA, app desktop và ứng dụng di động thành nhiều dự án rời rạc, Saola cho phép bạn viết toàn bộ sản phẩm trong **một bộ mã nguồn Rust + `.sao` duy nhất** — và **chỉ cài đúng những phần bạn cần**.
 
-## Ưu điểm nổi bật của hệ sinh thái Saola
+![Tổng quan hệ sinh thái Saola và 3 lộ trình áp dụng](/images/ecosystem-overview.svg)
 
-- **SSR tức thì + Hydrate thành SPA mượt mà**: Trên web, Rust render sẵn HTML đầy đủ bằng **MiniJinja** ngay từ byte đầu tiên để trang hiện ra ngay lập tức. Sau đó `@saolabs/client` gắn sự kiện và khôi phục state trực tiếp trên DOM sẵn có (không nhấp nháy, không cần Virtual DOM nặng nề) để chuyển sang trải nghiệm SPA mượt mà.
-- **Tối ưu SEO mặc định**: Mọi route web GET đều trả HTML thật cho máy tìm kiếm; hỗ trợ sẵn `@section('meta:title' | 'meta:description' | 'meta:canonical')`, thẻ `hreflang` cho đa ngôn ngữ, `/sitemap.xml`, `robots.txt` và thẻ `<a href>` chuẩn.
-- **Năng suất kiểu Laravel trên nền tốc độ Rust (`saola-kit`)**: Tổ chức ứng dụng theo context (`web`, `admin`, `api`), kiến trúc module (`SaolaModule`), `SaolaPage` có kiểm tra kiểu, Repository & Mask, phân quyền RBAC, token Sanctum, gửi Mail, migration và queue — đóng gói thành một binary Rust gọn nhẹ.
-- **An toàn URL, Route & Auth đồng bộ**: Cấm viết cứng đường dẫn nội bộ; mọi liên kết đi qua tên route (`href('todos.index')`). Bản web SSR dùng Cookie + CSRF, còn bản đóng gói (`sao-dist` cho SPA tĩnh, Tauri, Electron hoặc Native) tự động chuyển sang Bearer token lưu trong kho bảo mật hệ điều hành.
-- **Tự do chọn nền tảng đích — áp dụng từng bước**:
-  - **Chỉ Web**: SSR + SPA + SEO (hoặc xuất static SPA bằng `sao-dist`). Không cần cài Xcode, Android SDK hay `saola-ui`.
-  - **Web + Desktop/Mobile qua Tauri hoặc Electron**: Đóng gói lại chính context web bằng `sao-dist` kèm kho bảo mật OS (`saola-tauri` / `@saolabs/electron`), giữ nguyên toàn bộ HTML/CSS/Tailwind đã viết.
-  - **Native thuần (Không WebView)**: Biên dịch thẳng `.sao`, CSS và TypeScript sang **SwiftUI** (iOS & macOS), **Jetpack Compose** (Android) và **Rust desktop** (`saola-native` + `saola-ui`).
-- **Không ép buộc `saola-ui` cho Web & Tauri/Electron**: Nếu chỉ làm Web hoặc đóng gói bằng Tauri/Electron, bạn hoàn toàn có thể dùng HTML/CSS thuần, Tailwind hoặc bất kỳ CSS framework nào. Chỉ khi muốn dùng bộ 77 thành phần thích ứng có sẵn hoặc biên dịch sang **Native thuần**, bạn mới cần thêm `saola-ui`.
+## Vì sao chọn Saola? (6 ưu điểm cốt lõi)
 
-## So sánh nhanh với mô hình truyền thống
+1. **SSR tức thì + Hydrate thành SPA không nhấp nháy**:
+   - Trên web, server Rust render sẵn HTML đầy đủ bằng **MiniJinja** ngay từ request đầu tiên (không trả HTML rỗng như CSR).
+   - `@saolabs/client` sau đó hydrate trực tiếp trên DOM sẵn có — gắn listener và khôi phục `@state`/`@computed` mà **không cần Virtual DOM** hay dựng lại cây phần tử.
+2. **Tối ưu SEO mặc định ngay từ kiến trúc**:
+   - Mọi route web GET đều trả HTML thật cho máy tìm kiếm; hỗ trợ sẵn `@section('meta:title' | 'meta:description' | 'meta:canonical')`.
+   - Tự động sinh `<link rel="alternate" hreflang="...">` cho đa ngôn ngữ, `/sitemap.xml`, `robots.txt` và thẻ `<a href>` chuẩn cho crawler.
+3. **Năng suất kiểu Laravel trên nền tốc độ Rust (`saola-kit`)**:
+   - Đầy đủ công cụ backend: đa context (`web`, `admin`, `api`), kiến trúc module (`SaolaModule`), `SaolaPage` có kiểm tra kiểu, Repository & Mask, phân quyền RBAC, Sanctum token, gửi Mail, migration và queue — biên dịch thành một binary Rust gọn nhẹ.
+4. **An toàn URL, Route & Auth đồng bộ toàn hệ thống**:
+   - Cấm viết cứng đường dẫn nội bộ; mọi điều hướng đi qua tên route (`href('todos.index')`).
+   - Web SSR tự dùng **Cookie + CSRF**; các bản đóng gói (`sao-dist` cho SPA tĩnh, Tauri, Electron hoặc Native thuần) tự chuyển sang **Bearer token** lưu trong kho bảo mật của hệ điều hành.
+5. **Tự do chọn nền tảng & giao diện (`saola-ui` là tùy chọn)**:
+   - **Chỉ làm Web** hoặc **Web + Tauri/Electron**: dùng HTML/CSS thuần, Tailwind CSS hoặc bất kỳ hệ thống style nào — **không bắt buộc cài `saola-ui`**, không cần Xcode hay Android SDK.
+   - **Làm App Native thuần (Zero WebView)**: thêm `saola-ui` + `saola-native` để biên dịch thẳng `.sao`, CSS và TypeScript sang **SwiftUI** (iOS/macOS), **Jetpack Compose** (Android) và **Rust desktop**.
+6. **Gọn nhẹ & hiệu năng cao**:
+   - Không mang theo gánh nặng Virtual DOM, giảm hơn một nửa dung lượng JS tải về và tiêu tốn CPU khởi tạo ít hơn nhiều lần so với các SPA framework phổ biến.
+
+## Cơ chế SSR + Hydrate + SPA hoạt động ra sao?
+
+![Luồng SSR MiniJinja + SPA Hydration so với CSR truyền thống](/images/ssr-hydration-flow.svg)
+
+- **Lần truy cập đầu tiên (Cold load)**: Server Rust xử lý dữ liệu và render HTML hoàn chỉnh bằng MiniJinja. Trình duyệt hiển thị nội dung ngay (**0 API call thừa** sau khi tải trang), đồng thời bot tìm kiếm đọc được toàn bộ nội dung HTML.
+- **Tương tác & chuyển trang (SPA)**: Sau khi hydrate tại chỗ, mỗi lần chuyển trang trong cùng context chỉ tải JSON envelope gọn nhẹ (`{ data, view?, auth?, i18n? }`) và cập nhật phản ứng tức thì trên DOM.
+
+## Hiệu năng thực tế (Saola vs React 19 vs Vue 3 vs Astro 5)
+
+Số liệu dưới đây được đo trên cùng một ứng dụng benchmark đầy đủ tính năng (cùng fixture, CSS và backend Laravel API thật; bản production nén gzip; trung vị nhiều lần chạy trên Chrome):
+
+![So sánh hiệu năng Saola với React 19 và Vue 3](/images/benchmark-summary.svg)
+
+### Tải trang lần đầu (Cold load, gzip)
+
+| Chỉ số | Saola (SSR + Hydrate) | React 19 | Vue 3 | Astro 5 |
+|---|---|---|---|---|
+| **First Contentful Paint (`/`)** | **88 ms** | 100 ms | 92 ms | 60 ms |
+| **Dung lượng JS truyền tải (gzip)** | **107.77 KB** | 228.23 KB | 190.57 KB | 5.41 KB |
+| **Tổng tải trang chủ (gzip)** | **233.81 KB** | 316.28 KB | 278.61 KB | 100.69 KB |
+| **JS Heap sau khi tải** | **2.81 MB** | 4.41 MB | 4.16 MB | 1.25 MB |
+| **Script CPU time khởi tạo** | **1.44 ms** | 16.64 ms | 8.36 ms | 1.18 ms |
+| **FCP trang dữ liệu 25 dòng (`/examples/grid`)** | **88 ms** | 96 ms | 112 ms | 60 ms |
+| **Số API call thừa sau khi tải `/examples/grid`** | **0** | 1 | 1 | 1 |
+
+### Tương tác & phản ứng DOM (trung vị `DOM cập nhật / frame tiếp theo`)
+
+| Tác vụ | Saola | React 19 | Vue 3 | Astro 5 |
+|---|---|---|---|---|
+| **Home ♥ like ×500 (client)** | **0.1 / 16.7 ms** | 0.3 / 16.7 ms | 0.2 / 16.7 ms | 0.1 / 16.7 ms |
+| **Todo add ×30 (Laravel API thật)** | **7.7 / 16.7 ms** | 13.0 / 16.7 ms | 13.6 / 16.7 ms | 13.7 / 16.7 ms |
+| **Todo toggle ×30 (Laravel API thật)** | **7.5 / 16.7 ms** | 12.2 / 16.7 ms | 12.7 / 16.7 ms | 13.3 / 16.7 ms |
+| **Đảo ngược 500 card ×5 (client)** | **2.7 / 27.3 ms** | 4.4 / 22.8 ms | 6.7 / 28.1 ms | 7.0 / 27.9 ms |
+
+> Nguồn số liệu: `platform-benchmark/BENCHMARK_REPORT.md` (đo ngày 2026-11-21, production build, CPU ×1, Chrome 157, backend Laravel API thật).
+
+## Một mã nguồn — nhiều nền tảng đích
+
+![Một tệp .sao biên dịch ra Web, Desktop, iOS và Android](/images/hero-platforms.png)
 
 | Tiêu chí | Mô hình tách rời truyền thống | Hệ sinh thái Saola |
 |---|---|---|
-| Backend & API | Viết riêng server API (Node/Go/PHP...) | Tích hợp sẵn trên **Laravel for Rust** (`saola-kit`) |
-| Web SEO & Tốc độ | Tách riêng Next/Nuxt/Vite app | **MiniJinja SSR** ngay request đầu + **SPA hydrate** mượt mà |
-| App Desktop / WebView | Tự nối Electron/Tauri & auth cho từng màn | Đóng gói bất kỳ context nào qua `sao-dist` (**Windows / macOS / Linux**) |
-| App Di động Native | Chia đội React Native / Flutter / Swift + Kotlin | **Không WebView**: `.sao` dịch thẳng sang **SwiftUI** & **Jetpack Compose** |
-| Route, Auth & i18n | Khai báo trùng lặp, dễ hardcode URL | Dùng chung tên route, tự đổi Cookie+CSRF / Bearer, chung kho `lang/` |
+| **Backend & API** | Viết riêng server API (Node/Go/PHP...) | Tích hợp sẵn trên **Laravel for Rust** (`saola-kit`) |
+| **Web SEO & Tốc độ** | Tách riêng Next/Nuxt/Vite app | **MiniJinja SSR** ngay request đầu + **SPA hydrate** mượt mà |
+| **App Desktop / WebView** | Tự nối Electron/Tauri & auth cho từng màn | Đóng gói bất kỳ context nào qua `sao-dist` (**Windows / macOS / Linux**) |
+| **App Di động Native** | Chia đội React Native / Flutter / Swift + Kotlin | **Không WebView**: `.sao` dịch thẳng sang **SwiftUI** & **Jetpack Compose** |
+| **Route, Auth & i18n** | Khai báo trùng lặp, dễ hardcode URL | Dùng chung tên route, tự đổi Cookie+CSRF / Bearer, chung kho `lang/` |
 
 ## Sáu trụ cột (chọn dùng theo nhu cầu)
 
@@ -40,7 +87,7 @@ Saola là hệ sinh thái phát triển ứng dụng toàn diện xây trên **L
 | **`saola-tauri` / `@saolabs/electron`** | Cầu nối lưu token bảo mật OS và đóng gói web context thành app | **Khi đóng gói Tauri hoặc Electron** |
 | **`saola-native`** | Runtime Swift, Kotlin & Rust desktop (`SaolaRouter`, `SaolaHttp`, Keychain, sinh trắc học...) | **Khi build Native thuần** (SwiftUI / Compose) |
 
-## Vòng đời một màn hình
+## Ví dụ thực tế: vòng đời một màn hình
 
 ### Bước 1: Đăng ký module & route có tên trong Rust
 
@@ -67,7 +114,7 @@ impl SaolaModule for Todos {
 
 ### Bước 2: Viết view `.sao` một lần duy nhất
 
-Với Web hoặc Tauri/Electron, bạn có thể dùng thẻ HTML/CSS thuần hoặc `saola-ui`. Ví dụ dưới đây dùng `saola-ui` để chạy được cả trên Web lẫn Native thuần:
+Với Web hoặc Tauri/Electron, bạn có thể viết thẻ HTML/CSS thuần hoặc Tailwind. Ví dụ dưới đây dùng `saola-ui` để chạy được cả trên Web lẫn Native thuần:
 
 ```sao
 @use saolaui::{ Surface, TextField, Button }
@@ -109,7 +156,7 @@ cargo run -- saola:build main:android # App Android (Tauri hoặc Jetpack Compos
 
 ## Lộ trình đọc tài liệu đề xuất
 
-- Xem hướng dẫn cài đặt theo đúng nhu cầu (**Chỉ Web**, **Web + Tauri/Electron**, hoặc **Native thuần**) tại [Cài đặt](installation).
-- Xem tổng quan kiến trúc tại [Kiến trúc hệ thống](architecture) và [SSR & Hydration](ssr).
+- Chọn lộ trình cài đặt phù hợp (**Chỉ Web**, **Web + Tauri/Electron**, hoặc **Native thuần**) tại [Cài đặt](installation).
+- Xem kiến trúc chi tiết tại [Kiến trúc hệ thống](architecture) và [SSR & Hydration](ssr).
 - Nắm cách Rust tổ chức ứng dụng qua [Contexts](contexts) và [Quy tắc URL & Route](url-and-routes).
 - Học cú pháp view trong [Cấu trúc tệp .sao](sao-file), sau đó khám phá [Saola UI](saola-ui), [Desktop](desktop) và [App Native](native).
