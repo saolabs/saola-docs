@@ -10,6 +10,13 @@
     ]
   },
   {
+    "section": "agents",
+    "pages": [
+      "ai-agents",
+      "agent-skills"
+    ]
+  },
+  {
     "section": "sao",
     "pages": [
       "sao-file",
@@ -64,13 +71,6 @@
       "testing",
       "build-release",
       "deployment"
-    ]
-  },
-  {
-    "section": "agents",
-    "pages": [
-      "ai-agents",
-      "agent-skills"
     ]
   },
   {
