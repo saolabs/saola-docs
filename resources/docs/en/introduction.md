@@ -11,22 +11,12 @@ description: What Saola is, its advantages in SSR, SPA hydration, SEO, real-worl
 
 ## Why Saola? (6 core advantages)
 
-1. **Instant SSR + Zero-flicker SPA Hydration**:
-   - On the web, Rust renders full HTML with **MiniJinja** on the very first byte (never an empty shell like client-only SPAs).
-   - `@saolabs/client` then hydrates the existing DOM in-place — attaching event listeners and restoring `@state`/`@computed` with **no Virtual DOM overhead**.
-2. **Built-in SEO from the ground up**:
-   - Every GET web route returns real HTML to search crawlers, with `@section('meta:title' | 'meta:description' | 'meta:canonical')`.
-   - Automatically emits `<link rel="alternate" hreflang="...">` for multi-language sites, `/sitemap.xml`, `robots.txt`, and semantic `<a href>` links.
-3. **Laravel Ergonomics at Rust Speed (`saola-kit`)**:
-   - Full backend toolkit: multi-context isolation (`web`, `admin`, `api`), modular `SaolaModule` slices, typed `SaolaPage` payloads, Repositories & Masks, RBAC permissions, Sanctum tokens, Mail, migrations, and queues — compiled into a single fast Rust binary.
-4. **Compile-time URL, Route & Auth Safety**:
-   - Hardcoded internal URLs are disallowed; navigation uses named routes (`href('todos.index')`).
-   - Web SSR uses **Cookie + CSRF** automatically, while packaged targets (`sao-dist` for static SPA, Tauri, Electron, or True Native) switch automatically to **Bearer tokens** stored in OS secure storage.
-5. **Target & UI Freedom (`saola-ui` is optional)**:
-   - **Web only** or **Web + Tauri/Electron**: use plain HTML/CSS, Tailwind CSS, or any web styling — **no `saola-ui` required**, and no Xcode or Android SDK needed.
-   - **True Native (Zero WebView)**: add `saola-ui` + `saola-native` to compile `.sao`, CSS, and TypeScript directly to **SwiftUI** (iOS/macOS), **Jetpack Compose** (Android), and **Rust desktop**.
-6. **Lean Runtime & High Performance**:
-   - Without Virtual DOM bloat, Saola ships less than half the JavaScript of React 19 and uses a fraction of the script CPU time on initial load.
+1. **Instant SSR + Zero-flicker SPA Hydration**: The Rust server renders full HTML with **MiniJinja** on the very first byte; `@saolabs/client` hydrates the existing DOM in-place, attaching listeners and restoring `@state`/`@computed` with **no Virtual DOM overhead**.
+2. **Built-in SEO from the ground up**: Every GET web route returns real HTML to search crawlers, with `@section('meta:title' | 'meta:description' | 'meta:canonical')`, automatic `<link rel="alternate" hreflang="...">` alternates, `/sitemap.xml`, `robots.txt`, and semantic `<a href>` links.
+3. **Laravel Ergonomics at Rust Speed (`saola-kit`)**: Multi-context isolation (`web`, `admin`, `api`), modular `SaolaModule` slices, typed `SaolaPage` payloads, Repositories & Masks, RBAC permissions, Sanctum tokens, Mail, migrations, and queues — compiled into a single fast Rust binary.
+4. **Compile-time URL, Route & Auth Safety**: Hardcoded internal URLs are disallowed; navigation uses named routes (`href('todos.index')`). Web SSR uses **Cookie + CSRF** automatically, while packaged targets (`sao-dist` for static SPA, Tauri, Electron, or True Native) switch automatically to **Bearer tokens** stored in OS secure storage.
+5. **Target & UI Freedom (`saola-ui` is optional)**: For **Web only** or **Web + Tauri/Electron**, use plain HTML/CSS or Tailwind CSS with **no `saola-ui`**, Xcode, or Android SDK required. Add `saola-ui` + `saola-native` when targeting **True Native (Zero WebView)** to compile directly to **SwiftUI**, **Jetpack Compose**, and **Rust desktop**.
+6. **Lean Runtime & High Performance**: Without Virtual DOM bloat, Saola ships less than half the JavaScript of React 19 and uses a fraction of the script CPU time on initial load.
 
 ## How SSR + Hydration + SPA works
 

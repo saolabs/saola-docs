@@ -11,22 +11,12 @@ description: Saola là gì, các ưu điểm về SSR, SPA hydration, chuẩn SE
 
 ## Vì sao chọn Saola? (6 ưu điểm cốt lõi)
 
-1. **SSR tức thì + Hydrate thành SPA không nhấp nháy**:
-   - Trên web, server Rust render sẵn HTML đầy đủ bằng **MiniJinja** ngay từ request đầu tiên (không trả HTML rỗng như CSR).
-   - `@saolabs/client` sau đó hydrate trực tiếp trên DOM sẵn có — gắn listener và khôi phục `@state`/`@computed` mà **không cần Virtual DOM** hay dựng lại cây phần tử.
-2. **Tối ưu SEO mặc định ngay từ kiến trúc**:
-   - Mọi route web GET đều trả HTML thật cho máy tìm kiếm; hỗ trợ sẵn `@section('meta:title' | 'meta:description' | 'meta:canonical')`.
-   - Tự động sinh `<link rel="alternate" hreflang="...">` cho đa ngôn ngữ, `/sitemap.xml`, `robots.txt` và thẻ `<a href>` chuẩn cho crawler.
-3. **Năng suất kiểu Laravel trên nền tốc độ Rust (`saola-kit`)**:
-   - Đầy đủ công cụ backend: đa context (`web`, `admin`, `api`), kiến trúc module (`SaolaModule`), `SaolaPage` có kiểm tra kiểu, Repository & Mask, phân quyền RBAC, Sanctum token, gửi Mail, migration và queue — biên dịch thành một binary Rust gọn nhẹ.
-4. **An toàn URL, Route & Auth đồng bộ toàn hệ thống**:
-   - Cấm viết cứng đường dẫn nội bộ; mọi điều hướng đi qua tên route (`href('todos.index')`).
-   - Web SSR tự dùng **Cookie + CSRF**; các bản đóng gói (`sao-dist` cho SPA tĩnh, Tauri, Electron hoặc Native thuần) tự chuyển sang **Bearer token** lưu trong kho bảo mật của hệ điều hành.
-5. **Tự do chọn nền tảng & giao diện (`saola-ui` là tùy chọn)**:
-   - **Chỉ làm Web** hoặc **Web + Tauri/Electron**: dùng HTML/CSS thuần, Tailwind CSS hoặc bất kỳ hệ thống style nào — **không bắt buộc cài `saola-ui`**, không cần Xcode hay Android SDK.
-   - **Làm App Native thuần (Zero WebView)**: thêm `saola-ui` + `saola-native` để biên dịch thẳng `.sao`, CSS và TypeScript sang **SwiftUI** (iOS/macOS), **Jetpack Compose** (Android) và **Rust desktop**.
-6. **Gọn nhẹ & hiệu năng cao**:
-   - Không mang theo gánh nặng Virtual DOM, giảm hơn một nửa dung lượng JS tải về và tiêu tốn CPU khởi tạo ít hơn nhiều lần so với các SPA framework phổ biến.
+1. **SSR tức thì + Hydrate thành SPA không nhấp nháy**: Server Rust render sẵn HTML đầy đủ bằng **MiniJinja** ngay từ request đầu tiên; `@saolabs/client` hydrate trực tiếp trên DOM sẵn có, gắn listener và khôi phục `@state`/`@computed` mà **không cần Virtual DOM**.
+2. **Tối ưu SEO mặc định ngay từ kiến trúc**: Mọi route web GET đều trả HTML thật cho máy tìm kiếm; hỗ trợ sẵn `@section('meta:title' | 'meta:description' | 'meta:canonical')`, `<link rel="alternate" hreflang="...">`, `/sitemap.xml`, `robots.txt` và thẻ `<a href>` chuẩn.
+3. **Năng suất kiểu Laravel trên nền tốc độ Rust (`saola-kit`)**: Tích hợp sẵn đa context (`web`, `admin`, `api`), kiến trúc module (`SaolaModule`), `SaolaPage` có kiểm tra kiểu, Repository & Mask, phân quyền RBAC, Sanctum token, gửi Mail, migration và queue — biên dịch thành một binary Rust gọn nhẹ.
+4. **An toàn URL, Route & Auth đồng bộ toàn hệ thống**: Cấm viết cứng đường dẫn nội bộ; mọi điều hướng đi qua tên route (`href('todos.index')`). Web SSR tự dùng **Cookie + CSRF**; bản đóng gói (`sao-dist` cho SPA tĩnh, Tauri, Electron hoặc Native thuần) tự chuyển sang **Bearer token** lưu trong kho bảo mật OS.
+5. **Tự do chọn nền tảng & giao diện (`saola-ui` là tùy chọn)**: Làm **Web** hoặc **Tauri/Electron** có thể dùng HTML/CSS thuần hoặc Tailwind CSS mà **không cần cài `saola-ui`**, Xcode hay Android SDK. Khi cần **Native thuần (Zero WebView)** mới thêm `saola-ui` + `saola-native` để biên dịch thẳng sang **SwiftUI**, **Jetpack Compose** và **Rust desktop**.
+6. **Gọn nhẹ & hiệu năng cao**: Không mang theo gánh nặng Virtual DOM, giảm hơn một nửa dung lượng JS tải về và tiêu tốn CPU khởi tạo ít hơn nhiều lần so với các SPA framework phổ biến.
 
 ## Cơ chế SSR + Hydrate + SPA hoạt động ra sao?
 
