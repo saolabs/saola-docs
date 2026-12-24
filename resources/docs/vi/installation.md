@@ -19,6 +19,7 @@ Không phải dự án nào cũng cần cài toàn bộ công cụ di động ha
 - **Node.js**: Node.js 22.12+ (cho Vite, `@saolabs/client` và `@saolabs/builder`).
 - **Laravel CLI**: `cargo install laravel-cli`
 - **Saola Compiler**: `cargo install saola-compiler` (cung cấp lệnh `rust-saoc`).
+- **VS Code Extension (khuyến nghị)**: Cài [Saola for VS Code](https://marketplace.visualstudio.com/items?itemName=saolabs.saola-language-support) (`code --install-extension saolabs.saola-language-support`).
 
 *(Chỉ cài thêm nếu dùng Desktop/Mobile)*:
 - **Desktop Tauri**: Xcode Command Line Tools (macOS); WebKitGTK + `build-essential` (Linux); WebView2 + MSVC Build Tools (Windows).

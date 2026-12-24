@@ -7,14 +7,15 @@ description: The VS Code extension for .sao files and the rust-saoc commands to 
 
 ## VS Code
 
-**Saola for VS Code** (`saolabs.saola-language-support`) provides highlighting, formatting, snippets, directive completion and declaration diagnostics for `.sao` files. If it is not listed in the Extensions view, package it from source:
+The official **[Saola for VS Code](https://marketplace.visualstudio.com/items?itemName=saolabs.saola-language-support)** (`saolabs.saola-language-support`) extension is published on the Visual Studio Code Marketplace. It provides syntax highlighting, formatting, snippets, directive completion, navigation, and diagnostics for `.sao` files.
+
+Install directly from VS Code Extensions or via CLI:
 
 ```bash
-git clone https://github.com/saolabs/saola-language-support.git
-cd saola-language-support && npm ci && npm run build && npx @vscode/vsce package
+code --install-extension saolabs.saola-language-support
 ```
 
-Then run **Extensions: Install from VSIX...** in VS Code.
+Or open the official listing on the [Visual Studio Code Marketplace](https://marketplace.visualstudio.com/items?itemName=saolabs.saola-language-support).
 
 ```json
 "[saola]": {

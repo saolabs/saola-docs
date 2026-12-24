@@ -19,6 +19,7 @@ You do not need to install mobile SDKs or `saola-ui` for every project. Pick the
 - **Node.js**: Node.js 22.12+ (for Vite, `@saolabs/client`, and `@saolabs/builder`).
 - **Laravel CLI**: `cargo install laravel-cli`
 - **Saola Compiler**: `cargo install saola-compiler` (provides `rust-saoc`).
+- **VS Code Extension (recommended)**: Install [Saola for VS Code](https://marketplace.visualstudio.com/items?itemName=saolabs.saola-language-support) (`code --install-extension saolabs.saola-language-support`).
 
 *(Only if targeting Desktop/Mobile)*:
 - **Desktop (Tauri)**: Xcode Command Line Tools on macOS; WebKitGTK + `build-essential` on Linux; WebView2 + MSVC Build Tools on Windows.

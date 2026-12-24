@@ -7,14 +7,15 @@ description: Extension VS Code cho tệp .sao và các lệnh rust-saoc để xe
 
 ## VS Code
 
-Extension **Saola for VS Code** (`saolabs.saola-language-support`) tô màu cú pháp, format, snippet, gợi ý chỉ thị và cảnh báo lỗi khai báo cho tệp `.sao`. Nếu chưa tìm thấy trong mục Extensions, đóng gói từ mã nguồn:
+Extension chính thức **[Saola for VS Code](https://marketplace.visualstudio.com/items?itemName=saolabs.saola-language-support)** (`saolabs.saola-language-support`) đã có mặt trên Visual Studio Code Marketplace, hỗ trợ tô màu cú pháp, format, snippet, gợi ý chỉ thị, điều hướng và cảnh báo lỗi khai báo cho tệp `.sao`.
+
+Cài đặt trực tiếp trong VS Code Extensions hoặc bằng CLI:
 
 ```bash
-git clone https://github.com/saolabs/saola-language-support.git
-cd saola-language-support && npm ci && npm run build && npx @vscode/vsce package
+code --install-extension saolabs.saola-language-support
 ```
 
-Rồi trong VS Code chọn **Extensions: Install from VSIX...**.
+Hoặc mở trang chính thức tại [Visual Studio Code Marketplace](https://marketplace.visualstudio.com/items?itemName=saolabs.saola-language-support).
 
 ```json
 "[saola]": {
