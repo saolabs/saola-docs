@@ -2765,9 +2765,9 @@ dependencies = [
 
 [[package]]
 name = "saola-kit"
-version = "0.8.0"
+version = "0.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e0841552a7a8ecc23c739d4a9ebc5c61aa39ab5ade211ca6076ae98e1f502984"
+checksum = "bc6d07c6359ec78f6e904020c07e07ac2659be3f085b65b6393cdde3f97089c2"
 dependencies = [
  "hex",
  "laravel-rust",
@@ -2780,7 +2780,7 @@ dependencies = [
 
 [[package]]
 name = "saola-ui"
-version = "0.2.2"
+version = "0.3.0"
 
 [[package]]
 name = "schannel"

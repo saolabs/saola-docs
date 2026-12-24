@@ -3,7 +3,7 @@
 @use __component__ + 'ui-demo' as UiDemo
 
 @props {
-    group: Record<string, any> = {},
+    currentGroup: Record<string, any> = {},
     groups: any[] = [],
     searchItems: any[] = [],
     prev: Record<string, any> | null = null,
@@ -15,26 +15,26 @@
 
 <template>
     @extends(__layout__ + 'site', { seo: seo, tab: 'ui', drawer: true })
-    @section('meta:title', group.title + ' — Saola UI')
-    @section('meta:description', group.summary)
+    @section('meta:title', currentGroup.title + ' — Saola UI')
+    @section('meta:description', currentGroup.summary)
     @section('meta:canonical', seo.canonical)
     @block('content')
         <div class="docs">
             <article class="article ui-article">
                 <p class="article-kicker">{{ trans('web.ui.kicker') }}</p>
-                <h1 class="article-title">{{ group.title }}</h1>
-                <p class="article-lead">{{ group.summary }}</p>
+                <h1 class="article-title">{{ currentGroup.title }}</h1>
+                <p class="article-lead">{{ currentGroup.summary }}</p>
 
                 <div class="ui-import-wrap">
                     <div class="pr-code-wrap">
                         <div class="pr-code-lang">{{ trans('web.ui.import_title') }}</div>
-                        <CodeBlock :lines="group.importLines" :text="group.importLine" />
+                        <CodeBlock :lines="currentGroup.importLines" :text="currentGroup.importLine" />
                     </div>
                 </div>
 
                 <h2 class="pr-h2">{{ trans('web.ui.components_title') }}</h2>
                 <div class="ui-comp-list">
-                    <article #foreach="group.components as c" #key="c.id" id="{{ c.id }}" class="ui-comp">
+                    <article #foreach="currentGroup.components as c" #key="c.id" id="{{ c.id }}" class="ui-comp">
                         <div class="ui-comp-head">
                             <h3 class="ui-comp-name">{{ c.name }}</h3>
                             <span class="ui-comp-import">{{ c.importPath }}</span>
@@ -84,20 +84,20 @@
                     </a>
                 </nav>
             </article>
-            <aside #if="count(group.components) > 0" class="toc">
+            <aside #if="count(currentGroup.components) > 0" class="toc">
                 <p class="group-title">{{ trans('web.docs.on_this_page') }}</p>
-                <a #foreach="group.components as c" #key="c.id" data-nav="false" href="#{{ c.id }}" class="toc-link">{{ c.name }}</a>
+                <a #foreach="currentGroup.components as c" #key="c.id" data-nav="false" href="#{{ c.id }}" class="toc-link">{{ c.name }}</a>
             </aside>
         </div>
     @endblock
     @block('sidebar')
         <div class="sidebar-inner">
-            <UiNav :groups="groups" :searchItems="searchItems" :current="group.slug" />
+            <UiNav :groups="groups" :searchItems="searchItems" :current="currentGroup.slug" />
         </div>
     @endblock
     @block('drawer')
         <div class="drawer">
-            <UiNav :groups="groups" :searchItems="searchItems" :current="group.slug" :inDrawer="true" />
+            <UiNav :groups="groups" :searchItems="searchItems" :current="currentGroup.slug" :inDrawer="true" />
         </div>
     @endblock
 </template>

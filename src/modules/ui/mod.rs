@@ -45,7 +45,8 @@ async fn show(locale: Locale, group_slug: String, request: Request) -> laravel::
     let title = format!("{} — Saola UI", group.title);
     let seo = seo(&locale, &format!("/ui/{group_slug}"));
     let data = json!({
-        "group": group,
+        // The router supplies "group" as a slug during hydration. Keep the object separate.
+        "currentGroup": group,
         "groups": groups,
         "searchItems": catalog::search_index(locale.code),
         "prev": at.checked_sub(1).and_then(|i| groups.get(i)),

@@ -92,7 +92,22 @@ async fn all_ui_groups_render_in_both_languages(app: Application) {
         "chat",
     ] {
         for prefix in ["", "/vi"] {
-            app.get(format!("{prefix}/ui/{slug}")).await.assert_ok();
+            let path = format!("{prefix}/ui/{slug}");
+            let response = app.get(&path).await;
+            response.assert_ok();
+            let html = response.text();
+            // The URL param "group" is a string. The client needs a separate object for metadata.
+            let (_, script) = html.split_once("window.APP_CONFIGS = ").unwrap();
+            let (payload, _) = script.split_once(";</script>").unwrap();
+            let boot: serde_json::Value = serde_json::from_str(payload).unwrap();
+            let instances = &boot["view"]["ssrData"]["web.modules.ui.show"]["instances"];
+            let data = &instances.as_object().unwrap().values().next().unwrap()["data"];
+            assert!(data.get("group").is_none(), "{path}: route parameter collision");
+            let group = &data["currentGroup"];
+            assert_eq!(group["slug"], slug);
+            let title = group["title"].as_str().unwrap().replace('&', "&amp;");
+            assert!(!title.is_empty(), "{path}");
+            assert!(html.contains(&format!("<title>{title} — Saola UI</title>")), "{path}");
         }
     }
 }

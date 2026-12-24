@@ -1,7 +1,10 @@
 @use saolaui::{ Image, Surface, Text, Row, Stack, Button, Chip, Badge, Switch, Slider, Segment, SegmentItem, ProgressBar, ListItem, Rating }
+@use __component__ + 'code-block' as CodeBlock
 
 @props {
     start: string = '',
+    snippet: string = '',
+    snippetLines: any[] = [],
     heroImage: string = '',
     uiGroups: any[] = [],
     seo: Record<string, any> = {}
@@ -30,6 +33,25 @@
                     <div class="hero-actions">
                         <a class="btn btn-solid" href="{{ href(__site.rp + 'docs.show', { slug: 'installation' }) }}">{{ trans('web.home.cta_start') }}</a>
                         <a class="btn btn-line" href="{{ href(__site.rp + 'ui.show', { group: 'foundation' }) }}">{{ trans('web.home.cta_ui') }}</a>
+                        <a class="btn btn-line" href="{{ href(__site.rp + 'examples.index') }}">{{ trans('web.home.cta_examples') }}</a>
+                    </div>
+                    <div class="hero-metrics">
+                        <div class="hero-metric">
+                            <span class="hero-metric-val">{{ trans('web.home.m1_val') }}</span>
+                            <span class="hero-metric-lbl">{{ trans('web.home.m1_lbl') }}</span>
+                        </div>
+                        <div class="hero-metric">
+                            <span class="hero-metric-val">{{ trans('web.home.m2_val') }}</span>
+                            <span class="hero-metric-lbl">{{ trans('web.home.m2_lbl') }}</span>
+                        </div>
+                        <div class="hero-metric">
+                            <span class="hero-metric-val">{{ trans('web.home.m3_val') }}</span>
+                            <span class="hero-metric-lbl">{{ trans('web.home.m3_lbl') }}</span>
+                        </div>
+                        <div class="hero-metric">
+                            <span class="hero-metric-val">{{ trans('web.home.m4_val') }}</span>
+                            <span class="hero-metric-lbl">{{ trans('web.home.m4_lbl') }}</span>
+                        </div>
                     </div>
                 </div>
                 <div class="hero-visual">
@@ -80,6 +102,84 @@
                         <h3 class="piece-title">{{ trans('web.home.w4_title') }}</h3>
                         <p class="piece-text">{{ trans('web.home.w4_text') }}</p>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        {{-- 2b. Write Once, Compile Everywhere (.sao -> 4 Targets) --}}
+        <section class="band band-surface">
+            <div class="band-inner">
+                <div class="band-head">
+                    <p class="band-kicker">{{ trans('web.home.code_kicker') }}</p>
+                    <h2 class="band-title">{{ trans('web.home.code_title') }}</h2>
+                    <p class="band-sub">{{ trans('web.home.code_sub') }}</p>
+                </div>
+                <div class="code-split">
+                    <div class="pr-code-wrap code-split-src">
+                        <div class="pr-code-lang">{{ trans('web.home.snippet_caption') }}</div>
+                        <CodeBlock :lines="snippetLines" :text="snippet" />
+                    </div>
+                    <div class="out-grid">
+                        <div class="out-card">
+                            <span class="piece-kicker">{{ trans('web.home.out1_tag') }}</span>
+                            <h3 class="piece-title">{{ trans('web.home.out1_title') }}</h3>
+                            <p class="piece-text">{{ trans('web.home.out1_desc') }}</p>
+                        </div>
+                        <div class="out-card">
+                            <span class="piece-kicker">{{ trans('web.home.out2_tag') }}</span>
+                            <h3 class="piece-title">{{ trans('web.home.out2_title') }}</h3>
+                            <p class="piece-text">{{ trans('web.home.out2_desc') }}</p>
+                        </div>
+                        <div class="out-card">
+                            <span class="piece-kicker">{{ trans('web.home.out3_tag') }}</span>
+                            <h3 class="piece-title">{{ trans('web.home.out3_title') }}</h3>
+                            <p class="piece-text">{{ trans('web.home.out3_desc') }}</p>
+                        </div>
+                        <div class="out-card">
+                            <span class="piece-kicker">{{ trans('web.home.out4_tag') }}</span>
+                            <h3 class="piece-title">{{ trans('web.home.out4_title') }}</h3>
+                            <p class="piece-text">{{ trans('web.home.out4_desc') }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {{-- 2c. Real-World Performance & Benchmark --}}
+        <section class="band">
+            <div class="band-inner">
+                <div class="band-head-row">
+                    <div class="band-head-copy">
+                        <p class="band-kicker">{{ trans('web.home.bench_kicker') }}</p>
+                        <h2 class="band-title">{{ trans('web.home.bench_title') }}</h2>
+                        <p class="band-sub">{{ trans('web.home.bench_sub') }}</p>
+                    </div>
+                    <a class="btn btn-line" href="{{ href(__site.rp + 'docs.show', { slug: 'introduction' }) }}">{{ trans('web.home.bench_cta') }}</a>
+                </div>
+                <div class="bench-stats">
+                    <div class="bench-stat">
+                        <span class="piece-kicker">{{ trans('web.home.b1_kicker') }}</span>
+                        <div class="bench-val">{{ trans('web.home.b1_val') }}</div>
+                        <p class="piece-text">{{ trans('web.home.b1_desc') }}</p>
+                    </div>
+                    <div class="bench-stat">
+                        <span class="piece-kicker">{{ trans('web.home.b2_kicker') }}</span>
+                        <div class="bench-val">{{ trans('web.home.b2_val') }}</div>
+                        <p class="piece-text">{{ trans('web.home.b2_desc') }}</p>
+                    </div>
+                    <div class="bench-stat">
+                        <span class="piece-kicker">{{ trans('web.home.b3_kicker') }}</span>
+                        <div class="bench-val">{{ trans('web.home.b3_val') }}</div>
+                        <p class="piece-text">{{ trans('web.home.b3_desc') }}</p>
+                    </div>
+                    <div class="bench-stat">
+                        <span class="piece-kicker">{{ trans('web.home.b4_kicker') }}</span>
+                        <div class="bench-val">{{ trans('web.home.b4_val') }}</div>
+                        <p class="piece-text">{{ trans('web.home.b4_desc') }}</p>
+                    </div>
+                </div>
+                <div class="bench-chart">
+                    <img class="pr-img" src="/images/benchmark-summary.svg" alt="{{ trans('web.home.bench_img_alt') }}" loading="lazy" />
                 </div>
             </div>
         </section>
@@ -380,8 +480,41 @@
             </div>
         </section>
 
-        {{-- 6. 3-Step Quickstart + Final CTA --}}
+        {{-- 6. Progressive Adoption Paths + 3-Step Quickstart + Final CTA --}}
         <section class="band">
+            <div class="band-inner">
+                <div class="band-head-row">
+                    <div class="band-head-copy">
+                        <p class="band-kicker">{{ trans('web.home.paths_kicker') }}</p>
+                        <h2 class="band-title">{{ trans('web.home.paths_title') }}</h2>
+                        <p class="band-sub">{{ trans('web.home.paths_sub') }}</p>
+                    </div>
+                    <a class="btn btn-line" href="{{ href(__site.rp + 'docs.show', { slug: 'installation' }) }}">{{ trans('web.home.paths_cta') }}</a>
+                </div>
+                <div class="stack-grid paths-grid">
+                    <a class="stack-card" href="{{ href(__site.rp + 'docs.show', { slug: 'installation' }) }}">
+                        <span class="piece-kicker">{{ trans('web.home.p1_tag') }}</span>
+                        <h3 class="piece-title">{{ trans('web.home.p1_title') }}</h3>
+                        <p class="piece-text">{{ trans('web.home.p1_desc') }}</p>
+                        <pre class="step-cmd">{{ trans('web.home.p1_cmd') }}</pre>
+                    </a>
+                    <a class="stack-card" href="{{ href(__site.rp + 'docs.show', { slug: 'installation' }) }}">
+                        <span class="piece-kicker">{{ trans('web.home.p2_tag') }}</span>
+                        <h3 class="piece-title">{{ trans('web.home.p2_title') }}</h3>
+                        <p class="piece-text">{{ trans('web.home.p2_desc') }}</p>
+                        <pre class="step-cmd">{{ trans('web.home.p2_cmd') }}</pre>
+                    </a>
+                    <a class="stack-card" href="{{ href(__site.rp + 'docs.show', { slug: 'installation' }) }}">
+                        <span class="piece-kicker">{{ trans('web.home.p3_tag') }}</span>
+                        <h3 class="piece-title">{{ trans('web.home.p3_title') }}</h3>
+                        <p class="piece-text">{{ trans('web.home.p3_desc') }}</p>
+                        <pre class="step-cmd">{{ trans('web.home.p3_cmd') }}</pre>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="band band-surface">
             <div class="band-inner">
                 <div class="band-head">
                     <h2 class="band-title">{{ trans('web.home.steps_title') }}</h2>
