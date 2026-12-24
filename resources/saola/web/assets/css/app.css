@@ -294,7 +294,7 @@ a { color: var(--brand-deep); }
 .sp-c { padding: 2px 6px; border-radius: 5px; background-color: var(--code-bg); color: var(--ink); font-family: var(--mono); font-size: 0.87em; }
 .sp-a { color: var(--brand-deep); text-decoration: underline; }
 
-.pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 44em; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--rule); }
+.pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 56em; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--rule); }
 .pager-link { display: flex; flex-direction: column; gap: 2px; padding: 14px 18px; border: 1px solid var(--rule); border-radius: 12px; background-color: var(--surface); text-decoration: none; }
 .pager-link:hover { background-color: var(--surface-raised); }
 .pager-next { align-items: flex-end; text-align: right; }
