@@ -1,19 +1,27 @@
 ---
 title: Tệp .sao
-description: Cấu trúc một tệp .sao: phần khai báo, template markup, layout, block và script TypeScript.
+description: Hướng dẫn đầy đủ cấu trúc một tệp .sao: thứ tự khai báo, cú pháp rút gọn, state/computed, script setup TypeScript, template, layout/block và quy tắc đa nền tảng.
 ---
 
 # Tệp .sao
 
-Mỗi tệp `.sao` mô tả một màn hình hoặc thành phần giao diện duy nhất, được biên dịch đồng thời cho server SSR, trình duyệt và ứng dụng native.
+Mỗi tệp `.sao` mô tả một màn hình (`modules/*`), layout (`layouts/*`) hoặc thành phần giao diện (`components/*`). Trình biên dịch `rust-saoc` đọc một tệp `.sao` duy nhất và sinh ra đồng thời:
+- Template **MiniJinja** cho SSR trên server Rust.
+- Module **TypeScript/JS** cho hydrate và điều hướng SPA trên trình duyệt (`@saolabs/client`).
+- View **SwiftUI** (iOS/macOS), **Jetpack Compose** (Android) và **Rust desktop** (khi dùng cấu hình native).
 
-## Cấu trúc tổng thể của một tệp `.sao`
+## Cấu trúc chuẩn của một tệp `.sao`
 
 ```sao
-@use saolaui::{ Theme, Button }
+@use saolaui::{ Theme, Surface, TextField, Button }
 @use __component__ + 'todo-item' as TodoItem
 
-@prop initialItems: Todo[] = []
+@import { formatDate } from '../utils/date'
+
+@props {
+    initialItems: Todo[] = [],
+    filter: string = 'all'
+}
 
 @state items: Todo[] = initialItems
 @state draft: string = ''
@@ -28,38 +36,62 @@ function add(): void {
     setItems([...items, { id: Date.now(), title, done: false }])
     setDraft('')
 }
+
+function toggle(id: number): void {
+    setItems(items.map((t) => (t.id === id ? { ...t, done: !t.done } : t)))
+}
 </script>
 
 <template>
-    @extends(__layout__ + 'site', { title: 'Việc cần làm' })
+    @extends(__layout__ + 'site', { seo: seo, tab: 'todos' })
+    @section('meta:title', 'Việc cần làm — ' + trans('web.name'))
+    @section('meta:description', 'Quản lý danh sách công việc đồng bộ đa nền tảng')
     @block('content')
-        <section class="todos">
+        <Surface padding="md" shape="lg" :border="true">
             <form @submit.prevent(add())>
-                <input @bind(draft) placeholder="Việc mới">
-                <Button variant="filled" label="Thêm" />
+                <TextField placeholder="Việc mới" :value="draft" @input(setDraft($event)) />
+                <Button variant="filled" @click(add())>Thêm</Button>
             </form>
-            <p>Còn {{ remaining }} việc</p>
+            <p>Còn {{ remaining }} việc chưa xong</p>
             <ul>
-                <TodoItem #foreach="items as item" #key="item.id" :item="item" />
+                <TodoItem #foreach="items as item" #key="item.id" :item="item" @toggle(toggle(item.id)) />
             </ul>
-        </section>
+        </Surface>
     @endblock
 </template>
 ```
 
-## Quy tắc tổ chức tệp
+## Thứ tự khai báo ở đầu tệp
 
-1. **Mọi khai báo đặt ở đầu file**, bên ngoài `<script>` và `<template>`: `@use`, `@import`, `@props`, `@state`, `@computed`, `@const`, `@let`, `@asset`, rồi `@await`, `@useAuth`.
-2. **`<script setup>` chỉ chứa hàm và lifecycle**, không viết `import` hay khai báo biến ở đây. Nếu view không cần hàm riêng thì bỏ hẳn khối `<script setup>`.
-3. **`<template>` chứa phần markup** dùng chung cho mọi nền tảng.
-4. **Không viết `@viewtype`**: compiler tự suy ra vai trò của view (layout nếu được `@extends`, page nếu handler gọi thẳng, component nếu được view khác gọi).
+Mọi khai báo nằm **bên ngoài** `<script setup>` và `<template>`, theo đúng thứ tự:
 
-## Layout, block và thẻ meta SEO
+1. **Nạp view con**: `@use saolaui::{ ... }` hoặc `@use __component__ + 'card' as Card` (hỗ trợ cả dạng có ngoặc `@use('...' as Name)` hoặc bỏ ngoặc).
+2. **Import JS/TS**: `@import { fn } from '../app/helpers'` (không viết `import ...` bên trong `<script setup>`).
+3. **Dữ liệu đầu vào (`@props`)**: Khai báo bằng `@props { name: string = 'x' }` hoặc từng dòng `@prop title: string = ''`. Compiler tự nhận biết prop từ route/SSR hoặc component cha truyền vào. *(View cũ dùng `@vars` vẫn chạy, nhưng nên chuyển dần sang `@props`.)*
+4. **State & Computed**: `@state count: number = 0` tự sinh hàm cập nhật `setCount(next)` (hoặc `setCount((prev) => prev + 1)`). `@computed total: number = count * 2` tự tính lại khi phụ thuộc đổi.
+5. **Hằng & tài nguyên**: `@const`, `@let`, `@asset`.
+6. **Chỉ thị cấp view**: `@await` (trang đợi dữ liệu từ handler Rust khi điều hướng SPA), `@useAuth` (gắn thông tin người dùng hiện tại), `@cache`.
 
-Trang kế thừa layout bằng `@extends` và điền nội dung vào các `@block`:
+## Quy tắc `<script setup lang="ts">` (SaolaScript)
 
-- `@extends(__layout__ + 'site', { seo: seo, tab: 'home' })`
-- `@block('content') ... @endblock` (gắn vào layout qua `@useBlock('content')`)
-- `@section('meta:title', 'Tiêu đề')`, `@section('meta:description', '...')`, `@section('meta:canonical', seo.canonical)`
+- Chỉ chứa **hàm** và **hook vòng đời** (`mounted()`, `unmounted()`, `updated()`).
+- Nên khai báo kiểu rõ ràng cho tham số và giá trị trả về, tránh `any`.
+- **Không đụng DOM hay biến toàn cục trình duyệt** (`window`, `document`, `localStorage`, `fetch`) trong mã dùng chung `.sao`, vì tệp này còn biên dịch sang SwiftUI/Compose. Hãy dùng:
+  - `@state` / `@bind` cho giao diện.
+  - `App.Http`, `App.Router`, `App.Storage`, `App.Store`, `App.Auth`, `App.I18n`, `App.Native`.
+  - Nếu có mã chỉ chạy trên trình duyệt, tách riêng vào tệp `*.web.ts` hoặc kiểm tra bằng `rust-saoc lint <file.sao>` và `sao-check`.
 
-Layout gốc (`layouts/*`) và trang độc lập (`modules/*` không có `@extends`) tự động được bọc vào `resources/views/_system/app.html` khi biên dịch SSR — không cần tự viết chỉ thị nào.
+## Layout, Block và SEO Meta
+
+- **Kế thừa layout**: `@extends(__layout__ + 'site', { seo: seo, tab: 'home' })` (có thể bỏ ngoặc).
+- **Điền nội dung**: `@block('content') ... @endblock` khớp với `@useBlock('content')` trong layout.
+- **Thẻ `<head>` SEO**: `@section('meta:title', ...)`, `@section('meta:description', ...)`, `@section('meta:canonical', seo.canonical)`.
+- **Tự suy vai trò view**: Không viết `@viewtype`. Compiler tự suy ra **layout** (nếu được `@extends`), **page** (nếu route gọi trực tiếp), hoặc **component** (nếu được view khác `@use`).
+- Layout gốc (`layouts/*`) và page không có `@extends` tự động lồng vào `resources/views/_system/app.html` khi SSR.
+
+## Kiểm tra lỗi trước khi build
+
+```bash
+rust-saoc lint resources/saola/web/views/modules/todos/index.sao
+npx sao-check
+```

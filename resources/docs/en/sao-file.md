@@ -1,19 +1,27 @@
 ---
 title: The .sao File
-description: Anatomy of a .sao file: declarations, template markup, layouts, blocks and optional TypeScript setup.
+description: Complete guide to .sao view structure: declaration order, shorthand syntax, @props/@state/@computed, TypeScript script setup, templates, layouts, and cross-platform rules.
 ---
 
 # The .sao File
 
-A `.sao` file is a single-file view compiled once for server rendering, browser hydration and native UI targets. Every file follows a predictable top-to-bottom structure.
+Each `.sao` file defines a screen (`modules/*`), layout (`layouts/*`), or reusable component (`components/*`). The `rust-saoc` compiler reads a single `.sao` file and emits:
+- **MiniJinja** templates for Rust SSR.
+- **TypeScript/JS** modules for browser hydration and SPA navigation (`@saolabs/client`).
+- **SwiftUI** (iOS/macOS), **Jetpack Compose** (Android), and **Rust desktop** views (when native targets are enabled).
 
-## Anatomy of a `.sao` view
+## Anatomy of a `.sao` file
 
 ```sao
-@use saolaui::{ Theme, Button }
+@use saolaui::{ Theme, Surface, TextField, Button }
 @use __component__ + 'todo-item' as TodoItem
 
-@prop initialItems: Todo[] = []
+@import { formatDate } from '../utils/date'
+
+@props {
+    initialItems: Todo[] = [],
+    filter: string = 'all'
+}
 
 @state items: Todo[] = initialItems
 @state draft: string = ''
@@ -28,38 +36,62 @@ function add(): void {
     setItems([...items, { id: Date.now(), title, done: false }])
     setDraft('')
 }
+
+function toggle(id: number): void {
+    setItems(items.map((t) => (t.id === id ? { ...t, done: !t.done } : t)))
+}
 </script>
 
 <template>
-    @extends(__layout__ + 'site', { title: 'Todos' })
+    @extends(__layout__ + 'site', { seo: seo, tab: 'todos' })
+    @section('meta:title', 'Todos — ' + trans('web.name'))
+    @section('meta:description', 'Cross-platform task list')
     @block('content')
-        <section class="todos">
+        <Surface padding="md" shape="lg" :border="true">
             <form @submit.prevent(add())>
-                <input @bind(draft) placeholder="New task">
-                <Button variant="filled" label="Add" />
+                <TextField placeholder="New task" :value="draft" @input(setDraft($event)) />
+                <Button variant="filled" @click(add())>Add</Button>
             </form>
-            <p>{{ remaining }} left</p>
+            <p>{{ remaining }} tasks left</p>
             <ul>
-                <TodoItem #foreach="items as item" #key="item.id" :item="item" />
+                <TodoItem #foreach="items as item" #key="item.id" :item="item" @toggle(toggle(item.id)) />
             </ul>
-        </section>
+        </Surface>
     @endblock
 </template>
 ```
 
-## Rules of structure
+## Top-of-file declaration order
 
-1. **Declarations sit at the top**, outside `<script>` and `<template>`: `@use`, `@import`, `@props`, `@state`, `@computed`, `@const`, `@let`, `@asset`, then `@await`, `@useAuth`.
-2. **`<script setup>` contains functions and lifecycle hooks only** (no `import` statements and no variable declarations). If your view needs no custom functions, omit `<script setup>` entirely.
-3. **`<template>` contains the markup** rendered across all targets.
-4. **Never write `@viewtype`**: the compiler infers whether a file is a layout (extended via `@extends`), a page (returned by a route handler), or a component (imported via `@use`).
+All declarations live **outside** `<script setup>` and `<template>`, in this order:
 
-## Layouts, blocks and SEO sections
+1. **Child views**: `@use saolaui::{ ... }` or `@use __component__ + 'card' as Card` (supports both parenthesized and bare forms).
+2. **JS/TS imports**: `@import { fn } from '../app/helpers'` (never write `import ...` inside `<script setup>`).
+3. **Inputs (`@props`)**: `@props { name: string = 'x' }` or single-line `@prop title: string = ''`. *(Legacy `@vars` still compiles, but migrate to `@props` when editing.)*
+4. **State & Computed**: `@state count: number = 0` automatically generates `setCount(next)` (or `setCount((prev) => prev + 1)`). `@computed total: number = count * 2` recomputes when dependencies change.
+5. **Constants & assets**: `@const`, `@let`, `@asset`.
+6. **View-level directives**: `@await` (wait for Rust page payload on SPA navigation), `@useAuth` (inject current auth state), `@cache`.
 
-Pages inherit a layout with `@extends` and fill named blocks:
+## `<script setup lang="ts">` rules (SaolaScript)
 
-- `@extends(__layout__ + 'site', { seo: seo, tab: 'home' })`
-- `@block('content') ... @endblock` (consumed in the layout with `@useBlock('content')`)
-- `@section('meta:title', 'Page Title')`, `@section('meta:description', '...')`, `@section('meta:canonical', seo.canonical)`
+- Only place **functions** and **lifecycle hooks** (`mounted()`, `unmounted()`, `updated()`) here. Omit `<script setup>` if the view has no custom functions.
+- Always type parameters and return values; avoid `any`.
+- **Never touch DOM or browser globals** (`window`, `document`, `localStorage`, `fetch`) in shared `.sao` code because it also compiles to SwiftUI/Compose. Use:
+  - `@state` / `@bind` for UI state.
+  - `App.Http`, `App.Router`, `App.Storage`, `App.Store`, `App.Auth`, `App.I18n`, `App.Native`.
+  - Put browser-only code in `*.web.ts` files and verify with `rust-saoc lint <file.sao>` and `sao-check`.
 
-Root layouts (`layouts/*`) and standalone pages (`modules/*` without `@extends`) are automatically wrapped into `resources/views/_system/app.html` during SSR compilation — no manual directives are required.
+## Layouts, blocks, and SEO meta
+
+- **Extend a layout**: `@extends(__layout__ + 'site', { seo: seo, tab: 'home' })` (parentheses optional).
+- **Fill slots**: `@block('content') ... @endblock` pairs with `@useBlock('content')` in the layout.
+- **SEO `<head>` tags**: `@section('meta:title', ...)`, `@section('meta:description', ...)`, `@section('meta:canonical', seo.canonical)`.
+- **Automatic role inference**: Do not write `@viewtype`. The compiler infers **layout** (extended via `@extends`), **page** (served by a route), or **component** (used via `@use`).
+- Root layouts (`layouts/*`) and standalone pages automatically wrap into `resources/views/_system/app.html` during SSR.
+
+## Lint & type-check before building
+
+```bash
+rust-saoc lint resources/saola/web/views/modules/todos/index.sao
+npx sao-check
+```

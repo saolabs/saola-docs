@@ -1,42 +1,71 @@
 ---
 title: Authentication
-description: Cookie + CSRF authentication for web SSR and Bearer Sanctum tokens for packaged desktop and native apps.
+description: Cookie + CSRF for SSR Web, Sanctum Bearer tokens for Tauri/Electron/Native, token migrations, session race guards, and the App.Auth API.
 ---
 
 # Authentication
 
-Saola handles authentication seamlessly across web browsers and packaged apps without requiring separate auth logic in your `.sao` views.
+Saola switches authentication transport automatically between **Web SSR** and **packaged apps** so your `.sao` views stay identical.
 
-## Dual authentication modes
+## Two authentication modes
 
-| Mode | Where it runs | Transport |
+| Mode | Runtime | Transport & storage |
 |---|---|---|
-| `cookie` | Browser SSR + SPA (`saola:build web`) | HTTP-only session cookie + CSRF token (`X-CSRF-TOKEN`) |
-| `bearer` | Packaged `sao-dist`, Tauri, Electron, SwiftUI, Compose | Access token + refresh token sent in `Authorization: Bearer ...` |
+| `cookie` | Web SSR + SPA (`saola:build web`) | `HttpOnly` session cookie + `X-CSRF-TOKEN` |
+| `bearer` | `sao-dist`, Tauri, Electron, SwiftUI, Compose | `Authorization: Bearer <token>` + rotating refresh token; stored in OS Keychain / Keystore / SafeStorage |
 
-- **Never embed tokens in SSR HTML**: SSR responses keep `auth.mode: "cookie"` and omit raw tokens from `APP_CONFIGS`.
-- **Automatic dist switch**: `sao-dist` configures packaged bundles to `auth.mode: "bearer"` automatically.
+- **Never embed tokens in SSR HTML**: SSR responses keep `auth.mode: "cookie"` and never place access tokens inside `APP_CONFIGS`.
+- **Automatic switch on packaging**: `sao-dist` and native runtimes automatically switch to `auth.mode: "bearer"`.
 
-## Sanctum & refresh tokens in `saola-kit`
+## 1. Enable Sanctum Token Store in `saola-kit`
 
-Enable the `tokens` feature on `saola-kit` in `Cargo.toml`:
+Enable the `tokens` feature in `Cargo.toml`:
 
 ```toml
-saola-kit = { version = "0.6.1", features = ["page", "tokens"] }
+saola-kit = { version = "0.8", features = ["page", "tokens"] }
 ```
 
-`saola-kit` issues short-lived Sanctum access tokens paired with rotating refresh tokens, validates token abilities, and detects token replay attempts.
+Create the `personal_access_tokens` table in a migration:
 
-## Client usage (`App.Auth`)
+```rust
+use laravel::db::Transaction;
+use saola_kit::tokens::create_personal_access_tokens_table;
 
-Check the active session or sign out uniformly across Web, Desktop and Native:
+pub async fn up(tx: &mut Transaction<'_>) -> laravel::Result<()> {
+    create_personal_access_tokens_table(tx).await
+}
+```
+
+`PersonalAccessToken` provides `token.can("posts:write")`, `token.abilities_list()`, and `token.is_expired()`.
+
+## 2. Pass Auth state to `SaolaPage`
+
+In Rust handlers, attach `.auth_state(...)` (or `.auth(...)`) so the client knows the signed-in user on SSR and SPA navigation:
+
+```rust
+Ok(SaolaPage::new("web", "web.modules.dashboard.index", json!({}))
+    .auth_state(auth_state)
+    .respond(&request)
+    .await)
+```
+
+## 3. Using `@useAuth` and `App.Auth`
+
+Add `@useAuth` in the top declarations of a `.sao` file when the view depends on auth state, or call `App.Auth` in TypeScript:
 
 ```ts
 if (App.Auth.isAuthenticated()) {
     const user = App.Auth.user()
+    console.log(user?.name)
 }
 
+await App.Auth.login({ email, password })
 await App.Auth.logout()
 ```
 
-On iOS, macOS, and Windows/Linux desktop, `saola-native` stores Bearer tokens inside the OS Keychain / Credential Manager, isolated per app bundle ID (`sao.config.json` `apps.<name>.id`).
+## 4. Token refresh & Session race guard
+
+Across Tauri, Electron, SwiftUI, and Jetpack Compose:
+1. **Boot restore (`Auth.restore()`)**: Reads the token pair from OS secure storage (Keychain on Apple, EncryptedSharedPreferences/Keystore on Android, `saola-tauri` keychain on Tauri).
+2. **Proactive rotation**: If the access token is within `30s` of expiry, the client rotates via `/api/auth/refresh` before dispatching requests. On `401`, it retries once; if refresh is rejected, tokens are cleared back to `guest`.
+3. **Session race guard (`auth.revision`)**: Each request snapshots `auth.revision` before dispatch and only syncs `response.auth` if it came from `apiURL` and no `login`/`logout` occurred in-flight.

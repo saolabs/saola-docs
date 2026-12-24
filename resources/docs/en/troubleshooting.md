@@ -1,52 +1,64 @@
 ---
 title: Troubleshooting
-description: Common failures when installing, compiling and packaging a Saola app, how to recognise them and what to do.
+description: Common errors when installing, compiling .sao views, hydrating, caching assets, configuring CORS, and packaging Saola apps — and how to fix them.
 ---
 
 # Troubleshooting
 
-## Compile errors in `laravel-rust-database`
+## 1. Duplicate `laravel-rust` or `saola-ui` version mismatch
 
-The project pulls two `laravel-rust` versions. `saola-kit` 0.8 needs `laravel-rust` 0.4: in `Cargo.toml` set `laravel-rust` to `version = "0.4"` and `saola-kit` to `version = "0.8"` (`saola-permission` and `saola-admin` to `"0.4"` if you use them). Check with:
+If Cargo pulls two versions of `laravel-rust` or mismatches local `saola-ui`, inspect the dependency tree:
 
 ```bash
 cargo tree -d
 ```
 
-## The page shows text but nothing responds
+Align `Cargo.toml` versions with the ecosystem (e.g., `laravel-rust = "0.4"`, `saola-kit = "0.8"`, `saola-ui = "0.3"` when pointing to `../saola-ui`).
 
-View the page source: without a `<script type="module">` tag the view was compiled without the `_system.app` shell, usually because of an old `rust-saoc` on PATH. `rust-saoc --version` must print a version.
+## 2. Broken layout or unresponsive buttons after deploy
 
-```bash
-cargo install saola-compiler --force
-```
+- **Missing cache-busting**: If a new release is deployed without `?v=...` on `web.css`/`web.js` in `resources/views/_system/app.html`, browsers may pair cached JS with new SSR HTML and misalign hydration markers.
+- **View missing `_system/app.html` wrapper**: Inspect page source; if `<script type="module">` is missing, `rust-saoc` on `PATH` is likely outdated. Reinstall and rebuild:
+  ```bash
+  cargo install saola-compiler --force
+  cargo run -- saola:build web
+  ```
 
-Then rebuild: `cargo run -- saola:build web`.
+## 3. `rust-saoc lint` warns about `window`, `document`, or `fetch`
 
-## Boot fails with `cache store ... isn't defined`
+Shared `.sao` code must not touch DOM or browser globals so it can compile to SwiftUI/Compose:
+- Use `@state` / `@bind` instead of direct DOM queries.
+- Use `App.Http` instead of `fetch`, `App.Router` instead of `window.location`, `App.Storage` instead of `localStorage`.
+- Move browser-only code into `*.web.ts` files.
 
-The in-memory cache store is called `memory`, not `array`.
+## 4. Startup error `cache store ... isn't defined`
 
-## A route outside `api` has no name
+The in-memory cache store is named `memory`, not `array`.
 
-`Routes outside the api context must be named with .name(..)`: add `.name(...)` to the listed routes.
+## 5. Unnamed non-API route error
 
-## `href(«...»)` errors
+`Routes outside the api context must be named with .name(..)`: add `.name("route_name")` to every route in `web`, `admin`, `app`, and `mobile` contexts.
 
-| Message | Fix |
+## 6. `href(...)` errors at compile time or runtime
+
+| Message | Cause & Fix |
 |---|---|
-| `route not defined` | Wrong name, or the module is not registered in that context |
-| `is ambiguous` | Use the full name with its context, such as `web.notes.index` |
-| `Missing required parameter` | Pass it: `href(name, { id })` |
+| `route not defined` | Misspelled route name, or module not registered in that context |
+| `is ambiguous` | Multiple contexts define the same short name; qualify it, e.g. `web.notes.index` |
+| `Missing required parameter` | Pass all route params: `href('notes.show', { id: note.id })` |
 
-## The dist build refuses a hard-coded path
+## 7. `sao-dist` rejects build due to hardcoded URLs
 
-Replace `href="/x"` or `navigate('/x')` with `href('<route name>')`. See [URLs & Routes](url-and-routes).
+`sao-dist` blocks `href="/x"`, `navigate('/x')`, and `'/api/...'`. Replace them with `href('<route name>', params)` or `App.Router.href(...)` / `App.Router.go(...)`. See [URL & Route Rules](url-and-routes).
 
-## `saola:agents` says `differs`
+## 8. Packaged Desktop / Mobile app cannot reach API
 
-A guide was edited or comes from an older release. Rename it, rerun, then compare the two.
+1. Ensure `SAOLA_DIST_API_URL` is an absolute URL (`https://api.example.com`).
+2. Ensure your API server's CORS allows the shell origin:
+   - Tauri (macOS/Linux): `tauri://localhost`
+   - Tauri (Windows): `http://tauri.localhost`
+   - Electron: `app://saola`
 
-## A static app (desktop, mobile) loads no data
+## 9. `saola:agents` reports `differs`
 
-Check that `apiUrl` is absolute and the server's CORS allows the app origin: `tauri://localhost` (Windows: `http://tauri.localhost`), Electron `app://saola`.
+An agent guide file in `.agents/` or `CLAUDE.md` was edited locally or came from an older release. Rename or back it up, rerun `cargo run -- saola:agents`, and diff the two versions.

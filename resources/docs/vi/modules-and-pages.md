@@ -1,13 +1,15 @@
 ---
 title: Module & Page
-description: Triển khai SaolaModule, đăng ký route có tên theo context và trả về SaolaPage.
+description: Hướng dẫn đầy đủ triển khai SaolaModule, đăng ký route theo context trong src/saola.rs và trả về SaolaPage cho cả SSR lẫn SPA/Native.
 ---
 
 # Module & Page
 
-Mỗi tính năng trên backend Saola được đóng gói thành một **module** cài đặt `SaolaModule`, chịu trách nhiệm đăng ký route theo context và trả trang qua `SaolaPage`.
+Mỗi tính năng trên backend Saola được tổ chức thành một **module** cài đặt trait `SaolaModule`, chịu trách nhiệm đăng ký route theo từng context và trả về phản hồi qua `SaolaPage`.
 
-## Định nghĩa một `SaolaModule`
+## 1. Định nghĩa một `SaolaModule`
+
+Tạo tệp `src/modules/todos/mod.rs`:
 
 ```rust
 use laravel::http::{Request, Response};
@@ -17,50 +19,87 @@ use saola_kit::module::SaolaModule;
 use saola_kit::page::SaolaPage;
 use serde_json::json;
 
-pub struct Docs;
+pub struct Todos;
 
-impl SaolaModule for Docs {
+impl SaolaModule for Todos {
     fn name(&self) -> &'static str {
-        "docs"
+        "todos"
     }
 
     fn routes(&self, ctx: &mut ContextRoutes<'_>) {
-        if !ctx.is("web") {
-            return;
+        // Chỉ gắn route trang cho các context có giao diện
+        if ctx.is("web") || ctx.is("app") {
+            ctx.get("/todos", index)
+                .name("todos.index")
+                .page("web.modules.todos.index");
+
+            ctx.get("/todos/{id}", show)
+                .name("todos.show")
+                .page("web.modules.todos.show");
         }
-        ctx.get("/docs/{slug}", show)
-            .name("docs.show")
-            .page("web.modules.docs.show");
     }
 }
 ```
 
-Đăng ký module vào `src/saola.rs`:
+## 2. Đăng ký context & module trong `src/saola.rs`
 
 ```rust
-SaolaServiceProvider::new()
-    .with_context(ContextSpec::new("web").with_target(ContextTarget::WebHydrate))
-    .with_module(Docs)
-```
+use saola_kit::SaolaServiceProvider;
+use saola_kit::context::{ContextSpec, ContextTarget};
 
-## Quy tắc đặt tên route
-
-`saola-kit` tự động gắn tiền tố context cho tên route (`web.docs.show`). Mọi route ngoài `api` đều phải đặt `.name(...)` để template và `sao-dist` tra cứu chính xác.
-
-## Trả về `SaolaPage`
-
-```rust
-async fn show(Params(slug): Params<String>, request: Request) -> laravel::Result<Response> {
-    let page = content::load("vi", &slug).or_abort(404)?;
-    Ok(SaolaPage::new("web", "web.modules.docs.show", json!({ "page": page }))
-        .title(format!("{} — Saola", page.title))
-        .locale("vi")
-        .respond(&request)
-        .await)
+pub fn provider() -> SaolaServiceProvider {
+    SaolaServiceProvider::new()
+        .with_context(ContextSpec::new("web").with_target(ContextTarget::WebHydrate))
+        .with_context(ContextSpec::new("app").with_target(ContextTarget::Standalone))
+        .with_module(crate::modules::home::Home)
+        .with_module(crate::modules::todos::Todos)
 }
 ```
 
-`SaolaPage::respond(&request)` tự nhận biết loại yêu cầu:
+- `ContextTarget::WebHydrate`: Render HTML SSR bằng MiniJinja ở lần tải đầu, rồi hydrate thành SPA.
+- `ContextTarget::Standalone`: Đóng gói SPA / Tauri / Electron / Native.
+- Mọi route ngoài `api` **bắt buộc** gọi `.name(...)`; `saola-kit` tự thêm tiền tố context (ví dụ `web.todos.index`).
 
-- **Trình duyệt truy cập trực tiếp (GET)**: Render template MiniJinja đã biên dịch vào `resources/views/_system/app.html` kèm dữ liệu `APP_CONFIGS` và `saola-ssr`.
-- **SPA / `Accept: application/json` / Native `SaolaHttp`**: Trả về JSON envelope gọn gồm `view`, `data`, `title`, `locale`, `site`, `i18n` và `auth`.
+## 3. Xây dựng phản hồi với `SaolaPage`
+
+`SaolaPage::new(context, view_key, data)` cung cấp các builder method sau:
+
+| Phương thức | Tác dụng |
+|---|---|
+| `.title(str)` | Tiêu đề trang (`<title>` mặc định và tiêu đề trên app) |
+| `.locale(str)` | Ngôn ngữ giao diện (`vi`, `en`, ...); mặc định theo `SAOLA_DEFAULT_LOCALE` |
+| `.site(Value)` | Dữ liệu công khai dùng chung dưới tên `__site` trong view |
+| `.auth(ClientAuthProjection)` | Trạng thái người dùng hiện tại (`APP_CONFIGS.shared.auth`) |
+| `.auth_client(AuthClientConfig)` | Cấu hình endpoint cho `App.Auth.client` |
+| `.auth_state(AuthState)` | Gắn cả `.auth(...)` và `.auth_client(...)` cùng lúc |
+| `.revision(str)` | Phiên bản view biên dịch; client tự tải lại khi `X-Saola-View-Revision` đổi |
+| `.respond(&request)` | Hoàn tất và trả `Response` phù hợp với loại request |
+
+Ví dụ handler hoàn chỉnh:
+
+```rust
+async fn show(Params(id): Params<i64>, request: Request) -> laravel::Result<Response> {
+    let todo = find_todo(id).await.or_abort(404)?;
+
+    Ok(SaolaPage::new(
+        "web",
+        "web.modules.todos.show",
+        json!({
+            "todo": todo,
+            "seo": {
+                "canonical": format!("https://example.com/todos/{id}")
+            }
+        }),
+    )
+    .title(format!("{} — Saola", todo.title))
+    .locale("vi")
+    .respond(&request)
+    .await)
+}
+```
+
+## 4. Cơ chế tự nhận diện SSR vs JSON Envelope
+
+Khi `.respond(&request).await` chạy:
+- **Trình duyệt truy cập trực tiếp (GET thông thường)**: Nếu view đã có template MiniJinja biên dịch trong `resources/views/`, server render HTML đầy đủ vào `resources/views/_system/app.html` kèm `window.APP_CONFIGS` và thẻ `<script data-ref="saola-ssr">`.
+- **Điều hướng SPA / Native `SaolaHttp`** (có header `X-Saola-Client: 2` hoặc `Accept: application/json`): Trả về JSON envelope `{ data, view, auth, i18n, locale, site? }` (đánh dấu `X-Saola-Envelope: 1`), không render lại HTML toàn trang.
