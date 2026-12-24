@@ -55,7 +55,7 @@ rust-saoc native-build resources/saola/web/views \
   --context=web \
   --emit=swiftui \
   --css-dir=resources/saola/web/assets/css \
-  --ui-lib=saolaui=../saola-ui/resources 2> native.log
+  --ui-lib=saolaui=../saola-ui 2> native.log
 ```
 
 Fix any `UNSUPPORTED` lines or layout/CSS warnings at the compiler, runtime (`saola-native`), or `.sao`/CSS source — **never** edit files inside `platforms/*/generated/`.

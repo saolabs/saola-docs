@@ -72,7 +72,7 @@ When modifying components in `saola-ui` or native runtime bridges in `saola-nati
 # Check token and 4-target manifest sync in saola-ui
 (cd saola-ui && cargo run --manifest-path xtask/Cargo.toml -- check)
 (cd saola-ui && cargo test --all-features)
-(cd saola-ui/resources/swift && swift test)
+(cd saola-ui && swift test)
 
 # Run native runtime contract tests
 (cd saola-native && cargo test)

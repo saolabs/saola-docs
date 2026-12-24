@@ -72,7 +72,7 @@ Khi sửa component trong `saola-ui` hoặc runtime trong `saola-native`:
 # Kiểm tra token và manifest đồng bộ 4 đích trong saola-ui
 (cd saola-ui && cargo run --manifest-path xtask/Cargo.toml -- check)
 (cd saola-ui && cargo test --all-features)
-(cd saola-ui/resources/swift && swift test)
+(cd saola-ui && swift test)
 
 # Chạy kiểm thử hợp đồng runtime native
 (cd saola-native && cargo test)

@@ -53,7 +53,7 @@ rust-saoc native-build resources/saola/web/views \
   --context=web \
   --emit=swiftui \
   --css-dir=resources/saola/web/assets/css \
-  --ui-lib=saolaui=../saola-ui/resources 2> native.log
+  --ui-lib=saolaui=../saola-ui 2> native.log
 ```
 
 Mọi lỗi `UNSUPPORTED` hoặc sai lệch giao diện đều phải sửa ở compiler, runtime (`saola-native`) hoặc nguồn `.sao`/CSS — **tuyệt đối không** sửa tay vào `platforms/*/generated/`.
