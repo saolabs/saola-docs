@@ -208,7 +208,9 @@ a { color: var(--brand-deep); }
 .bench-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
 .bench-stat { padding: 20px; border: 1px solid var(--rule); border-radius: 14px; background-color: var(--surface); }
 .bench-val { margin: 6px 0 8px; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; color: var(--brand); }
-.bench-chart { padding: 16px; border: 1px solid var(--rule); border-radius: 16px; background-color: var(--surface); }
+.bench-chart { padding: 16px; border: 1px solid var(--rule); border-radius: 16px; background-color: var(--surface); margin-bottom: 20px; }
+.bench-table-wrap { margin-bottom: 10px; background-color: var(--paper); }
+.bench-note { margin: 0; font-size: 13px; color: var(--muted); }
 .paths-grid .stack-card { display: flex; flex-direction: column; gap: 10px; }
 .paths-grid .step-cmd { margin-top: auto; white-space: pre-wrap; word-break: break-word; }
 .why-card { display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid var(--rule); border-radius: 14px; background-color: var(--surface); }

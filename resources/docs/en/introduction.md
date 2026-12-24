@@ -1,81 +1,32 @@
 ---
 title: Introduction
-description: What Saola is, its advantages in SSR, SPA hydration, SEO, real-world benchmarks, and how to adopt it progressively from Web to Tauri/Electron and True Native.
+description: Technical overview of the Saola ecosystem: the 6 pillars, SSR/SPA hydration flow, and the lifecycle of one screen from Rust to Web, Desktop, and Native.
 ---
 
 # Introduction
 
-**Saola** is an end-to-end application ecosystem built on **Laravel for Rust**. Instead of splitting your backend API, SSR/SPA web frontend, desktop wrapper, and mobile apps into separate repositories, Saola lets you build everything in **one unified Rust + `.sao` codebase** — while **installing only the pieces your target needs**.
+**Saola** is an end-to-end application ecosystem built on **Laravel for Rust**. You build your backend and UI in **one unified Rust + `.sao` codebase**, while **installing only the layers your target needs** for Web, Tauri/Electron, or True Native.
 
 ![Saola ecosystem overview and 3 adoption paths](/images/ecosystem-overview.svg)
-
-## Why Saola? (6 core advantages)
-
-1. **Instant SSR + Zero-flicker SPA Hydration**: The Rust server renders full HTML with **MiniJinja** on the very first byte; `@saolabs/client` hydrates the existing DOM in-place, attaching listeners and restoring `@state`/`@computed` with **no Virtual DOM overhead**.
-2. **Built-in SEO from the ground up**: Every GET web route returns real HTML to search crawlers, with `@section('meta:title' | 'meta:description' | 'meta:canonical')`, automatic `<link rel="alternate" hreflang="...">` alternates, `/sitemap.xml`, `robots.txt`, and semantic `<a href>` links.
-3. **Laravel Ergonomics at Rust Speed (`saola-kit`)**: Multi-context isolation (`web`, `admin`, `api`), modular `SaolaModule` slices, typed `SaolaPage` payloads, Repositories & Masks, RBAC permissions, Sanctum tokens, Mail, migrations, and queues — compiled into a single fast Rust binary.
-4. **Compile-time URL, Route & Auth Safety**: Hardcoded internal URLs are disallowed; navigation uses named routes (`href('todos.index')`). Web SSR uses **Cookie + CSRF** automatically, while packaged targets (`sao-dist` for static SPA, Tauri, Electron, or True Native) switch automatically to **Bearer tokens** stored in OS secure storage.
-5. **Target & UI Freedom (`saola-ui` is optional)**: For **Web only** or **Web + Tauri/Electron**, use plain HTML/CSS or Tailwind CSS with **no `saola-ui`**, Xcode, or Android SDK required. Add `saola-ui` + `saola-native` when targeting **True Native (Zero WebView)** to compile directly to **SwiftUI**, **Jetpack Compose**, and **Rust desktop**.
-6. **Lean Runtime & High Performance**: Without Virtual DOM bloat, Saola ships less than half the JavaScript of React 19 and uses a fraction of the script CPU time on initial load.
-
-## How SSR + Hydration + SPA works
-
-![MiniJinja SSR + SPA Hydration flow vs traditional CSR](/images/ssr-hydration-flow.svg)
-
-- **First request (Cold load)**: The Rust server computes data and renders complete HTML via MiniJinja. The browser paints immediately (**0 extra API round-trips** after load), and search bots see full HTML content.
-- **Subsequent navigation (SPA)**: Once hydrated in-place, in-context navigation fetches only a compact JSON envelope (`{ data, view?, auth?, i18n? }`) and updates the DOM reactively.
-
-## Real-world Benchmarks (Saola vs React 19 vs Vue 3 vs Astro 5)
-
-Measured on the same feature-complete benchmark app (shared fixtures, CSS, and a real Laravel API backend; gzip production builds; median across runs in Chrome):
-
-![Performance comparison: Saola vs React 19 and Vue 3](/images/benchmark-summary.svg)
-
-### Cold Load (gzip)
-
-| Metric | Saola (SSR + Hydrate) | React 19 | Vue 3 | Astro 5 |
-|---|---|---|---|---|
-| **First Contentful Paint (`/`)** | **88 ms** | 100 ms | 92 ms | 60 ms |
-| **JS Transferred (gzip)** | **107.77 KB** | 228.23 KB | 190.57 KB | 5.41 KB |
-| **Total Transferred (gzip)** | **233.81 KB** | 316.28 KB | 278.61 KB | 100.69 KB |
-| **JS Heap after load** | **2.81 MB** | 4.41 MB | 4.16 MB | 1.25 MB |
-| **Script CPU time** | **1.44 ms** | 16.64 ms | 8.36 ms | 1.18 ms |
-| **FCP 25-row Data Page (`/examples/grid`)** | **88 ms** | 96 ms | 112 ms | 60 ms |
-| **Extra API calls after `/examples/grid` load** | **0** | 1 | 1 | 1 |
-
-### Interactions (median `DOM updated / animation frame observed`)
-
-| Operation | Saola | React 19 | Vue 3 | Astro 5 |
-|---|---|---|---|---|
-| **Home ♥ like ×500 (client-only)** | **0.1 / 16.7 ms** | 0.3 / 16.7 ms | 0.2 / 16.7 ms | 0.1 / 16.7 ms |
-| **Todo add ×30 (real Laravel API)** | **7.7 / 16.7 ms** | 13.0 / 16.7 ms | 13.6 / 16.7 ms | 13.7 / 16.7 ms |
-| **Todo toggle ×30 (real Laravel API)** | **7.5 / 16.7 ms** | 12.2 / 16.7 ms | 12.7 / 16.7 ms | 13.3 / 16.7 ms |
-| **Reverse 500 cards ×5 (client-only)** | **2.7 / 27.3 ms** | 4.4 / 22.8 ms | 6.7 / 28.1 ms | 7.0 / 27.9 ms |
-
-> Source: `platform-benchmark/BENCHMARK_REPORT.md` (measured 2026-11-21, production builds, CPU ×1, Chrome 157, real Laravel API backend).
-
-## One codebase — every target
-
-![One .sao file compiling to Web, Desktop, iOS and Android](/images/hero-platforms.png)
-
-| Capability | Traditional Split Stack | Saola Ecosystem |
-|---|---|---|
-| **Backend & API** | Separate Node/Go/Rails server | Built on **Laravel for Rust** (`saola-kit`) |
-| **Web SEO & Speed** | Separate Next/Nuxt/Vite app | **MiniJinja SSR** + instant **SPA hydration** |
-| **Desktop / WebView Apps** | Custom Electron/Tauri wiring per route | Any context packaged via `sao-dist` (**Windows / macOS / Linux**) |
-| **True Native Mobile** | Separate React Native / Flutter / Swift + Kotlin teams | **Zero WebView**: `.sao` compiles directly to **SwiftUI** & **Jetpack Compose** |
-| **Routes, Auth & i18n** | Duplicated client configs & hardcoded URLs | Shared named routes, Cookie+CSRF / Bearer auto-switch, single `lang/` store |
 
 ## The 6 pillars (adopt what you need)
 
 | Piece | Role | When do you need it? |
 |---|---|---|
-| **`saola-kit`** | Rust backend, Contexts, `SaolaModule`, `SaolaPage`, MiniJinja SSR, Auth/RBAC, `saola:*` CLI | **Always** (core foundation) |
+| **`saola-kit`** | Rust backend, Contexts (`web`, `admin`, `api`), `SaolaModule`, `SaolaPage`, MiniJinja SSR, Auth/RBAC, `saola:*` CLI | **Always** (core foundation) |
 | **`.sao` & `rust-saoc`** | Write views once (`@prop`, `@state`, `@computed`, templates, typed TS) and compile to targets | **Always** when using `.sao` views |
 | **`@saolabs/client`** | Browser runtime: SSR hydration, history/hash router, reactive state, HTTP & i18n | **Web, Tauri & Electron** |
-| **`saola-ui`** | 77 adaptive UI components (`Theme`, `Scaffold`, `Button`, `Menu`...) from one spec | **Optional** for Web/Tauri/Electron; **used for True Native** |
+| **`saola-ui`** | 77 adaptive UI components (`Theme`, `Scaffold`, `Button`, `Menu`...) from one JSON spec | **Optional** for Web/Tauri/Electron; **used for True Native** |
 | **`saola-tauri` / `@saolabs/electron`** | OS secure storage bridges & app shell packaging | **When packaging with Tauri or Electron** |
 | **`saola-native`** | Native Swift, Kotlin & Rust desktop runtime (`SaolaRouter`, `SaolaHttp`, Keychain, biometrics...) | **When building True Native** (SwiftUI / Compose) |
+
+## How SSR + Hydration + SPA works
+
+![MiniJinja SSR + SPA Hydration flow vs traditional CSR](/images/ssr-hydration-flow.svg)
+
+1. **First request (SSR)**: The Rust server renders complete HTML via MiniJinja with `@section('meta:...')`, `hreflang`, `/sitemap.xml`, and `robots.txt` for SEO. The browser paints immediately with zero extra API round-trips.
+2. **In-place Hydration**: `@saolabs/client` attaches event listeners and restores `@state`/`@computed` directly onto the existing DOM (no Virtual DOM overhead).
+3. **SPA Navigation & Packaging**: In-context navigation fetches only a compact JSON envelope (`{ data, view?, auth?, i18n? }`). When packaged via `sao-dist` (static SPA, Tauri, Electron, or True Native), the client switches automatically from **Cookie + CSRF** to **Bearer tokens** in OS secure storage.
 
 ## Lifecycle of one screen
 
@@ -146,7 +97,7 @@ cargo run -- saola:build main:android # Android app (Tauri or true native Jetpac
 
 ## Recommended reading path
 
-- Follow the setup path that matches your goal (**Web only**, **Web + Tauri/Electron**, or **True Native**) in [Installation](installation).
+- Pick your setup path (**Web only**, **Web + Tauri/Electron**, or **True Native**) in [Installation](installation).
 - Understand the system layout in [Architecture](architecture) and [SSR & Hydration](ssr).
 - Learn how Rust serves contexts and modules in [Contexts](contexts) and [URL & Route Rules](url-and-routes).
 - Master the `.sao` syntax in [The .sao File](sao-file), then explore [Saola UI](saola-ui), [Desktop](desktop), and [Native Apps](native).

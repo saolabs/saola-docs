@@ -154,7 +154,7 @@
                         <h2 class="band-title">{{ trans('web.home.bench_title') }}</h2>
                         <p class="band-sub">{{ trans('web.home.bench_sub') }}</p>
                     </div>
-                    <a class="btn btn-line" href="{{ href(__site.rp + 'docs.show', { slug: 'introduction' }) }}">{{ trans('web.home.bench_cta') }}</a>
+                    <a class="btn btn-line" href="{{ href(__site.rp + 'docs.show', { slug: 'installation' }) }}">{{ trans('web.home.bench_cta') }}</a>
                 </div>
                 <div class="bench-stats">
                     <div class="bench-stat">
@@ -181,6 +181,29 @@
                 <div class="bench-chart">
                     <img class="pr-img" src="/images/benchmark-summary.svg" alt="{{ trans('web.home.bench_img_alt') }}" loading="lazy" />
                 </div>
+                <div class="pr-table-wrap bench-table-wrap">
+                    <table class="pr-table">
+                        <thead>
+                            <tr>
+                                <th class="pr-th">{{ trans('web.home.bench_col_metric') }}</th>
+                                <th class="pr-th">Saola (SSR + Hydrate)</th>
+                                <th class="pr-th">React 19</th>
+                                <th class="pr-th">Vue 3</th>
+                                <th class="pr-th">Astro 5</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="pr-td">{{ trans('web.home.bench_r1') }}</td><td class="pr-td"><strong>88 ms</strong></td><td class="pr-td">100 ms</td><td class="pr-td">92 ms</td><td class="pr-td">60 ms</td></tr>
+                            <tr><td class="pr-td">{{ trans('web.home.bench_r2') }}</td><td class="pr-td"><strong>107.77 KB</strong></td><td class="pr-td">228.23 KB</td><td class="pr-td">190.57 KB</td><td class="pr-td">5.41 KB</td></tr>
+                            <tr><td class="pr-td">{{ trans('web.home.bench_r3') }}</td><td class="pr-td"><strong>2.81 MB</strong></td><td class="pr-td">4.41 MB</td><td class="pr-td">4.16 MB</td><td class="pr-td">1.25 MB</td></tr>
+                            <tr><td class="pr-td">{{ trans('web.home.bench_r4') }}</td><td class="pr-td"><strong>1.44 ms</strong></td><td class="pr-td">16.64 ms</td><td class="pr-td">8.36 ms</td><td class="pr-td">1.18 ms</td></tr>
+                            <tr><td class="pr-td">{{ trans('web.home.bench_r5') }}</td><td class="pr-td"><strong>0</strong></td><td class="pr-td">1</td><td class="pr-td">1</td><td class="pr-td">1</td></tr>
+                            <tr><td class="pr-td">{{ trans('web.home.bench_r6') }}</td><td class="pr-td"><strong>7.7 / 16.7 ms</strong></td><td class="pr-td">13.0 / 16.7 ms</td><td class="pr-td">13.6 / 16.7 ms</td><td class="pr-td">13.7 / 16.7 ms</td></tr>
+                            <tr><td class="pr-td">{{ trans('web.home.bench_r7') }}</td><td class="pr-td"><strong>7.5 / 16.7 ms</strong></td><td class="pr-td">12.2 / 16.7 ms</td><td class="pr-td">12.7 / 16.7 ms</td><td class="pr-td">13.3 / 16.7 ms</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="bench-note">{{ trans('web.home.bench_note') }}</p>
             </div>
         </section>
 
