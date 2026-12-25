@@ -13,18 +13,102 @@ You do not need to install mobile SDKs or `saola-ui` for every project. Pick the
 | **2. Web + Tauri / Electron** (Desktop & WebView Mobile) | Rust + Node.js + Tauri OS deps *(or Node only for Electron)* | **Optional** (reuses your web UI) | `saola:add web native` *(or `electron`)* |
 | **3. Web + True Native** (SwiftUI & Jetpack Compose) | Rust + Node.js + Xcode (Apple) + JDK 21 & Android SDK/NDK | **Recommended/Needed** (`saola-ui` maps to SwiftUI/Compose) | `cargo add saola-ui`, `--preset native`, `saola:add web native ios android`, `saola:platform:init` |
 
-## Shared prerequisites
+## Environment setup by OS
 
-- **Rust & Cargo**: `rustup` with Rust 1.99+ (edition 2024).
-- **Node.js**: Node.js 22.12+ (for Vite, `@saolabs/client`, and `@saolabs/builder`).
-- **Laravel CLI**: `cargo install laravel-cli`
-- **Saola Compiler**: `cargo install saola-compiler` (provides `rust-saoc`).
-- **VS Code Extension (recommended)**: Install [Saola for VS Code](https://marketplace.visualstudio.com/items?itemName=saolabs.saola-language-support) (`code --install-extension saolabs.saola-language-support`).
+Before creating a project, install **Rust 1.99+** (edition 2024), **Node.js 22.12+**, **Laravel CLI** (`laravel`), and **Saola Compiler** (`rust-saoc`).
 
-*(Only if targeting Desktop/Mobile)*:
-- **Desktop (Tauri)**: Xcode Command Line Tools on macOS; WebKitGTK + `build-essential` on Linux; WebView2 + MSVC Build Tools on Windows.
-- **Apple Native (iOS & macOS)**: macOS with Xcode installed.
-- **Android Native (Compose or Tauri Android)**: JDK 17/21, Android SDK, and NDK (`JAVA_HOME`, `ANDROID_HOME`, `NDK_HOME`).
+### macOS
+
+```bash
+# 1. Xcode Command Line Tools (required for C/Rust toolchain and Tauri)
+xcode-select --install
+
+# 2. Rust & Cargo (1.99+)
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source "$HOME/.cargo/env"
+
+# 3. Node.js 22.12+ (via Homebrew or nodejs.org)
+brew install node@22
+
+# 4. Laravel CLI (installs binary into ~/.laravel/bin)
+curl -fsSL https://laravel.com/install.sh | sh
+
+# 5. Saola Compiler (provides rust-saoc)
+cargo install saola-compiler
+```
+
+- **For Apple Native (iOS & macOS)**: also install **Xcode** from the Mac App Store.
+- **For Android**: install **JDK 17/21** (`brew install openjdk@21`) and **Android Studio / SDK + NDK** (`ANDROID_HOME`, `NDK_HOME`).
+
+### Windows (PowerShell)
+
+```powershell
+# 1. Microsoft C++ Build Tools (select "Desktop development with C++")
+winget install Microsoft.VisualStudio.2022.BuildTools
+
+# 2. Rust & Cargo (1.99+)
+winget install Rustlang.Rustup
+
+# 3. Node.js 22.12+
+winget install OpenJS.NodeJS.LTS
+
+# 4. Laravel CLI
+powershell -ExecutionPolicy Bypass -c "irm https://laravel.com/install.ps1 | iex"
+```
+
+Open a new terminal window so `PATH` reloads, then install `saola-compiler`:
+
+```powershell
+cargo install saola-compiler
+```
+
+- **For Tauri Desktop**: Windows 10/11 includes **WebView2** (or install via `winget install Microsoft.EdgeWebView2Runtime`).
+- **For Android**: install **JDK 17/21** and **Android Studio / SDK + NDK**, and set `JAVA_HOME`, `ANDROID_HOME`, `NDK_HOME`.
+
+### Linux (Ubuntu / Debian)
+
+```bash
+# 1. C compiler & OpenSSL headers for Rust
+sudo apt update
+sudo apt install -y build-essential pkg-config libssl-dev curl git
+
+# 2. Rust & Cargo (1.99+)
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source "$HOME/.cargo/env"
+
+# 3. Node.js 22.12+
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+sudo apt install -y nodejs
+
+# 4. Laravel CLI (installs binary into ~/.laravel/bin)
+curl -fsSL https://laravel.com/install.sh | sh
+
+# 5. Saola Compiler
+cargo install saola-compiler
+```
+
+- **For Tauri Desktop on Linux**: also install WebKitGTK & GTK dependencies:
+  ```bash
+  sudo apt install -y libwebkit2gtk-4.1-dev libxdo-dev libayatana-appindicator3-dev librsvg2-dev
+  ```
+- **For Android**: install **JDK 17/21** and **Android SDK + NDK** (`JAVA_HOME`, `ANDROID_HOME`, `NDK_HOME`).
+
+### Verify your setup & install the VS Code Extension
+
+Open a new terminal and verify all 4 commands work:
+
+```bash
+rustc --version      # >= 1.99.0
+node --version       # >= v22.12.0
+laravel --version    # Laravel CLI
+rust-saoc --version  # saola-compiler
+```
+
+Install the official **[Saola for VS Code](https://marketplace.visualstudio.com/items?itemName=saolabs.saola-language-support)** extension:
+
+```bash
+code --install-extension saolabs.saola-language-support
+```
 
 ---
 

@@ -13,18 +13,102 @@ Không phải dự án nào cũng cần cài toàn bộ công cụ di động ha
 | **2. Web + Tauri / Electron** (Desktop & Mobile WebView) | Rust + Node.js + Tauri OS deps *(hoặc chỉ Node cho Electron)* | **Không bắt buộc** (tái sử dụng nguyên UI web) | `saola:add web native` *(hoặc `electron`)* |
 | **3. Web + Native thuần** (SwiftUI & Jetpack Compose) | Rust + Node.js + Xcode (Apple) + JDK 21 & Android SDK/NDK | **Nên/Cần cài** (`saola-ui` ánh xạ sang SwiftUI/Compose) | `cargo add saola-ui`, `--preset native`, `saola:add web native ios android`, `saola:platform:init` |
 
-## Yêu cầu môi trường chung
+## Cài đặt môi trường theo hệ điều hành
 
-- **Rust & Cargo**: `rustup` với Rust 1.99+ (edition 2024).
-- **Node.js**: Node.js 22.12+ (cho Vite, `@saolabs/client` và `@saolabs/builder`).
-- **Laravel CLI**: `cargo install laravel-cli`
-- **Saola Compiler**: `cargo install saola-compiler` (cung cấp lệnh `rust-saoc`).
-- **VS Code Extension (khuyến nghị)**: Cài [Saola for VS Code](https://marketplace.visualstudio.com/items?itemName=saolabs.saola-language-support) (`code --install-extension saolabs.saola-language-support`).
+Trước khi tạo dự án, máy cần có **Rust 1.99+** (edition 2024), **Node.js 22.12+**, **Laravel CLI** (`laravel`) và **Saola Compiler** (`rust-saoc`).
 
-*(Chỉ cài thêm nếu dùng Desktop/Mobile)*:
-- **Desktop Tauri**: Xcode Command Line Tools (macOS); WebKitGTK + `build-essential` (Linux); WebView2 + MSVC Build Tools (Windows).
-- **Apple Native (iOS & macOS)**: macOS đã cài Xcode.
-- **Android Native (Compose hoặc Tauri Android)**: JDK 17/21, Android SDK và NDK (`JAVA_HOME`, `ANDROID_HOME`, `NDK_HOME`).
+### macOS
+
+```bash
+# 1. Xcode Command Line Tools (cần cho trình biên dịch C/Rust và Tauri)
+xcode-select --install
+
+# 2. Rust & Cargo (1.99+)
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source "$HOME/.cargo/env"
+
+# 3. Node.js 22.12+ (qua Homebrew hoặc nodejs.org)
+brew install node@22
+
+# 4. Laravel CLI (đặt binary vào ~/.laravel/bin)
+curl -fsSL https://laravel.com/install.sh | sh
+
+# 5. Saola Compiler (cung cấp lệnh rust-saoc)
+cargo install saola-compiler
+```
+
+- **Nếu build Apple Native (iOS & macOS)**: cài thêm **Xcode** từ App Store.
+- **Nếu build Android**: cài thêm **JDK 17/21** (`brew install openjdk@21`) và **Android Studio / SDK + NDK** (`ANDROID_HOME`, `NDK_HOME`).
+
+### Windows (PowerShell)
+
+```powershell
+# 1. Microsoft C++ Build Tools (chọn workload "Desktop development with C++")
+winget install Microsoft.VisualStudio.2022.BuildTools
+
+# 2. Rust & Cargo (1.99+)
+winget install Rustlang.Rustup
+
+# 3. Node.js 22.12+
+winget install OpenJS.NodeJS.LTS
+
+# 4. Laravel CLI (cần Git Bash / curl hoặc PowerShell installer)
+powershell -ExecutionPolicy Bypass -c "irm https://laravel.com/install.ps1 | iex"
+```
+
+Mở lại cửa sổ terminal mới để `PATH` có hiệu lực, sau đó cài `saola-compiler`:
+
+```powershell
+cargo install saola-compiler
+```
+
+- **Nếu build Desktop Tauri**: Windows 10/11 đã có sẵn **WebView2** (hoặc cài qua `winget install Microsoft.EdgeWebView2Runtime`).
+- **Nếu build Android**: cài **JDK 17/21** và **Android Studio / SDK + NDK**, khai báo `JAVA_HOME`, `ANDROID_HOME`, `NDK_HOME`.
+
+### Linux (Ubuntu / Debian)
+
+```bash
+# 1. Thư viện build C & OpenSSL cho Rust
+sudo apt update
+sudo apt install -y build-essential pkg-config libssl-dev curl git
+
+# 2. Rust & Cargo (1.99+)
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source "$HOME/.cargo/env"
+
+# 3. Node.js 22.12+
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+sudo apt install -y nodejs
+
+# 4. Laravel CLI (đặt binary vào ~/.laravel/bin)
+curl -fsSL https://laravel.com/install.sh | sh
+
+# 5. Saola Compiler
+cargo install saola-compiler
+```
+
+- **Nếu build Desktop Tauri trên Linux**: cài thêm WebKitGTK & GTK:
+  ```bash
+  sudo apt install -y libwebkit2gtk-4.1-dev libxdo-dev libayatana-appindicator3-dev librsvg2-dev
+  ```
+- **Nếu build Android**: cài **JDK 17/21** và **Android SDK + NDK** (`JAVA_HOME`, `ANDROID_HOME`, `NDK_HOME`).
+
+### Kiểm tra nhanh môi trường & cài VS Code Extension
+
+Mở terminal mới và kiểm tra đủ 4 lệnh sau đều chạy được:
+
+```bash
+rustc --version      # >= 1.99.0
+node --version       # >= v22.12.0
+laravel --version    # Laravel CLI
+rust-saoc --version  # saola-compiler
+```
+
+Khuyến nghị cài extension **[Saola for VS Code](https://marketplace.visualstudio.com/items?itemName=saolabs.saola-language-support)**:
+
+```bash
+code --install-extension saolabs.saola-language-support
+```
 
 ---
 
