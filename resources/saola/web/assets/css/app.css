@@ -214,12 +214,20 @@ a { color: var(--brand-deep); }
 .bench-note { margin: 0; font-size: 13px; color: var(--muted); }
 .paths-grid .stack-card { display: flex; flex-direction: column; gap: 10px; }
 .paths-grid .step-cmd { margin-top: auto; white-space: pre-wrap; word-break: break-word; }
-.partners-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-.partner-card { display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 1px solid var(--rule); border-radius: 14px; background-color: var(--surface); text-decoration: none; color: inherit; transition: border-color 140ms ease, background-color 140ms ease; }
-.partner-card:hover { border-color: var(--brand); background-color: var(--paper); }
-.partner-head { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; }
-.partner-brand { display: flex; flex-direction: row; align-items: center; gap: 10px; min-width: 0; }
-.partner-logo { width: 32px; height: 32px; border-radius: 8px; object-fit: contain; flex-shrink: 0; }
+.partners-inner { padding-top: 44px; padding-bottom: 48px; }
+.partners-head { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 24px; }
+.partners-title { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+.logo-slider { position: relative; overflow: hidden; width: 100%; padding: 8px 0; }
+.logo-track { display: flex; flex-direction: row; align-items: center; gap: 20px; width: max-content; animation: logo-marquee 24s linear infinite; }
+.logo-slider:hover .logo-track { animation-play-state: paused; }
+.logo-item { display: inline-flex; flex-direction: row; align-items: center; gap: 12px; padding: 14px 24px; border: 1px solid var(--rule); border-radius: 99px; background-color: var(--surface); text-decoration: none; color: var(--ink); white-space: nowrap; transition: border-color 140ms ease, background-color 140ms ease; }
+.logo-item:hover { border-color: var(--brand); background-color: var(--paper); }
+.logo-item-img { width: 28px; height: 28px; border-radius: 6px; object-fit: contain; flex-shrink: 0; }
+.logo-item-name { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+@keyframes logo-marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
 .why-card { display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid var(--rule); border-radius: 14px; background-color: var(--surface); }
 .home-ui-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .home-ui-list-preview { margin-top: 16px; }
