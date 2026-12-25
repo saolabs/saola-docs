@@ -577,28 +577,40 @@
                 <div class="partners-grid">
                     <a class="partner-card" data-nav="false" href="https://lamson.ai" target="_blank" rel="noopener">
                         <div class="partner-head">
-                            <h3 class="piece-title">{{ trans('web.home.c1_name') }}</h3>
+                            <div class="partner-brand">
+                                <img class="partner-logo" src="/images/partners/lamson.png" alt="{{ trans('web.home.c1_name') }}" loading="lazy" />
+                                <h3 class="piece-title">{{ trans('web.home.c1_name') }}</h3>
+                            </div>
                             <span class="mock-badge">{{ trans('web.home.c1_domain') }}</span>
                         </div>
                         <p class="piece-text">{{ trans('web.home.c1_desc') }}</p>
                     </a>
                     <a class="partner-card" data-nav="false" href="https://vn360plus.com" target="_blank" rel="noopener">
                         <div class="partner-head">
-                            <h3 class="piece-title">{{ trans('web.home.c2_name') }}</h3>
+                            <div class="partner-brand">
+                                <img class="partner-logo" src="/images/partners/vn360plus.svg" alt="{{ trans('web.home.c2_name') }}" loading="lazy" />
+                                <h3 class="piece-title">{{ trans('web.home.c2_name') }}</h3>
+                            </div>
                             <span class="mock-badge">{{ trans('web.home.c2_domain') }}</span>
                         </div>
                         <p class="piece-text">{{ trans('web.home.c2_desc') }}</p>
                     </a>
                     <a class="partner-card" data-nav="false" href="https://neverseo.com" target="_blank" rel="noopener">
                         <div class="partner-head">
-                            <h3 class="piece-title">{{ trans('web.home.c3_name') }}</h3>
+                            <div class="partner-brand">
+                                <img class="partner-logo" src="/images/partners/neverseo.svg" alt="{{ trans('web.home.c3_name') }}" loading="lazy" />
+                                <h3 class="piece-title">{{ trans('web.home.c3_name') }}</h3>
+                            </div>
                             <span class="mock-badge">{{ trans('web.home.c3_domain') }}</span>
                         </div>
                         <p class="piece-text">{{ trans('web.home.c3_desc') }}</p>
                     </a>
                     <a class="partner-card" data-nav="false" href="https://saolabs.org" target="_blank" rel="noopener">
                         <div class="partner-head">
-                            <h3 class="piece-title">{{ trans('web.home.c4_name') }}</h3>
+                            <div class="partner-brand">
+                                <img class="partner-logo" src="/images/partners/saolabs.svg" alt="{{ trans('web.home.c4_name') }}" loading="lazy" />
+                                <h3 class="piece-title">{{ trans('web.home.c4_name') }}</h3>
+                            </div>
                             <span class="mock-badge">{{ trans('web.home.c4_domain') }}</span>
                         </div>
                         <p class="piece-text">{{ trans('web.home.c4_desc') }}</p>
