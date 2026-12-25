@@ -116,7 +116,7 @@ jobs:
               working-directory: saola-docs/platforms/tauri
               run: npx tauri build
 
-            - uses: actions/upload-artifact@v5
+            - uses: actions/upload-artifact@v7
               with:
                   name: saola-${{ matrix.name }}
                   if-no-files-found: error
