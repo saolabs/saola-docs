@@ -178,7 +178,22 @@
         "p3_title": "Web + True Native (SwiftUI & Compose)",
         "p3_desc": "Add saola-ui and --preset native to compile directly to SwiftUI, Jetpack Compose, and Rust desktop.",
         "p3_cmd": "cargo add saola-ui && cargo run -- saola:add web native ios android",
-        "paths_cta": "Compare all installation paths →"
+        "paths_cta": "Compare all installation paths →",
+        "partners_kicker": "In Production · Clients & Partners",
+        "partners_title": "Products powered by Saola",
+        "partners_sub": "Real-world platforms running Saola for SEO-ready SSR web, SPA hydration, and cross-platform apps.",
+        "c1_name": "Lamson AI",
+        "c1_domain": "lamson.ai",
+        "c1_desc": "AI workspace, agents, document studio, and workflows — built on Rust + Saola + Saola UI.",
+        "c2_name": "VN 360plus",
+        "c2_domain": "vn360plus.com",
+        "c2_desc": "Social blogging and community platform — combining SEO-ready MiniJinja SSR with instant SPA navigation.",
+        "c3_name": "NeverSEO",
+        "c3_domain": "neverseo.com",
+        "c3_desc": "SEO & GEO platform for AI search — shipped as high-speed static SSR/SPA via sao-dist.",
+        "c4_name": "Saolabs",
+        "c4_domain": "saolabs.org",
+        "c4_desc": "Official Saolabs ecosystem portal — multi-language, SEO-ready, and fast first-byte delivery."
     },
     "docs": {
         "contents": "Contents",

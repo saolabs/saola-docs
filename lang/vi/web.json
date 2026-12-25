@@ -178,7 +178,22 @@
         "p3_title": "Web + Native thuần (SwiftUI & Compose)",
         "p3_desc": "Thêm saola-ui và --preset native để biên dịch thẳng ra SwiftUI, Jetpack Compose và Rust desktop.",
         "p3_cmd": "cargo add saola-ui && cargo run -- saola:add web native ios android",
-        "paths_cta": "Xem hướng dẫn cài đặt từng lộ trình →"
+        "paths_cta": "Xem hướng dẫn cài đặt từng lộ trình →",
+        "partners_kicker": "Sản phẩm thực tế · Clients & Partners",
+        "partners_title": "Các nền tảng đang vận hành cùng Saola",
+        "partners_sub": "Những sản phẩm thực tế sử dụng Saola cho Web SSR chuẩn SEO, SPA hydrate và ứng dụng đa nền tảng.",
+        "c1_name": "Lamson AI",
+        "c1_domain": "lamson.ai",
+        "c1_desc": "Nền tảng AI Workspace, trợ lý ảo, soạn thảo tài liệu và quy trình làm việc — vận hành trên Rust + Saola + Saola UI.",
+        "c2_name": "VN 360plus",
+        "c2_domain": "vn360plus.com",
+        "c2_desc": "Mạng xã hội blog và cộng đồng tiếng Việt — kết hợp MiniJinja SSR chuẩn SEO với chuyển trang SPA mượt mà.",
+        "c3_name": "NeverSEO",
+        "c3_domain": "neverseo.com",
+        "c3_desc": "Nền tảng SEO & GEO cho kỷ nguyên tìm kiếm AI — xuất bản static SSR/SPA tốc độ cao qua sao-dist.",
+        "c4_name": "Saolabs",
+        "c4_domain": "saolabs.org",
+        "c4_desc": "Cổng thông tin chính thức của hệ sinh thái Saolabs — tối ưu đa ngôn ngữ, SEO và tốc độ tải trang."
     },
     "docs": {
         "contents": "Mục lục",

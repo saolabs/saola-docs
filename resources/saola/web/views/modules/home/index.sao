@@ -566,6 +566,47 @@
             </div>
         </section>
 
+        {{-- 7. Clients & Partners --}}
+        <section class="band">
+            <div class="band-inner">
+                <div class="band-head">
+                    <p class="band-kicker">{{ trans('web.home.partners_kicker') }}</p>
+                    <h2 class="band-title">{{ trans('web.home.partners_title') }}</h2>
+                    <p class="band-sub">{{ trans('web.home.partners_sub') }}</p>
+                </div>
+                <div class="partners-grid">
+                    <a class="partner-card" data-nav="false" href="https://lamson.ai" target="_blank" rel="noopener">
+                        <div class="partner-head">
+                            <h3 class="piece-title">{{ trans('web.home.c1_name') }}</h3>
+                            <span class="mock-badge">{{ trans('web.home.c1_domain') }}</span>
+                        </div>
+                        <p class="piece-text">{{ trans('web.home.c1_desc') }}</p>
+                    </a>
+                    <a class="partner-card" data-nav="false" href="https://vn360plus.com" target="_blank" rel="noopener">
+                        <div class="partner-head">
+                            <h3 class="piece-title">{{ trans('web.home.c2_name') }}</h3>
+                            <span class="mock-badge">{{ trans('web.home.c2_domain') }}</span>
+                        </div>
+                        <p class="piece-text">{{ trans('web.home.c2_desc') }}</p>
+                    </a>
+                    <a class="partner-card" data-nav="false" href="https://neverseo.com" target="_blank" rel="noopener">
+                        <div class="partner-head">
+                            <h3 class="piece-title">{{ trans('web.home.c3_name') }}</h3>
+                            <span class="mock-badge">{{ trans('web.home.c3_domain') }}</span>
+                        </div>
+                        <p class="piece-text">{{ trans('web.home.c3_desc') }}</p>
+                    </a>
+                    <a class="partner-card" data-nav="false" href="https://saolabs.org" target="_blank" rel="noopener">
+                        <div class="partner-head">
+                            <h3 class="piece-title">{{ trans('web.home.c4_name') }}</h3>
+                            <span class="mock-badge">{{ trans('web.home.c4_domain') }}</span>
+                        </div>
+                        <p class="piece-text">{{ trans('web.home.c4_desc') }}</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
         <section class="band-cta">
             <div class="band-inner">
                 <div class="cta-box">
