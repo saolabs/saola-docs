@@ -19,13 +19,22 @@ Saola docs site and app: Laravel for Rust + Saola Kit, views in `.sao` (no Inert
 
 ## Commands
 
-- Run tests: `cargo test` (filter by name, e.g. `cargo test posts`)
+- Run tests: `cargo test --test <file>`, several `--test` in one command, one case with `cargo test --test <file> <case>`. `cargo test <name>` builds all 3 test files before filtering
 - Run app commands: `laravel <command>` (e.g. `laravel route:list`, `laravel list`, `laravel migrate`), or `cargo run -- <command>` if the `laravel` CLI is not installed
 - Lint Rust: `cargo clippy --all-targets`
 - Format Rust: `cargo fmt`
 - Build views (SSR templates + client bundle): `npm run build` (`saola build web`)
 - Check `.sao` and TypeScript: `saola check`
 - Packaged desktop app: `npm run dist:app`, `npm run desktop`
+
+## Working rhythm (mandatory)
+
+Do not edit one detail, build, test and repeat. Full rules: `../saola-kit/.agents/saola/delivery.md`, section "Work in batches".
+
+- Write a whole feature, or all the fixes of a request, tests included; until then the only compile step is `cargo check`.
+- Then `cargo check --tests --message-format=short`, fixing every error of a run before the next one; then, once, `cargo fmt`, `cargo clippy --all-targets`, `saola check` and `npm run build` when views changed, and the test files of the batch in one command.
+- Read all failures, fix them together, rerun only the files that failed. After two failed fixes of the same problem, stop editing and investigate.
+- Run the whole suite once, at the end, and only when shared code changed (`src/app.rs`, middleware, config, migrations, shared models, dependencies).
 
 ## Conventions
 
