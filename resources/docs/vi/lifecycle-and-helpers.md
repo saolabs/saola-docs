@@ -1,6 +1,6 @@
 ---
 title: Vòng đời & Helper
-description: Hook vòng đời script (onMounted, onUnmounted), các hàm helper trong template (trans, href, count, value) và quy tắc script.
+description: Hook vòng đời script (mounted, unmounted), các hàm helper trong template (trans, href, count, value) và quy tắc script.
 ---
 
 # Vòng đời & Helper
@@ -9,7 +9,7 @@ Saola cung cấp tập hook vòng đời gọn nhẹ cho `<script setup>` cùng 
 
 ## Hook vòng đời trong `<script setup>`
 
-Dùng `onMounted` và `onUnmounted` bên trong `<script setup lang="ts">` cho các tác vụ chỉ chạy sau khi màn hình đã gắn vào client:
+Khai báo hàm tên `mounted` và `unmounted` bên trong `<script setup lang="ts">` cho các tác vụ chỉ chạy sau khi màn hình đã gắn vào client:
 
 ```sao
 @state seconds: number = 0
@@ -17,13 +17,13 @@ Dùng `onMounted` và `onUnmounted` bên trong `<script setup lang="ts">` cho c�
 <script setup lang="ts">
 let timer: number | undefined
 
-onMounted(() => {
-    timer = setInterval(() => setSeconds(seconds + 1), 1000)
-})
+function mounted(): void {
+    timer = setInterval(() => setSeconds((now) => now + 1), 1000)
+}
 
-onUnmounted(() => {
+function unmounted(): void {
     if (timer !== undefined) clearInterval(timer)
-})
+}
 </script>
 
 <template>
@@ -37,7 +37,7 @@ onUnmounted(() => {
 
 | Helper | Nơi chạy | Chức năng |
 |---|---|---|
-| `trans(key)` | SSR, Web, Native | Tra chuỗi dịch từ `lang/<locale>/<context>.json` |
+| `trans(key)`, `text(key)` | SSR, Web, Native | Tra chuỗi dịch từ `lang/<locale>/<context>.json` |
 | `href(name, params?)` | SSR, Web, Native | Giải tên route thành URL hoặc đường dẫn tương đối |
 | `count(arr)` | SSR, Web, Native | Lấy độ dài mảng an toàn (`count(page.toc) > 0`) |
 | `value(event)` | Web, Native | Lấy giá trị chuỗi từ sự kiện `@input` hoặc `@change` |
@@ -64,4 +64,4 @@ onUnmounted(() => {
    <input type="email" value="{{ email }}" @input(setEmail(value(event)))>
    <input type="checkbox" :checked="agreed" @change(setAgreed(checked(event)))>
    ```
-3. Tuyệt đối không đọc giá trị qua `document.getElementById(...)` hay `new FormData(form)` — cả hai đều không tồn tại trên SwiftUI và Jetpack Compose. Hãy đọc trực tiếp từ `@state`.
+3. Tuyệt đối không đọc giá trị qua `document.getElementById(...)`: SwiftUI và Jetpack Compose không có DOM. Hãy đọc từ `@state`. Với form dài, `new FormData(event.currentTarget)` trong hàm xử lý `@submit` chạy được trên web, iOS, macOS và Android khi dùng `saola-compiler` từ 0.0.18 và `saola-native` từ 0.4.8.

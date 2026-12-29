@@ -2,18 +2,18 @@
 
 Introduction and documentation site for the Saola ecosystem (Laravel for Rust + Saola Kit + Saola Client), replacing saola.saolabs.org. The same `.sao` views ship as a packaged desktop/mobile app.
 
-Created with `laravel new saola-docs --rust` and `cargo run -- saola:install`.
+Created with `laravel new saola-docs --rust` and `saola install`.
 
 ## Run
 
-Needs Rust 1.99+, Node.js 22.12+ and `rust-saoc` (`cargo install saola-compiler`).
+Needs Rust 1.99+, Node.js 22.12+, `rust-saoc` (`cargo install saola-compiler`) and the `saola` command (`npm install -g @saolabs/builder`).
 
 ```sh
 cp -n .env.example .env
 npm install
 cargo run -- key:generate
 cargo run -- migrate
-npm run build          # cargo run -- saola:build web: SSR templates + client bundle
+npm run build          # saola build web: SSR templates + client bundle
 cargo run -- serve --host 127.0.0.1 --port 8030
 ```
 
@@ -42,7 +42,7 @@ Every page is server-rendered (Jinja compiled from `.sao`) and hydrated by the c
 npm run dist:app       # build/tauri/app
 npm run desktop        # Tauri dev
 npm run desktop:build  # installers in build/desktop
-cargo run -- saola:app:target main ios --context mobile --engine swiftui   # switch a target to native
+saola app:target main ios --context mobile --engine swiftui   # switch a target to native
 ```
 
 ## Layout

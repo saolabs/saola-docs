@@ -9,13 +9,13 @@ You do not need to install mobile SDKs or `saola-ui` for every project. Pick the
 
 | Goal | Extra system tools | `saola-ui` | Key setup commands |
 |---|---|---|---|
-| **1. Web only** (SSR + SPA + SEO) | Rust + Node.js | **Optional** (use plain HTML/CSS, Tailwind…) | `saola:add web` |
-| **2. Web + Tauri / Electron** (Desktop & WebView Mobile) | Rust + Node.js + Tauri OS deps *(or Node only for Electron)* | **Optional** (reuses your web UI) | `saola:add web native` *(or `electron`)* |
-| **3. Web + True Native** (SwiftUI & Jetpack Compose) | Rust + Node.js + Xcode (Apple) + JDK 21 & Android SDK/NDK | **Recommended/Needed** (`saola-ui` maps to SwiftUI/Compose) | `cargo add saola-ui`, `--preset native`, `saola:add web native ios android`, `saola:platform:init` |
+| **1. Web only** (SSR + SPA + SEO) | Rust + Node.js | **Optional** (use plain HTML/CSS, Tailwind…) | `saola add web` |
+| **2. Web + Tauri / Electron** (Desktop & WebView Mobile) | Rust + Node.js + Tauri OS deps *(or Node only for Electron)* | **Optional** (reuses your web UI) | `saola add web native` *(or `electron`)* |
+| **3. Web + True Native** (SwiftUI & Jetpack Compose) | Rust + Node.js + Xcode (Apple) + JDK 21 & Android SDK/NDK | **Recommended/Needed** (`saola-ui` maps to SwiftUI/Compose) | `cargo add saola-ui`, `--preset native`, `saola add web native ios android`, `saola platform:init` |
 
 ## Environment setup by OS
 
-Before creating a project, install **Rust 1.99+** (edition 2024), **Node.js 22.12+**, **Laravel CLI** (`laravel`), and **Saola Compiler** (`rust-saoc`).
+Before creating a project, install **Rust 1.99+** (edition 2024), **Node.js 22.12+**, **Laravel CLI** (`laravel`), **Saola Compiler** (`rust-saoc`), and the **`saola` command** (npm package `@saolabs/builder`).
 
 ### macOS
 
@@ -35,6 +35,9 @@ curl -fsSL https://laravel.com/install.sh | sh
 
 # 5. Saola Compiler (provides rust-saoc)
 cargo install saola-compiler
+
+# 6. The saola command
+npm install -g @saolabs/builder
 ```
 
 - **For Apple Native (iOS & macOS)**: also install **Xcode** from the Mac App Store.
@@ -56,10 +59,11 @@ winget install OpenJS.NodeJS.LTS
 powershell -ExecutionPolicy Bypass -c "irm https://laravel.com/install.ps1 | iex"
 ```
 
-Open a new terminal window so `PATH` reloads, then install `saola-compiler`:
+Open a new terminal window so `PATH` reloads, then install the compiler and the `saola` command:
 
 ```powershell
 cargo install saola-compiler
+npm install -g @saolabs/builder
 ```
 
 - **For Tauri Desktop**: Windows 10/11 includes **WebView2** (or install via `winget install Microsoft.EdgeWebView2Runtime`).
@@ -85,6 +89,9 @@ curl -fsSL https://laravel.com/install.sh | sh
 
 # 5. Saola Compiler
 cargo install saola-compiler
+
+# 6. The saola command
+npm install -g @saolabs/builder
 ```
 
 - **For Tauri Desktop on Linux**: also install WebKitGTK & GTK dependencies:
@@ -95,14 +102,17 @@ cargo install saola-compiler
 
 ### Verify your setup & install the VS Code Extension
 
-Open a new terminal and verify all 4 commands work:
+Open a new terminal and verify all 5 commands work:
 
 ```bash
 rustc --version      # >= 1.99.0
 node --version       # >= v22.12.0
 laravel --version    # Laravel CLI
 rust-saoc --version  # saola-compiler
+saola --version      # @saolabs/builder and the compiler in use
 ```
+
+> The global `saola` runs the version each project pins in `package.json`. If you prefer not to install it globally, write `cargo run -- saola:install` instead of `saola install`, and so on: see the [CLI Reference](cli-reference). Do not use `npx saola`: the npm package named `saola` is not part of this project.
 
 Install the official **[Saola for VS Code](https://marketplace.visualstudio.com/items?itemName=saolabs.saola-language-support)** extension:
 
@@ -133,12 +143,12 @@ Register `SaolaServiceProvider` in `src/app.rs` right after `Application::config
 ### 2. Scaffold the Saola skeleton
 
 ```bash
-cargo run -- saola:install
+saola install
 ```
 
-This creates `src/saola.rs`, default contexts, starter `.sao` views, and `resources/views/_system/app.html`.
+This creates `src/saola.rs`, default contexts, starter `.sao` views, and `resources/views/_system/app.html`. It also writes the browser entry `resources/js/web.ts` and `vite.saola.ts`, adds both to the skeleton's `vite.config.ts`, and installs `SameOrigin`, which refuses writes sent by other websites. Files you already have are kept.
 
-- If you use Claude Code, Codex, or Cursor, run `cargo run -- saola:agents`: see [Working with AI coding agents](ai-agents).
+- If you use Claude Code, Codex, or Cursor, run `saola agents`: see [Working with AI coding agents](ai-agents).
 - If your app uses database sessions or migrations, configure `DATABASE_URL` in `.env` and run:
   ```bash
   cargo run -- migrate
@@ -150,35 +160,41 @@ Now pick **one of the 3 paths** below based on your target.
 
 ## Path 1: Web only (SSR + SPA + SEO)
 
-Best when you only need a website with **MiniJinja SSR**, **SPA hydration**, **SEO**, or a static SPA dist. You **do not** need `saola-ui`, Tauri, Xcode, Android SDK, or `saola:platform:init`.
+Best when you only need a website with **MiniJinja SSR**, **SPA hydration**, **SEO**, or a static SPA dist. You **do not** need `saola-ui`, Tauri, Xcode, Android SDK, or `saola platform:init`.
 
 ### Step 1: Install Web frontend tooling
 
 ```bash
-cargo run -- saola:add web
+saola add web
 ```
 
-This installs `package.json` (`type: module`), `saola-compiler`, `@saolabs/client`, `@saolabs/builder`, and `vite`. Write `.sao` views with standard HTML/CSS or Tailwind CSS as you prefer.
+This installs `saola-compiler`, `@saolabs/client`, `@saolabs/builder`, and Vite when missing, adds the npm scripts `build:sao` and `dev:sao`, and lists the server-rendered views under `serverViews` in `sao.config.json` (created with the `default` preset if you have none). Write `.sao` views with standard HTML/CSS or Tailwind CSS as you prefer.
 
-### Step 2: Build and serve locally
+### Step 2: Develop, then build
 
 ```bash
-cargo run -- saola:build web
+npm run dev
+```
+
+This runs the server, the queue, the `.sao` compiler and Vite together. Saving a `.sao` file compiles it and reloads the page. To run the production build instead:
+
+```bash
+saola build web
 cargo run -- serve --host 127.0.0.1 --port 8000
 ```
 
-Open `http://127.0.0.1:8000` to see your `.sao` pages server-rendered on the first byte and hydrated into a smooth SPA.
+Open the address the server prints (`http://127.0.0.1:8000`) to see your `.sao` pages server-rendered on the first byte and hydrated into a smooth SPA.
 
 ---
 
 ## Path 2: Web + Desktop / Mobile via Tauri (or Electron)
 
-Best when you want to package your Web UI (HTML/CSS/Tailwind or `saola-ui`) as a Desktop app (`Windows / macOS / Linux`) or WebView mobile app via `sao-dist`. `saola-ui` is **still optional**.
+Best when you want to package your Web UI (HTML/CSS/Tailwind or `saola-ui`) as a Desktop app (`Windows / macOS / Linux`) or WebView mobile app via `saola dist`. `saola-ui` is **still optional**.
 
 ### Step 1: Initialize `sao.config.json` (`default` or `unified` preset)
 
 ```bash
-cargo run -- saola:config:init \
+saola config:init \
   --preset default \
   --name "My App" \
   --id com.example.myapp \
@@ -191,25 +207,25 @@ cargo run -- saola:config:init \
 
 - **Using Tauri (default)**:
   ```bash
-  cargo run -- saola:add web native
+  saola add web native
   # Also add Tauri iOS/Android mobile targets if needed:
-  # cargo run -- saola:add web native ios android
+  # saola add web native ios android
   ```
-  This installs `@tauri-apps/cli`, initializes `platforms/tauri/src-tauri`, and wires `saola-tauri` for OS Keychain/Keystore Bearer token storage.
+  This installs `@tauri-apps/cli`, initializes `platforms/tauri/src-tauri`, and sets up `saola-tauri`: tokens in the OS Keychain/Keystore, links and Google sign-in in the person's own browser.
 - **Or using Electron** (requires only Node.js):
   ```bash
-  cargo run -- saola:app:target main desktop --engine electron
-  cargo run -- saola:add web electron
+  saola app:target main desktop --engine electron
+  saola add web electron
   ```
 
 ### Step 3: Build Web and Desktop
 
 ```bash
-cargo run -- saola:build web
-cargo run -- saola:build desktop
+saola build web
+saola build desktop
 ```
 
-See [Desktop](desktop) for running `tauri dev` and building release installers.
+Before a release, put your server's address in `.env.production`: see [Build & Release](build-release). See [Desktop](desktop) for running `tauri dev` and building release installers.
 
 ---
 
@@ -228,7 +244,7 @@ cargo add saola-ui
 ### Step 2: Initialize `sao.config.json` with `--preset native`
 
 ```bash
-cargo run -- saola:config:init \
+saola config:init \
   --preset native \
   --name "My App" \
   --id com.example.myapp \
@@ -238,29 +254,29 @@ cargo run -- saola:config:init \
 Inspect the resolved target matrix:
 
 ```bash
-cargo run -- saola:config:show
+saola config:show
 ```
 
 ### Step 3: Install dependencies & scaffold native platforms
 
 ```bash
-cargo run -- saola:add web native ios android
-cargo run -- saola:platform:init
+saola add web native ios android
+saola platform:init
 ```
 
 ### Step 4: Build and run
 
 ```bash
-cargo run -- saola:build web
+saola build web
 cargo run -- serve --host 127.0.0.1 --port 8000
 ```
 
 And build native targets:
 
 ```bash
-cargo run -- saola:build main:ios
-cargo run -- saola:build main:android
-cargo run -- saola:build main:macos
+saola build main:ios
+saola build main:android
+saola build main:macos
 ```
 
 ---
@@ -273,4 +289,4 @@ If you started with **Path 1** or **Path 2** and later want the 77 built-in adap
 cargo add saola-ui
 ```
 
-Then import them with `@use saolaui::{ Theme, Scaffold, Button }` in `.sao`; `saola:build` will automatically discover and bundle `saola-ui` CSS.
+Then import them with `@use saolaui::{ Theme, Scaffold, Button }` in `.sao`; `saola build` will automatically discover and bundle `saola-ui` CSS.

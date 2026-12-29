@@ -30,19 +30,19 @@ Saola cho phép đóng gói bất kỳ context `.sao` nào thành ứng dụng d
 Đổi sang Electron bất cứ lúc nào:
 
 ```bash
-cargo run -- saola:app:target main desktop --engine electron
+saola app:target main desktop --engine electron
 ```
 
 ## 2. Cài đặt shell & Keychain OS
 
 - **Dùng Tauri (mặc định)**:
   ```bash
-  cargo run -- saola:add web native
+  saola add web native
   ```
-  Lệnh tự cài `@tauri-apps/cli`, chạy `tauri init` vào `platforms/tauri/src-tauri`, thêm crate `saola-tauri` và đăng ký `saola_tauri::{secure_get, secure_set, secure_delete}` trong `platforms/tauri/src-tauri/src/lib.rs` để lưu Bearer token vào Keychain / Credential Manager của OS.
+  Lệnh tự cài `@tauri-apps/cli`, chạy `tauri init` vào `platforms/tauri/src-tauri`, thêm crate `saola-tauri` và ghi phần thiết lập vào `platforms/tauri/src-tauri/src/lib.rs`: token nằm trong Keychain / Credential Manager của OS, liên kết ngoài và đăng nhập mở bằng trình duyệt của người dùng.
 - **Dùng Electron**:
   ```bash
-  cargo run -- saola:add web electron
+  saola add web electron
   ```
   Tạo `platforms/electron/` kèm `main.mjs`, `package.json` và `@saolabs/electron`.
 
@@ -61,15 +61,48 @@ App desktop chạy từ origin riêng nên server API cần cho phép các origi
 ### Chế độ phát triển (`tauri dev`)
 
 ```bash
-cargo run -q -- saola:export-dist
-npx sao-dist --app main:desktop --mode app
+saola build main:desktop --codegen-only   # gói tĩnh trong build/tauri/<context>
 cd platforms/tauri && npx tauri dev
 ```
+
+Sửa view xong thì chạy lại lệnh đầu.
 
 ### Build bộ cài phát hành (`.dmg`, `.msi`, `.AppImage`)
 
 ```bash
-SAOLA_DIST_API_URL=https://api.example.com cargo run -- saola:build desktop --release
+saola build desktop --release
 ```
 
-`sao-dist` tự động chuyển router sang chế độ hash/file tĩnh, gắn `apiUrl` từ `SAOLA_DIST_API_URL` vào `App.Http`, và chuyển `App.Auth` sang Bearer token.
+App gọi địa chỉ trong `SAOLA_DIST_API_URL`, đặt ở `.env.production`. Nếu địa chỉ đó là `localhost`, lệnh build sẽ dừng. Gói dùng router hash và `App.Auth` dùng Bearer token.
+
+## 5. Mở liên kết và đăng nhập Google bằng trình duyệt
+
+Trong app Tauri có `saola-tauri` 0.2, liên kết tới website khác mở bằng trình duyệt của người dùng, `App.Native.openUrl(url)` cũng vậy. `href()` tới trang của context khác cho địa chỉ đầy đủ trên website nên cũng mở ở đó.
+
+Google không cho đăng nhập trong WebView, nên `App.Auth.oauth` cũng dùng trình duyệt. Trình duyệt quay lại app qua một URL scheme, do `saola add native` đăng ký trong `tauri.conf.json`:
+
+```json
+{ "plugins": { "deep-link": { "desktop": { "schemes": ["myapp"] } } } }
+```
+
+Phần view và phần server nằm ở trang [Xác thực](auth). Scheme chỉ tới được app đã cài, không tới được `tauri dev`.
+
+App tạo từ trước cần chạy `cargo add saola-tauri@0.2` trong `platforms/tauri/src-tauri`, thêm mục `plugins` ở trên, và mở đầu `src/lib.rs` như sau:
+
+```rust
+saola_tauri::browser(tauri::Builder::default())
+    .invoke_handler(tauri::generate_handler![
+        saola_tauri::secure_get,
+        saola_tauri::secure_set,
+        saola_tauri::secure_delete,
+        saola_tauri::open_url,
+        saola_tauri::sign_in,
+    ])
+```
+
+Phần này đã chạy thật trên macOS. Mã cho Windows và Linux chưa được thử trên máy thật.
+
+### Gói cài trên Linux
+
+- Tên app có dấu làm hỏng gói `.deb`. Đặt `productName` không dấu trong `platforms/tauri/src-tauri/tauri.linux.conf.json`.
+- AppImage không đăng ký URL scheme, nên sau khi đăng nhập trình duyệt không quay lại app được.

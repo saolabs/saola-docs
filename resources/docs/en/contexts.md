@@ -57,7 +57,7 @@ Every context lives under `resources/saola/{context}/` using one of three presen
    ```text
    resources/saola/{context}/
    ├── app/                  # TypeScript helpers, stores, services
-   ├── assets/css/app.css    # Auto-discovered by sao-dist & rust-saoc
+   ├── assets/css/app.css    # Auto-discovered by saola dist & rust-saoc
    └── views/
        ├── components/
        ├── layouts/
@@ -77,7 +77,7 @@ Every context lives under `resources/saola/{context}/` using one of three presen
 
 3. **`admin-theme` (Runtime admin-managed themes)**: switches active themes at runtime via `theme.manifest.json`, with `@saolabs/client` externalized from theme bundles.
 
-> Keep all stylesheets inside `assets/css/` — never place loose `.css` files at the root of `resources/saola/{context}/` or `themes/{theme}/`, so `sao-dist` and `rust-saoc native-build` discover them automatically.
+> Keep all stylesheets inside `assets/css/` — never place loose `.css` files at the root of `resources/saola/{context}/` or `themes/{theme}/`, so `saola dist` and `rust-saoc native-build` discover them automatically.
 
 ## Context inheritance (`--extends`)
 
@@ -89,7 +89,7 @@ A context can extend another context (`mobile --extends app`): views, components
 
 ```sh
 # Generate sao.config.json from a preset
-cargo run -- saola:config:init \
+saola config:init \
   --preset native \
   --name "My App" \
   --id com.example.myapp \
@@ -109,19 +109,19 @@ cargo run -- saola:config:init \
 
 ```sh
 # Add a new context with scaffolded folders
-cargo run -- saola:context:add admin --mode standalone --mkdir
+saola context:add admin --mode standalone --mkdir
 
 # Add an extra deliverable app product
-cargo run -- saola:app:add admin --title "My Admin" --id com.example.admin --context admin --guard admin
+saola app:add admin --title "My Admin" --id com.example.admin --context admin --guard admin
 
 # Override a specific platform engine
-cargo run -- saola:app:target main ios --context web --engine swiftui
+saola app:target main ios --context web --engine swiftui
 
 # Inspect resolved context/engine/auth table
-cargo run -- saola:config:show
+saola config:show
 ```
 
 ### Locked inheritance & defaults
 
 - **Target fallback**: `macos`/`windows`/`linux` → `desktop` → `app.context` → (`app` or `web`); `ios`/`android` → `mobile` → `app.context` → (`app` or `web`).
-- **Auth mode**: `web (ssr)` defaults to `cookie` (HttpOnly session + CSRF); `desktop`, `mobile`, `ios`, `android`, `macos`, `windows`, `linux`, and `web (spa)` default to `bearer`.
+- **Auth mode**: `web (ssr)` defaults to `cookie` (HttpOnly session); `desktop`, `mobile`, `ios`, `android`, `macos`, `windows`, `linux`, and `web (spa)` default to `bearer`.

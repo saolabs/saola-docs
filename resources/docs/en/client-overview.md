@@ -5,7 +5,7 @@ description: Architecture, ESM entry points, bootstrap lifecycle, standalone mou
 
 # Web Client (`@saolabs/client`)
 
-`@saolabs/client` is Saola's lightweight TypeScript browser runtime. On server-rendered pages it claims existing HTML and attaches reactivity without rebuilding the DOM; afterwards it takes over navigation as an instant SPA, or boots standalone inside packaged `sao-dist` / Tauri / Electron shells.
+`@saolabs/client` is Saola's lightweight TypeScript browser runtime. On server-rendered pages it claims existing HTML and attaches reactivity without rebuilding the DOM; afterwards it takes over navigation as an instant SPA, or boots standalone inside packaged `saola dist` / Tauri / Electron shells.
 
 ## Package entry points (ESM)
 
@@ -13,7 +13,7 @@ description: Architecture, ESM entry points, bootstrap lifecycle, standalone mou
 
 | Import path | Exports |
 |---|---|
-| `@saolabs/client` | Core app bootstrap, `ViewManager`, `ViewController`, `Router`, `HttpService`, `BearerAuthClient`, `Store`, `Storage`, `I18n`, `Event`, `Logger` |
+| `@saolabs/client` | Core app bootstrap, `ViewManager`, `ViewController`, `Router`, `HttpService`, `BearerAuthClient`, `StoreService`, `StorageService`, `EventService`, `LoggerService` |
 | `@saolabs/client/plugins` | `createPlugin`, `pluginManager` for modular runtime extensions |
 | `@saolabs/client/testing` | `mount`, `mountView`, `nextFrame`, `Harness` for DOM/jsdom component testing |
 
@@ -21,12 +21,12 @@ description: Architecture, ESM entry points, bootstrap lifecycle, standalone mou
 
 ## Bootstrap & runtime lifecycle
 
-When the page loads `web.js`, the boot sequence runs:
+The entry `resources/js/web.ts` registers the compiled views and calls `App.start()`. The boot sequence then runs:
 
 1. **Read `APP_CONFIGS` / runtime metadata**:
    - Picks up context mode (`ssr` vs packaged `dist`), `routes`, `auth` mode (`cookie` or `bearer` + `apiUrl`), `i18n` catalogs (`scope`, `revision`, `messages`), and SSR hydration payload (`data-ref="saola-ssr"`).
 2. **Initialize services on `App`**:
-   - Registers `App.Router` (History API on web, Hash mode when configured for static dist), `App.Http`, `App.Auth`, `App.I18n`, `App.Store`, `App.Storage`, `App.Event`, and `App.Logger`.
+   - Registers `App.Router` (History API on web, Hash mode when configured for static dist), `App.Http`, `App.Auth`, `App.Helper` (translations), `App.Store`, `App.Storage`, `App.Event`, and `App.Native`.
    - When `auth.mode === 'bearer'`, restores tokens from `KeychainTokenStorage` (Tauri/Electron) or memory before first render.
    - When `auth.mode === 'cookie'`, activates `AuthTabSync` across tabs via `BroadcastChannel` + focus/visibility checks.
 3. **Mount or hydrate entry view**:
@@ -52,7 +52,7 @@ When loading external runtime themes (`admin-theme` / `theme` bundles), configur
 
 Forms and views can register composable guards without overwriting host `beforeEach` handlers:
 
-```ts
+```sao
 <script setup lang="ts">
 let removeGuard: (() => void) | null = null
 

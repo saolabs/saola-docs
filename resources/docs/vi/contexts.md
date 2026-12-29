@@ -57,7 +57,7 @@ Mỗi context nằm dưới `resources/saola/{context}/` theo một trong ba ch�
    ```text
    resources/saola/{context}/
    ├── app/                  # Helper, store, service TypeScript
-   ├── assets/css/app.css    # Tự động quét bởi sao-dist & rust-saoc
+   ├── assets/css/app.css    # Tự động quét bởi saola dist & rust-saoc
    └── views/
        ├── components/
        ├── layouts/
@@ -77,7 +77,7 @@ Mỗi context nằm dưới `resources/saola/{context}/` theo một trong ba ch�
 
 3. **`admin-theme` (Theme do quản trị viên đổi lúc chạy)**: nạp theo `theme.manifest.json` và externalize `@saolabs/client` khỏi gói theme để chia sẻ cùng một runtime.
 
-> Luôn đặt CSS bên trong `assets/css/`, không đặt tệp `.css` rời ngay ngoài `resources/saola/{context}/` hay `themes/{theme}/` để `sao-dist` và `rust-saoc native-build` tự động phát hiện.
+> Luôn đặt CSS bên trong `assets/css/`, không đặt tệp `.css` rời ngay ngoài `resources/saola/{context}/` hay `themes/{theme}/` để `saola dist` và `rust-saoc native-build` tự động phát hiện.
 
 ## Kế thừa context (`--extends`)
 
@@ -89,7 +89,7 @@ Một context có thể kế thừa context khác (`mobile --extends app`): mọ
 
 ```sh
 # Khởi tạo sao.config.json theo preset
-cargo run -- saola:config:init \
+saola config:init \
   --preset native \
   --name "My App" \
   --id com.example.myapp \
@@ -109,19 +109,19 @@ cargo run -- saola:config:init \
 
 ```sh
 # Thêm context mới kèm khung thư mục chuẩn
-cargo run -- saola:context:add admin --mode standalone --mkdir
+saola context:add admin --mode standalone --mkdir
 
 # Thêm một sản phẩm app mới (ví dụ app quản trị)
-cargo run -- saola:app:add admin --title "My Admin" --id com.example.admin --context admin --guard admin
+saola app:add admin --title "My Admin" --id com.example.admin --context admin --guard admin
 
 # Đổi engine riêng cho một target
-cargo run -- saola:app:target main ios --context web --engine swiftui
+saola app:target main ios --context web --engine swiftui
 
 # Xem bảng tổng hợp đích build đã phân giải
-cargo run -- saola:config:show
+saola config:show
 ```
 
 ### Quy tắc kế thừa & mặc định khóa cứng
 
 - **Tìm context**: `macos`/`windows`/`linux` → `desktop` → `app.context` → (`app` hoặc `web`); `ios`/`android` → `mobile` → `app.context` → (`app` hoặc `web`).
-- **Chế độ xác thực**: `web (ssr)` mặc định dùng `cookie` (session HttpOnly + CSRF); mọi đích đóng gói và native (`desktop`, `mobile`, `ios`, `android`, `macos`, `windows`, `linux`, `web (spa)`) mặc định dùng `bearer`.
+- **Chế độ xác thực**: `web (ssr)` mặc định dùng `cookie` (session HttpOnly); mọi đích đóng gói và native (`desktop`, `mobile`, `ios`, `android`, `macos`, `windows`, `linux`, `web (spa)`) mặc định dùng `bearer`.

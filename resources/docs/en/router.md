@@ -5,7 +5,7 @@ description: Named routes, href() resolution, History vs Hash modes, navigation 
 
 # Router & Navigation
 
-Saola's router acts identically across Web History API, packaged Hash mode (`sao-dist` / Tauri), and native SwiftUI / Jetpack Compose navigation stacks (`SaolaRouter`). See [URL & Route Rules](url-and-routes) for why internal URLs must never be hardcoded in `.sao` views.
+Saola's router acts identically across Web History API, packaged Hash mode (`saola dist` / Tauri), and native SwiftUI / Jetpack Compose navigation stacks (`SaolaRouter`). See [URL & Route Rules](url-and-routes) for why internal URLs must never be hardcoded in `.sao` views.
 
 ## Named routes & parameters in templates
 
@@ -28,7 +28,7 @@ Route patterns follow standard `{param}` and optional `{param?}` syntax:
 
 ## Programmatic navigation (`App.Router`)
 
-Inside `<script setup>` and shared TypeScript services, navigate using `App.Router`:
+Inside `<script setup>` and shared TypeScript services, navigate using `App.Router` ([shorter names](url-and-routes) are coming):
 
 ```ts
 function openUser(id: number): void {
@@ -36,7 +36,7 @@ function openUser(id: number): void {
 }
 
 function replaceTab(tab: string): void {
-    App.Router.replace('web.users.show', { id: userId, tab })
+    App.Router.replace(App.Router.href('web.users.show', { id: userId, tab }))
 }
 
 function shareUrl(slug: string): string {
@@ -47,11 +47,28 @@ function shareUrl(slug: string): string {
 | Method | Web (SSR / SPA) | Dist (`hash`) | Native (SwiftUI / Compose) |
 |---|---|---|---|
 | `App.Router.href(name, params)` | Relative path or cross-context origin | Hash-safe or full origin (`apiUrl`) | Matched route path or full URL |
-| `App.Router.go(target, params)` | `history.pushState` + fetch JSON envelope | Hash transition + fetch JSON | `NavigationStack` / backstack push |
-| `App.Router.replace(target, params)` | `history.replaceState` | Replaces hash entry | Replaces top screen in stack |
+| `App.Router.go(name, params)` | `history.pushState` + fetch JSON envelope | Hash transition + fetch JSON | `NavigationStack` / backstack push |
+| `App.Router.navigate(target)` | Same as `go`, for a path or a route name without parameters | Same | Same |
+| `App.Router.replace(target)` | `history.replaceState` | Replaces hash entry | Replaces top screen in stack |
 | `App.Router.back()` | `history.back()` | Pops hash history | Pops screen from native stack |
+| `App.Router.current()` | `{ name, path, params, query }` of the open screen, or `null` | Same | Same |
 
-> Both `go()` and `replace()` accept either a route name (`'web.todos'`) or a matched path (`/users/42?tab=posts#bio`).
+> `navigate()` and `replace()` accept a route name (`'web.todos'`) or a path (`/users/42?tab=posts#bio`). To pass parameters, give them the result of `href()`.
+
+In a packaged app, `go()` to a page of another context leaves the app: `href()` returns the full address on your website, which opens in the person's browser.
+
+> Up to `@saolabs/client` 1.21.0, the types do not list `current()`, `back()` and `addNavigationGuard()`, so `saola check` reports them. On those versions, declare them once in a `.d.ts` file of your project:
+>
+> ```ts
+> export {}
+> declare module '@saolabs/client' {
+>     interface RouterInterface {
+>         current(): { name: string; path: string; params: Record<string, any>; query: Record<string, any> } | null
+>         back(): void
+>         addNavigationGuard(guard: (to: any, from: any) => boolean): () => void
+>     }
+> }
+> ```
 
 ## Navigation guards (`beforeEach` & `addNavigationGuard`)
 
@@ -84,4 +101,4 @@ Add `data-nav="false"` on links that should bypass SPA interception (full browse
 <a data-nav="false" href="https://github.com/saolabs" rel="noopener">GitHub</a>
 ```
 
-On native SwiftUI/Compose apps, external `https://` links and out-of-context internal links automatically open in the OS browser via `SaolaNative.openUrl`.
+On native SwiftUI/Compose apps, and in Tauri apps with `saola-tauri` 0.2, external `https://` links and out-of-context internal links open in the person's browser.

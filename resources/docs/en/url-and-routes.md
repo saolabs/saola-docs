@@ -31,6 +31,18 @@ URL prefixes, localized slugs, domains, and packaged API origins are **routing c
    App.Router.href('api.todos.update', { id: todo.id })
    ```
 
+### Shorter names in scripts
+
+From `saola-compiler` 0.0.22, `@saolabs/client` 1.21.0, `@saolabs/builder` 1.19.0 and `saola-native` 0.4.14, a view script calls `href`, `go`, `text` and `trans` directly:
+
+```ts
+function open(id: string): void {
+    go('web.todos.show', { id })
+}
+```
+
+There is nothing to import in a `.sao` file; a `.ts` module writes `import { href, go } from '@saolabs/client'`. On older releases, write `App.Router.href(...)` and `App.Router.go(...)`, which keep working.
+
 ### Intentional exceptions (`sao-allow-url`)
 
 If a template intentionally requires a fixed hardcoded path, append `sao-allow-url` on that exact line and document the reason in code review:
@@ -47,7 +59,9 @@ If a template intentionally requires a fixed hardcoded path, append `sao-allow-u
 | Web SSR / dev, other context or subdomain | Full domain URL configured on the target `ContextSpec` |
 | Packaged `dist` / native, same context | Relative path (handled by history/hash or `SaolaRouter`) |
 | Packaged `dist` / native, `api` or other context | Full origin URL (`productionUrl` / `apiUrl` + path) |
-| Any target with `{ absolute: true }` | Full URL with origin |
+| Any target with `href(name, params, { absolute: true })` | Full URL with origin |
+
+In a packaged app, a link to another context opens the full address on your website in the person's browser, because the app contains only its own context.
 
 ## 3. Configuring origins without editing views
 
@@ -72,4 +86,4 @@ Configure `productionUrl` and `apiUrl` in `sao.config.json` or environment varia
 ## 4. Automated lint & enforcement
 
 - **Route table guard (`saola-kit`)**: throws `ContextError::UnnamedRoutes` at route-index build time if a non-`api` route lacks a name.
-- **View URL linter (`sao-dist`)**: runs `builder/src/url-lint.js` across every `.sao` file before bundling. Any literal `href="/..."`, `action="/..."`, `navigate('/...')`, or `location.href = '/...'` fails the build with the exact file and line number.
+- **View URL linter (`saola dist`)**: checks every `.sao` file before bundling. Any literal `href="/..."`, `action="/..."`, `navigate('/...')`, or `location.href = '/...'` fails the build with the exact file and line number.

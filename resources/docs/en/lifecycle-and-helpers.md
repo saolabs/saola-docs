@@ -1,6 +1,6 @@
 ---
 title: Lifecycle & Helpers
-description: View lifecycle hooks (onMounted, onUnmounted), template helper functions (trans, href, count, value) and script rules.
+description: View lifecycle hooks (mounted, unmounted), template helper functions (trans, href, count, value) and script rules.
 ---
 
 # Lifecycle & Helpers
@@ -9,7 +9,7 @@ Saola provides a small, cross-platform set of lifecycle hooks for `<script setup
 
 ## Script lifecycle hooks
 
-Use `onMounted` and `onUnmounted` inside `<script setup lang="ts">` for side effects that should run only after a screen mounts on a client target:
+Declare functions named `mounted` and `unmounted` inside `<script setup lang="ts">` for side effects that should run only after a screen mounts on a client target:
 
 ```sao
 @state seconds: number = 0
@@ -17,13 +17,13 @@ Use `onMounted` and `onUnmounted` inside `<script setup lang="ts">` for side eff
 <script setup lang="ts">
 let timer: number | undefined
 
-onMounted(() => {
-    timer = setInterval(() => setSeconds(seconds + 1), 1000)
-})
+function mounted(): void {
+    timer = setInterval(() => setSeconds((now) => now + 1), 1000)
+}
 
-onUnmounted(() => {
+function unmounted(): void {
     if (timer !== undefined) clearInterval(timer)
-})
+}
 </script>
 
 <template>
@@ -37,7 +37,7 @@ onUnmounted(() => {
 
 | Helper | Where it works | Purpose |
 |---|---|---|
-| `trans(key)` | SSR, Web, Native | Look up a localized string from `lang/<locale>/<context>.json` |
+| `trans(key)`, `text(key)` | SSR, Web, Native | Look up a localized string from `lang/<locale>/<context>.json` |
 | `href(name, params?)` | SSR, Web, Native | Resolve a named route to a URL or relative path |
 | `count(arr)` | SSR, Web, Native | Return the length of an array safely (`count(page.toc) > 0`) |
 | `value(event)` | Web, Native | Extract the string value from `@input` or `@change` events |
@@ -64,4 +64,4 @@ onUnmounted(() => {
    <input type="email" value="{{ email }}" @input(setEmail(value(event)))>
    <input type="checkbox" :checked="agreed" @change(setAgreed(checked(event)))>
    ```
-3. Never read DOM elements via `document.getElementById(...)` or `new FormData(form)` — both fail on SwiftUI and Jetpack Compose. Always read from `@state`.
+3. Never read DOM elements via `document.getElementById(...)`: there is no DOM on SwiftUI and Jetpack Compose. Read from `@state`. For a long form, `new FormData(event.currentTarget)` inside an `@submit` handler works on the web, iOS, macOS and Android with `saola-compiler` 0.0.18 and `saola-native` 0.4.8 or newer.

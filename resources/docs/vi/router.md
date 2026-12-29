@@ -5,7 +5,7 @@ description: Route có tên, phân giải href(), chế độ History vs Hash, n
 
 # Router & Điều hướng
 
-Router của Saola vận hành thống nhất từ History API trên Web, chế độ Hash trong gói tĩnh (`sao-dist` / Tauri) đến stack màn hình của SwiftUI và Jetpack Compose (`SaolaRouter`). Xem thêm [Luật URL, tên route & origin](url-and-routes) để nắm quy tắc không viết cứng URL trong view `.sao`.
+Router của Saola vận hành thống nhất từ History API trên Web, chế độ Hash trong gói tĩnh (`saola dist` / Tauri) đến stack màn hình của SwiftUI và Jetpack Compose (`SaolaRouter`). Xem thêm [Luật URL, tên route & origin](url-and-routes) để nắm quy tắc không viết cứng URL trong view `.sao`.
 
 ## Route có tên & tham số trong template
 
@@ -28,7 +28,7 @@ Pattern hỗ trợ chuẩn `{param}` bắt buộc và `{param?}` tùy chọn:
 
 ## Điều hướng bằng mã (`App.Router`)
 
-Bên trong `<script setup>` hoặc module TypeScript dùng chung, gọi qua `App.Router`:
+Bên trong `<script setup>` hoặc module TypeScript dùng chung, gọi qua `App.Router` (sắp có [tên ngắn hơn](url-and-routes)):
 
 ```ts
 function openUser(id: number): void {
@@ -36,7 +36,7 @@ function openUser(id: number): void {
 }
 
 function replaceTab(tab: string): void {
-    App.Router.replace('web.users.show', { id: userId, tab })
+    App.Router.replace(App.Router.href('web.users.show', { id: userId, tab }))
 }
 
 function shareUrl(slug: string): string {
@@ -47,11 +47,28 @@ function shareUrl(slug: string): string {
 | Phương thức | Web (SSR / SPA) | Bản Dist (`hash`) | Native (SwiftUI / Compose) |
 |---|---|---|---|
 | `App.Router.href(name, params)` | Path tương đối hoặc origin khác context | Hash an toàn hoặc full origin (`apiUrl`) | Path khớp route hoặc full URL |
-| `App.Router.go(target, params)` | `history.pushState` + tải JSON envelope | Đổi hash + tải JSON | Đẩy màn hình vào stack native |
-| `App.Router.replace(target, params)` | `history.replaceState` | Thay thế entry hash | Thay màn hình trên đỉnh stack |
+| `App.Router.go(name, params)` | `history.pushState` + tải JSON envelope | Đổi hash + tải JSON | Đẩy màn hình vào stack native |
+| `App.Router.navigate(target)` | Như `go`, nhận đường dẫn hoặc tên route không tham số | Như bên | Như bên |
+| `App.Router.replace(target)` | `history.replaceState` | Thay thế entry hash | Thay màn hình trên đỉnh stack |
 | `App.Router.back()` | `history.back()` | Lùi hash history | Pop màn hình khỏi stack native |
+| `App.Router.current()` | `{ name, path, params, query }` của màn đang mở, hoặc `null` | Như bên | Như bên |
 
-> Cả `go()` và `replace()` đều nhận linh hoạt **tên route** (`'web.todos'`) hoặc **đường dẫn** (`/users/42?tab=posts#bio`).
+> `navigate()` và `replace()` nhận **tên route** (`'web.todos'`) hoặc **đường dẫn** (`/users/42?tab=posts#bio`). Cần truyền tham số thì đưa cho chúng kết quả của `href()`.
+
+Trong app đóng gói, `go()` tới trang của context khác sẽ rời khỏi app: `href()` trả về địa chỉ đầy đủ trên website và địa chỉ đó mở bằng trình duyệt của người dùng.
+
+> Tới `@saolabs/client` 1.21.0, phần kiểu chưa khai `current()`, `back()` và `addNavigationGuard()`, nên `saola check` sẽ báo lỗi. Với các bản đó, khai chúng một lần trong một tệp `.d.ts` của dự án:
+>
+> ```ts
+> export {}
+> declare module '@saolabs/client' {
+>     interface RouterInterface {
+>         current(): { name: string; path: string; params: Record<string, any>; query: Record<string, any> } | null
+>         back(): void
+>         addNavigationGuard(guard: (to: any, from: any) => boolean): () => void
+>     }
+> }
+> ```
 
 ## Guard bảo vệ điều hướng (`beforeEach` & `addNavigationGuard`)
 
@@ -84,4 +101,4 @@ Gắn `data-nav="false"` cho liên kết cần tải lại toàn trang (tải fi
 <a data-nav="false" href="https://github.com/saolabs" rel="noopener">GitHub</a>
 ```
 
-Trên app native SwiftUI/Compose, mọi liên kết `https://` ngoài hoặc đường dẫn nằm ngoài context đã đăng ký của app tự động mở bằng trình duyệt hệ điều hành (`SaolaNative.openUrl`).
+Trên app native SwiftUI/Compose, và trong app Tauri có `saola-tauri` 0.2, liên kết `https://` ra ngoài hoặc tới context khác mở bằng trình duyệt của người dùng.

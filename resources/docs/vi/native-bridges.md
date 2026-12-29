@@ -46,14 +46,8 @@ Do dữ liệu trang và props `.sao` có cấu trúc động (`Record<string, a
 
 ## 4. Kiểm tra nhanh cảnh báo compiler không cần Xcode/Gradle
 
-```sh
-rust-saoc native-build resources/saola/web/views \
-  --out=/tmp/saola-gen \
-  --runtime=storage/saola/dist-runtime.json \
-  --context=web \
-  --emit=swiftui \
-  --css-dir=resources/saola/web/assets/css \
-  --ui-lib=saolaui=../saola-ui 2> native.log
+```bash
+saola build main:ios --codegen-only 2> native.log
 ```
 
 Mọi lỗi `UNSUPPORTED` hoặc sai lệch giao diện đều phải sửa ở compiler, runtime (`saola-native`) hoặc nguồn `.sao`/CSS — **tuyệt đối không** sửa tay vào `platforms/*/generated/`.

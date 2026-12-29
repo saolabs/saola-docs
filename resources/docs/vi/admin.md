@@ -23,7 +23,7 @@ description: Settings, Resource/CRUD, media, ngôn ngữ và giao diện quản 
 cargo add saola-admin --features database-postgres
 ```
 
-Giao diện không chép vào dự án: script build trộn nguồn của gói (mặc định ở thư mục anh em `../saola-admin`, đổi bằng `SAOLA_ADMIN_DIR`) với view riêng của dự án.
+Giao diện không chép vào dự án: `saola compile` trộn nguồn của gói (mặc định ở thư mục anh em `../saola-admin`, đổi bằng `SAOLA_ADMIN_DIR`) với view riêng của dự án. Khai báo ở `serverViews.contexts.admin` trong [sao.config.json](configuration); cần `@saolabs/builder` từ 1.18.
 
 ## Ranh giới gói và dự án
 

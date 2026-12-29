@@ -13,22 +13,23 @@ If Cargo pulls two versions of `laravel-rust` or mismatches local `saola-ui`, in
 cargo tree -d
 ```
 
-Align `Cargo.toml` versions with the ecosystem (e.g., `laravel-rust = "0.4"`, `saola-kit = "0.8"`, `saola-ui = "0.3"` when pointing to `../saola-ui`).
+Align `Cargo.toml` versions with the ecosystem (e.g., `laravel-rust = "0.7"`, `saola-kit = "0.9"`, `saola-ui = "0.3"` when pointing to `../saola-ui`).
 
 ## 2. Broken layout or unresponsive buttons after deploy
 
-- **Missing cache-busting**: If a new release is deployed without `?v=...` on `web.css`/`web.js` in `resources/views/_system/app.html`, browsers may pair cached JS with new SSR HTML and misalign hydration markers.
+- **Only part of the build was deployed**: `saola build web` writes `public/build` and `resources/views/<context>` together. Deploy both from the same build, or the script will not match the server's HTML.
+- **Missing cache-busting (projects created before `saola-kit` 0.9)**: their shell loads `web.css` and `web.js` under fixed names, so add `?v=...` to both in `resources/views/_system/app.html`. From 0.9 the file names carry a hash and this is not needed.
 - **View missing `_system/app.html` wrapper**: Inspect page source; if `<script type="module">` is missing, `rust-saoc` on `PATH` is likely outdated. Reinstall and rebuild:
   ```bash
   cargo install saola-compiler --force
-  cargo run -- saola:build web
+  saola build web
   ```
 
-## 3. `rust-saoc lint` warns about `window`, `document`, or `fetch`
+## 3. `saola check` warns about `window`, `document`, or `fetch`
 
 Shared `.sao` code must not touch DOM or browser globals so it can compile to SwiftUI/Compose:
 - Use `@state` / `@bind` instead of direct DOM queries.
-- Use `App.Http` instead of `fetch`, `App.Router` instead of `window.location`, `App.Storage` instead of `localStorage`.
+- Use `App.Http` instead of `fetch`, `App.Router` instead of `window.location`, and `App.Storage` instead of `localStorage` on iOS and Android ([on the web](state)).
 - Move browser-only code into `*.web.ts` files.
 
 ## 4. Startup error `cache store ... isn't defined`
@@ -47,9 +48,9 @@ The in-memory cache store is named `memory`, not `array`.
 | `is ambiguous` | Multiple contexts define the same short name; qualify it, e.g. `web.notes.index` |
 | `Missing required parameter` | Pass all route params: `href('notes.show', { id: note.id })` |
 
-## 7. `sao-dist` rejects build due to hardcoded URLs
+## 7. `saola dist` rejects build due to hardcoded URLs
 
-`sao-dist` blocks `href="/x"`, `navigate('/x')`, and `'/api/...'`. Replace them with `href('<route name>', params)` or `App.Router.href(...)` / `App.Router.go(...)`. See [URL & Route Rules](url-and-routes).
+`saola dist` blocks `href="/x"`, `navigate('/x')`, and `'/api/...'`. Replace them with `href('<route name>', params)` or `App.Router.href(...)` / `App.Router.go(...)`. See [URL & Route Rules](url-and-routes).
 
 ## 8. Packaged Desktop / Mobile app cannot reach API
 
@@ -59,6 +60,6 @@ The in-memory cache store is named `memory`, not `array`.
    - Tauri (Windows): `http://tauri.localhost`
    - Electron: `app://saola`
 
-## 9. `saola:agents` reports `differs`
+## 9. `saola agents` reports `differs`
 
-An agent guide file in `.agents/` or `CLAUDE.md` was edited locally or came from an older release. Rename or back it up, rerun `cargo run -- saola:agents`, and diff the two versions.
+An agent guide file in `.agents/` or `CLAUDE.md` was edited locally or came from an older release. Rename or back it up, rerun `saola agents`, and diff the two versions.

@@ -1,11 +1,11 @@
 ---
 title: Testing
-description: Writing Rust SSR integration tests, compiler parity tests, and verifying web and native builds together.
+description: Writing Rust SSR integration tests, checking views with saola check, and verifying web and native builds together.
 ---
 
 # Testing
 
-Saola applications can be tested end-to-end across three layers: Rust HTTP/SSR integration tests, compiler native-build dry runs, and UI library parity checks.
+Saola applications can be tested end-to-end across three layers: Rust HTTP/SSR integration tests, view and native code checks, and UI library parity checks.
 
 ## Step 1: Rust HTTP & SSR integration tests
 
@@ -42,27 +42,22 @@ Run all Rust unit and integration tests:
 cargo test
 ```
 
-## Step 2: Check native compilation without launching Xcode or Gradle
+## Step 2: Check views and native code without Xcode or Gradle
 
-Before committing `.sao` or CSS edits, run `rust-saoc native-build` to catch unsupported CSS properties, cross-component selectors, or missing blocks in seconds:
+Before committing `.sao`, TypeScript or CSS edits, run:
 
 ```bash
-rust-saoc native-build resources/saola/web/views \
-  --out=/tmp/gen-swift \
-  --runtime=storage/saola/dist-runtime.json \
-  --context=web \
-  --emit=swiftui \
-  --css-dir=resources/saola/web/assets/css
-
-rust-saoc native-build resources/saola/web/views \
-  --out=/tmp/gen-compose \
-  --runtime=storage/saola/dist-runtime.json \
-  --context=web \
-  --emit=compose \
-  --css-dir=resources/saola/web/assets/css
+saola check
+saola compile --check
+saola build main:ios --codegen-only
+saola build main:android --codegen-only
 ```
 
-Verify both commands end with `0 view chưa hỗ trợ` (`0 unsupported views`).
+- `saola check` reports syntax, DOM and type problems.
+- `saola compile --check` fails when the committed web output no longer matches the sources. It needs `serverViews` in `sao.config.json`.
+- `--codegen-only` generates the SwiftUI or Compose code and stops before the platform build. It prints every CSS property, selector or block the compiler cannot translate.
+
+The native commands must end with `0 view chưa hỗ trợ` (0 unsupported views).
 
 ## Step 3: Verify `saola-ui` and `saola-native` parity
 
@@ -81,4 +76,4 @@ When modifying components in `saola-ui` or native runtime bridges in `saola-nati
 
 ## Step 4: Visual parity check
 
-Build and launch the web server (`cargo run -- serve`) alongside a simulator/desktop build (`cargo run -- saola:build main:macos` or `main:ios`), then compare layouts at desktop (`>= 900px`) and mobile (`390px`) widths.
+Build and launch the web server (`cargo run -- serve`) alongside a simulator/desktop build (`saola build main:macos` or `main:ios`), then compare layouts at desktop (`>= 900px`) and mobile (`390px`) widths.

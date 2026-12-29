@@ -30,19 +30,19 @@ Saola packages any `.sao` context into a desktop app using **Tauri** (default), 
 Switch to Electron anytime:
 
 ```bash
-cargo run -- saola:app:target main desktop --engine electron
+saola app:target main desktop --engine electron
 ```
 
 ## 2. Install the shell & OS Keychain
 
 - **Tauri (default)**:
   ```bash
-  cargo run -- saola:add web native
+  saola add web native
   ```
-  Installs `@tauri-apps/cli`, initializes `platforms/tauri/src-tauri`, adds `saola-tauri`, and registers `saola_tauri::{secure_get, secure_set, secure_delete}` in `platforms/tauri/src-tauri/src/lib.rs` for OS Keychain / Credential Manager token storage.
+  Installs `@tauri-apps/cli`, initializes `platforms/tauri/src-tauri`, adds `saola-tauri`, and writes its setup in `platforms/tauri/src-tauri/src/lib.rs`: tokens in the OS Keychain / Credential Manager, links and sign-in in the person's own browser.
 - **Electron**:
   ```bash
-  cargo run -- saola:add web electron
+  saola add web electron
   ```
   Creates `platforms/electron/` with `main.mjs`, `package.json`, and `@saolabs/electron`.
 
@@ -61,15 +61,48 @@ Packaged desktop shells run from custom origins, so allow them in `src/config/co
 ### Live development (`tauri dev`)
 
 ```bash
-cargo run -q -- saola:export-dist
-npx sao-dist --app main:desktop --mode app
+saola build main:desktop --codegen-only   # static bundle in build/tauri/<context>
 cd platforms/tauri && npx tauri dev
 ```
+
+Run the first command again after changing a view.
 
 ### Release installers (`.dmg`, `.msi`, `.AppImage`)
 
 ```bash
-SAOLA_DIST_API_URL=https://api.example.com cargo run -- saola:build desktop --release
+saola build desktop --release
 ```
 
-`sao-dist` switches the client router to hash/file mode, points `App.Http` to `SAOLA_DIST_API_URL`, and switches `App.Auth` to Bearer tokens.
+The app calls the address in `SAOLA_DIST_API_URL`, which you keep in `.env.production`. The build stops if that would be `localhost`. The bundle uses the hash router, and `App.Auth` uses Bearer tokens.
+
+## 5. Links and Google sign-in in the browser
+
+In a Tauri app with `saola-tauri` 0.2, a link to another website opens in the person's own browser, and so does `App.Native.openUrl(url)`. `href()` to a page of another context gives the full address of your website, so it opens there too.
+
+Google refuses sign-in inside a web view, so `App.Auth.oauth` also uses the browser. The browser comes back to the app through a URL scheme, which `saola add native` registers in `tauri.conf.json`:
+
+```json
+{ "plugins": { "deep-link": { "desktop": { "schemes": ["myapp"] } } } }
+```
+
+The view and the server side are in [Authentication](auth). The scheme reaches an installed app, not `tauri dev`.
+
+An app created earlier needs `cargo add saola-tauri@0.2` in `platforms/tauri/src-tauri`, that `plugins` entry, and this start of `src/lib.rs`:
+
+```rust
+saola_tauri::browser(tauri::Builder::default())
+    .invoke_handler(tauri::generate_handler![
+        saola_tauri::secure_get,
+        saola_tauri::secure_set,
+        saola_tauri::secure_delete,
+        saola_tauri::open_url,
+        saola_tauri::sign_in,
+    ])
+```
+
+This has been run on macOS. The Windows and Linux code has not been tested on real machines yet.
+
+### Linux packages
+
+- An app name with accents breaks the `.deb`. Give an ASCII `productName` in `platforms/tauri/src-tauri/tauri.linux.conf.json`.
+- An AppImage does not register the URL scheme, so the browser cannot return to the app after sign-in.

@@ -29,10 +29,10 @@ Register the provider in `src/app.rs`, right after `Application::configure()`:
 ## 2. Scaffold the app
 
 ```bash
-cargo run -- saola:install
+saola install
 ```
 
-`saola:install` creates `src/saola.rs`, the contexts, starter screens and the HTML shell `resources/views/_system/app.html`.
+`saola install` creates `src/saola.rs`, the contexts, starter screens, the HTML shell `resources/views/_system/app.html` and the browser entry `resources/js/web.ts`, which Vite bundles.
 
 ## 3. Write the module
 
@@ -103,8 +103,8 @@ Create `resources/saola/web/views/modules/notes/index.sao`:
 @state title: string = ''
 
 <script setup lang="ts">
-    async function add() {
-        const res = await App.API.getHttpService().post(App.Router.href('web.notes.store'), { title })
+    async function add(): Promise<void> {
+        const res = await App.Http.post(App.Router.href('web.notes.store'), { title })
         if (res.status) {
             setItems(res.data)
             setTitle('')
@@ -135,15 +135,15 @@ Create `resources/saola/web/views/modules/notes/index.sao`:
 ## 5. Configure, build, run
 
 ```bash
-cargo run -- saola:config:init --preset default --name Notes --id com.example.notes
+saola config:init --preset default --name Notes --id com.example.notes
 ```
 
 ```bash
-cargo run -- saola:add web
+saola add web
 ```
 
 ```bash
-cargo run -- saola:build web
+saola build web
 ```
 
 The skeleton keeps sessions and cache in Postgres. The normal way is to set `DATABASE_URL` in `.env` and run `cargo run -- migrate`. Just to try this tutorial you need no database:
@@ -151,5 +151,7 @@ The skeleton keeps sessions and cache in Postgres. The normal way is to set `DAT
 ```bash
 SESSION_DRIVER=cookie CACHE_STORE=memory cargo run -- serve --host 127.0.0.1 --port 8000
 ```
+
+While you keep editing, `npm run dev` starts the server and recompiles the views and assets on every save.
 
 Open `http://127.0.0.1:8000/notes`, add a few items and reload: the list arrives rendered by the server.

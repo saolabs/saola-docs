@@ -1,6 +1,6 @@
 ---
 title: Configure and build
-description: Contexts, apps, targets, engines and presentation modes; scaffold the file by CLI and verify with saola:config:show.
+description: Contexts, apps, targets, engines and presentation modes; scaffold the file by CLI and verify with saola config:show.
 ---
 
 # Configure and build
@@ -12,43 +12,43 @@ One `sao.config.json` drives every platform. It separates **contexts** (UI code,
 After [installing](installation) `saola-kit`, run these in order. You need the database your `.env` points to (the Laravel skeleton uses PostgreSQL); run `cargo run -- migrate` before `serve`.
 
 ```bash
-cargo run -- saola:install
+saola install
 ```
 
 ```bash
-cargo run -- saola:config:init --preset default --name "Notes" --id com.example.notes
+saola config:init --preset default --name "Notes" --id com.example.notes
 ```
 
 ```bash
-cargo run -- saola:config:show
+saola config:show
 ```
 
-`saola:config:show` prints the resolved configuration:
+`saola config:show` prints the resolved configuration:
 
 ```text
-TARGET        CONTEXT  ENGINE  ID                 PLATFORM_DIR     OUT_DIR      AUTH
-main:web      web      ssr     com.example.notes  platforms/web    build        cookie
-main:desktop  app      tauri   com.example.notes  platforms/tauri  build/tauri  bearer
-main:mobile   app      tauri   com.example.notes  platforms/tauri  build/tauri  bearer
+TARGET        CONTEXT  ENGINE  ID                 PLATFORM_DIR     OUT_DIR      AUTH    SERVER
+main:web      web      ssr     com.example.notes  platforms/web    build        cookie  -
+main:desktop  app      tauri   com.example.notes  platforms/tauri  build/tauri  bearer  http://127.0.0.1:8000
+main:mobile   app      tauri   com.example.notes  platforms/tauri  build/tauri  bearer  http://127.0.0.1:8000
+```
+
+The SERVER column is the address each app calls. `saola config:show --release` shows the one a release uses.
+
+```bash
+saola add web
 ```
 
 ```bash
-cargo run -- saola:add web
+npm run dev
 ```
 
-```bash
-cargo run -- saola:build web
-```
+`npm run dev` serves the app and compiles `.sao` files as you save them. `saola build web` makes the production build in `public/build`.
 
-```bash
-cargo run -- serve
-```
-
-`saola:build web` puts the web build in `public/saola/web`.
+> A project created with `saola-kit` older than 0.9 keeps its scripts and styles in `public/saola/web`. It still builds that way; run `saola build web` after each change there.
 
 ## Pick a preset
 
-`saola:config:init` writes `apps` and `defaults` in one of six shapes:
+`saola config:init` writes `apps` and `defaults` in one of six shapes:
 
 | `--preset` | Result |
 |---|---|
@@ -89,31 +89,39 @@ Shortened from the `default` preset (`…` marks omissions):
 }
 ```
 
-You usually only edit `name`, `id` and `apiUrl`. `apiUrl` accepts `${VAR:-fallback}`: for a release build set `SAOLA_DIST_API_URL` to your real server, or the app calls `127.0.0.1`.
+You usually only edit `name`, `id` and `apiUrl`. `apiUrl` accepts `${VAR:-fallback}`. For releases, write your real server into `.env.production`, which `saola config:init` creates:
+
+```dotenv
+SAOLA_DIST_API_URL=https://api.example.com
+```
+
+`saola build --release` reads it for every target and stops when an app would call `localhost`.
+
+`serverViews` lists the views the server renders, one entry per context. `saola compile` writes their templates to `resources/views/<context>` and their browser modules to `resources/js/saola/<context>`. Commit both folders, so the server runs without Node, and never edit them by hand.
 
 ## Add contexts, apps and targets
 
-| To | Command (prefix with `cargo run --`) |
+| To | Command |
 |---|---|
-| Add a context | `saola:context:add admin --mode standalone --mkdir` |
-| Add an app | `saola:app:add admin --id com.example.admin --context admin --guard admin` |
-| Change the engine of a platform | `saola:app:target main ios --engine swiftui` |
-| Turn a platform off | `saola:app:target main desktop --disable` |
+| Add a context | `saola context:add admin --mode standalone --mkdir` |
+| Add an app | `saola app:add admin --id com.example.admin --context admin --guard admin` |
+| Change the engine of a platform | `saola app:target main ios --engine swiftui` |
+| Turn a platform off | `saola app:target main desktop --disable` |
 
-Run `saola:config:show` again afterwards.
+Run `saola config:show` again afterwards.
 
 ## Build other platforms
 
-| To | Command (prefix with `cargo run --`) |
+| To | Command |
 |---|---|
-| Install the native shell (before building apps) | `saola:add native` |
-| Create missing project files (never overwrites your edits) | `saola:platform:init` |
-| Desktop installer | `saola:build main:desktop --release` |
-| iOS app for the simulator (`swiftui` engine) | `saola:build main:ios` |
-| `.ipa` for a device (`swiftui` engine) | `saola:build main:ios --device --release` |
-| Android app | `saola:build main:android --release` |
-| Every enabled target | `saola:build all --release` |
-| Generate a GitHub Actions workflow that builds installers | `saola:ci:init` |
+| Install the native shell (before building apps) | `saola add native` |
+| Create missing project files (never overwrites your edits) | `saola platform:init` |
+| Desktop installer | `saola build main:desktop --release` |
+| iOS app for the simulator (`swiftui` engine) | `saola build main:ios` |
+| `.ipa` for a device (`swiftui` engine) | `saola build main:ios --device --release` |
+| Android app | `saola build main:android --release` |
+| Every enabled target | `saola build all --release` |
+| Generate a GitHub Actions workflow that builds installers | `saola ci:init` |
 
 Each desktop OS must be built on itself; iOS needs macOS and Xcode; Android needs a JDK and the Android SDK.
 
@@ -138,13 +146,13 @@ The default app context is `app`; it falls back to `web` only when there is no `
 CSS always lives in `assets/css/app.css`; the build discovers it, no configuration needed.
 
 ```bash
-cargo run -- saola:context:add store --mode theme --theme aurora --mkdir
+saola context:add store --mode theme --theme aurora --mkdir
 ```
 
 ## Multiple apps
 
 ```bash
-cargo run -- saola:app:add admin --title "Acme Admin" --id com.acme.admin --context admin --guard admin
+saola app:add admin --title "Acme Admin" --id com.acme.admin --context admin --guard admin
 ```
 
 With two or more apps each gets its own `platforms/<app>/...`, `build/<app>/...` and **its own bundle id**. Never change a released `id`: users are signed out and updates no longer follow.

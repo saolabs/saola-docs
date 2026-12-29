@@ -17,8 +17,7 @@ Mỗi trang SSR đều lồng layout của mình vào `resources/views/_system/a
 <head>
   <meta charset="utf-8">
   <title>{{ page_title | trim }}</title>
-  <link rel="stylesheet" href="/saola/{{ saola_context }}/{{ saola_context }}.css">
-  <script type="module" src="/saola/{{ saola_context }}/{{ saola_context }}.js"></script>
+  {{ vite(["resources/saola/web/assets/css/app.css", "resources/js/web.ts"]) }}
 </head>
 <body>
   <div id="app-root" data-server-rendered="{{ 'true' if page_body else 'false' }}">{{ page_body }}</div>
@@ -27,6 +26,8 @@ Mỗi trang SSR đều lồng layout của mình vào `resources/views/_system/a
 </body>
 </html>
 ```
+
+`vite([...])` in ra thẻ script và stylesheet: lấy từ server Vite khi chạy `npm run dev`, từ `public/build` ở production. `saola install` ghi tệp này và bạn được tự do sửa. Dự án tạo bằng `saola-kit` cũ hơn 0.9 dùng liên kết `/saola/<context>/<context>.css` và `.js` ở chỗ đó.
 
 ## Truyền thẻ meta từ trang `.sao`
 

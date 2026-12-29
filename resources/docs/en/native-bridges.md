@@ -48,14 +48,8 @@ Because JSON envelopes and `.sao` props are dynamically shaped (`Record<string, 
 
 Dump compiler diagnostics without waiting for full Xcode or Gradle compilation:
 
-```sh
-rust-saoc native-build resources/saola/web/views \
-  --out=/tmp/saola-gen \
-  --runtime=storage/saola/dist-runtime.json \
-  --context=web \
-  --emit=swiftui \
-  --css-dir=resources/saola/web/assets/css \
-  --ui-lib=saolaui=../saola-ui 2> native.log
+```bash
+saola build main:ios --codegen-only 2> native.log
 ```
 
 Fix any `UNSUPPORTED` lines or layout/CSS warnings at the compiler, runtime (`saola-native`), or `.sao`/CSS source — **never** edit files inside `platforms/*/generated/`.

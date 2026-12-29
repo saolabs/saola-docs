@@ -24,7 +24,7 @@ Rather than mechanically porting JavaScript semantics to Swift or Kotlin, every 
 | Delivery mode | Active layers | Not required |
 |---|---|---|
 | **Web only (SSR + SPA + SEO)** | `saola-kit` + `rust-saoc` + `@saolabs/client` | `saola-ui` (optional), `saola-tauri`, `saola-native` |
-| **Web + Tauri / Electron** | Same as Web + `sao-dist` + `saola-tauri` / `@saolabs/electron` | `saola-ui` (optional), `saola-native` |
+| **Web + Tauri / Electron** | Same as Web + `saola dist` + `saola-tauri` / `@saolabs/electron` | `saola-ui` (optional), `saola-native` |
 | **Web + True Native** | All layers + `saola-ui` + `saola-native` | `saola-tauri` / Electron (unless used alongside) |
 
 ## Dual compilation pipeline
@@ -34,13 +34,13 @@ Every screen starts as `resources/saola/{context}/views/modules/<module>/<view>.
 ```text
                 resources/saola/{ctx}/views/**/*.sao + app.css + *.ts
                                          │
-                          rust-saoc / saola:build
+                          rust-saoc / saola build
               ┌──────────────────────────┴──────────────────────────┐
               ▼                                                     ▼
    Web & Packaged Branch                                   True Native Branch
   ├─ MiniJinja (.jinja) ──► Server SSR HTML               ├─ SwiftUI (.swift) ──► iOS / macOS app
   ├─ ESM JS + CSS       ──► Browser Hydration / SPA       ├─ Compose (.kt)    ──► Android APK / AAB
-  └─ sao-dist           ──► Tauri / Electron (Bearer)     └─ Rust views (.rs) ──► Desktop binary
+  └─ saola dist           ──► Tauri / Electron (Bearer)     └─ Rust views (.rs) ──► Desktop binary
 ```
 
 ## Seven cross-platform invariants
@@ -56,7 +56,7 @@ All three UI runtimes (`@saolabs/client`, SwiftUI `SaolaNative`, and Compose `Sa
    - **Session race guard (`auth.revision`)**: each request snapshots `auth.revision` before dispatch and only runs `auth.sync(response.auth)` if it came from `apiURL` (or same-origin web) and `auth.revision` did not change mid-flight.
 3. **Router & Guards**:
    - Named route resolution via `href(name, params)` (`SaolaRoutes.href`) with `{param}` and optional `{param?}` segments.
-   - `navigate()` and `replace()` accept either a route name + `params` or a path `/users/42?tab=posts#bio`.
+   - `go(name, params)` opens a route by name; `navigate()` and `replace()` also accept a path such as `/users/42?tab=posts#bio`.
    - `beforeEach` / `afterEach` and `addNavigationGuard` work identically across Web History/Hash and native stacks.
 4. **Global Reactivity**:
    - Web uses `ReactiveDependency` (`trackDependency` signals).
@@ -64,7 +64,7 @@ All three UI runtimes (`@saolabs/client`, SwiftUI `SaolaNative`, and Compose `Sa
    - Jetpack Compose reads Snapshot `mutableIntStateOf` counters (`authRevision`, `localeRevision`, `storeRevision`) inside getters so UI recomposes automatically.
 5. **Three-tier Storage Separation**:
    - **Secrets (`SaolaAuth.store`)**: Keychain (`AfterFirstUnlockThisDeviceOnly`) / Android Keystore AES-GCM / Tauri keychain. Never written to `localStorage`, `UserDefaults`, plain `SharedPreferences`, or SSR HTML.
-   - **Persistent (`App.Storage`)**: JSON key-value store (`localStorage` / `UserDefaults` / `SharedPreferences`) with per-key TTL in **seconds**, events, and backup/restore.
+   - **Persistent (`App.Storage`)**: JSON key-value store (`UserDefaults` / `SharedPreferences`) with per-key TTL in **seconds**. In the browser it uses `localStorage`; up to `@saolabs/client` 1.21.0 it was in memory only ([details](state)).
    - **In-memory (`App.Store`)**: reactive session RAM store with lazy TTL in **minutes**, `onExpire` hooks, and batched `subscribe`.
 6. **I18n Header Sync**:
    - Catalogs, fallback order, `:key`/`:KEY`/`:Key` single-pass interpolation, and CLDR pluralization are verified against shared golden vectors (`spec/vectors/i18n.json`).
@@ -80,5 +80,5 @@ All three UI runtimes (`@saolabs/client`, SwiftUI `SaolaNative`, and Compose `Sa
 |---|---|---|
 | `resources/saola/{ctx}/views/**/*.sao`, `app/`, `assets/css/` | Your source code | Yes |
 | `src/modules/**`, `src/saola.rs`, `sao.config.json` | Your backend & config | Yes |
-| `platforms/apple/Info.plist`, `SaolaNativeApp.swift`, Gradle files, `tauri.conf.json` | Scaffolded once by `saola:platform:init` | Yes (never overwritten without `--force`) |
-| `platforms/web/generated/**`, `platforms/apple/generated/*.swift`, `platforms/android/generated/*.kt` | Compiler output (`rust-saoc`) | **No** — regenerated on every build |
+| `platforms/apple/Info.plist`, `SaolaNativeApp.swift`, Gradle files, `tauri.conf.json` | Scaffolded once by `saola platform:init` | Yes (never overwritten without `--force`) |
+| `resources/js/saola/**`, `resources/views/<context>/**`, `public/build/**`, `platforms/*/generated/**` | Compiler output (`rust-saoc`) | **No** — regenerated on every build |

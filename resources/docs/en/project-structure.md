@@ -14,15 +14,22 @@ my-app/
 ├── Cargo.toml
 ├── package.json
 ├── sao.config.json
+├── .env.production           # Server address of releases
+├── vite.config.ts
+├── vite.saola.ts
 ├── lang/
 │   ├── en/
 │   │   └── web.json
 │   └── vi/
 │       └── web.json
 ├── resources/
+│   ├── js/
+│   │   ├── web.ts            # Browser entry, bundled by Vite
+│   │   └── saola/            # Compiled view modules (do not edit)
 │   ├── views/
-│   │   └── _system/
-│   │       └── app.html
+│   │   ├── _system/
+│   │   │   └── app.html
+│   │   └── web/              # Compiled templates (do not edit)
 │   └── saola/
 │       └── web/
 │           ├── app/
@@ -40,8 +47,10 @@ my-app/
 │   ├── web/
 │   │   └── generated/        # Build output (do not edit)
 │   ├── tauri/
-│   ├── ios/
+│   ├── apple/                # Xcode project for iOS and macOS
 │   └── android/
+├── public/
+│   └── build/
 ├── storage/
 │   └── saola/
 │       ├── dist-runtime.json
@@ -59,11 +68,16 @@ my-app/
 |---|---|
 | `src/saola.rs` | Configures `SaolaServiceProvider`, contexts (`web`, `api`, `app`) and registered modules |
 | `src/modules/` | Rust feature modules implementing `SaolaModule` (routes + page handlers) |
+| `resources/saola/<context>/app/` | Client-side services and helpers (data handling, interaction) for that context across web and other platforms (`_app/` for shared code) |
 | `resources/saola/<context>/views/` | `.sao` layouts, components and module pages for each context |
 | `resources/saola/<context>/assets/css/` | Stylesheets auto-discovered by `@saolabs/builder` and `rust-saoc native-build` |
 | `lang/<locale>/<context>.json` | Translation dictionaries served per context (`trans('web.nav.home')`) |
 | `resources/views/_system/app.html` | Root HTML shell used for SSR documents |
-| `platforms/<target>/generated/` | Generated compiler output — never edit manually; always regenerated on build |
+| `resources/js/web.ts`, `vite.saola.ts` | Browser entry of the `web` context and the import names Vite needs (`@web/…`) |
+| `resources/views/<context>/`, `resources/js/saola/<context>/` | Output of `saola compile`: commit it, never edit it |
+| `public/build/` | Script and styles of the website, written by `saola build web` |
+| `.env.production` | `SAOLA_DIST_API_URL` for `saola build --release`; public settings only |
+| `platforms/<name>/generated/` | Generated code of the app builds — never edit manually; always regenerated on build |
 
 ## Context view naming
 

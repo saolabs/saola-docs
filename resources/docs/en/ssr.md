@@ -17,8 +17,7 @@ Every SSR page wraps its rendered layout inside `resources/views/_system/app.htm
 <head>
   <meta charset="utf-8">
   <title>{{ page_title | trim }}</title>
-  <link rel="stylesheet" href="/saola/{{ saola_context }}/{{ saola_context }}.css">
-  <script type="module" src="/saola/{{ saola_context }}/{{ saola_context }}.js"></script>
+  {{ vite(["resources/saola/web/assets/css/app.css", "resources/js/web.ts"]) }}
 </head>
 <body>
   <div id="app-root" data-server-rendered="{{ 'true' if page_body else 'false' }}">{{ page_body }}</div>
@@ -27,6 +26,8 @@ Every SSR page wraps its rendered layout inside `resources/views/_system/app.htm
 </body>
 </html>
 ```
+
+`vite([...])` prints the script and stylesheet tags: from the Vite server during `npm run dev`, from `public/build` in production. `saola install` writes this file and it is yours to edit. A project created with `saola-kit` older than 0.9 links `/saola/<context>/<context>.css` and `.js` here instead.
 
 ## Meta sections from `.sao` pages
 

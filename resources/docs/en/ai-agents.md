@@ -1,6 +1,6 @@
 ---
 title: Working with AI coding agents
-description: Install the Saola guides and skills with saola:agents, then set up Claude Code, Codex, Cursor and other agents to follow the project conventions.
+description: Install the Saola guides and skills with saola agents, then set up Claude Code, Codex, Cursor and other agents to follow the project conventions.
 ---
 
 # Working with AI coding agents
@@ -12,14 +12,14 @@ description: Install the Saola guides and skills with saola:agents, then set up 
 With `saola-kit` added and `SaolaServiceProvider` registered (see [Installation](installation)), run this in the directory that holds `Cargo.toml`:
 
 ```bash
-cargo run -- saola:agents
+saola agents
 ```
 
 It does three things:
 
 | Creates | Content |
 |---|---|
-| `.agents/saola/*.md` | Agent-neutral guides: architecture, contexts and presentation, URLs and authentication, planning, multi-platform configuration, project layout, native apps |
+| `.agents/saola/*.md` | Agent-neutral guides: architecture, contexts and presentation, URLs and authentication, planning, multi-platform configuration, project layout, scripts, saola-ui, native apps, delivery |
 | `.claude/skills/saola-*/SKILL.md` | Claude Code skills, each pointing at one of those guides |
 | One line in `AGENTS.md` | Tells agents to read `.agents/saola/README.md` (the file is created if missing) |
 
@@ -41,7 +41,7 @@ echo '@AGENTS.md' > CLAUDE.md
 
 ### Codex
 
-Codex reads `AGENTS.md`, so it reaches `.agents/saola/`. Its project skills live in `.agents/skills/`, while `saola:agents` writes to `.claude/skills/`. To call `$saola-plan`, copy them:
+Codex reads `AGENTS.md`, so it reaches `.agents/saola/`. Its project skills live in `.agents/skills/`, while `saola agents` writes to `.claude/skills/`. To call `$saola-plan`, copy them:
 
 ```bash
 mkdir -p .agents/skills && cp -R .claude/skills/saola-* .agents/skills/
@@ -64,8 +64,8 @@ How tools discover skills changes between versions; when yours differs from this
 ## Giving an agent good tasks
 
 - Name the context and platform: "add an orders page to the `admin` context, web only".
-- Ask it to check its own work: `cargo test`, `cargo run -- saola:build web`, `cargo run -- saola:config:show`.
-- Forbid edits to generated output: `platforms/*/generated/`, `public/saola/`, compiled views.
+- Ask it to check its own work: `saola check`, `cargo test`, `saola build web`, `saola config:show`.
+- Forbid edits to generated output: `platforms/*/generated/`, `public/build/`, `resources/js/saola/`, `resources/views/<context>/`.
 - For UI, ask it to look props up in saola-ui's `COMPONENTS.md` instead of guessing.
 
 ## Without an agent

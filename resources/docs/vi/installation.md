@@ -9,13 +9,13 @@ Không phải dự án nào cũng cần cài toàn bộ công cụ di động ha
 
 | Nhu cầu | Công cụ hệ thống cần thêm | `saola-ui` | Lệnh cài chính |
 |---|---|---|---|
-| **1. Chỉ làm Web** (SSR + SPA + SEO) | Rust + Node.js | **Không bắt buộc** (dùng HTML/CSS, Tailwind…) | `saola:add web` |
-| **2. Web + Tauri / Electron** (Desktop & Mobile WebView) | Rust + Node.js + Tauri OS deps *(hoặc chỉ Node cho Electron)* | **Không bắt buộc** (tái sử dụng nguyên UI web) | `saola:add web native` *(hoặc `electron`)* |
-| **3. Web + Native thuần** (SwiftUI & Jetpack Compose) | Rust + Node.js + Xcode (Apple) + JDK 21 & Android SDK/NDK | **Nên/Cần cài** (`saola-ui` ánh xạ sang SwiftUI/Compose) | `cargo add saola-ui`, `--preset native`, `saola:add web native ios android`, `saola:platform:init` |
+| **1. Chỉ làm Web** (SSR + SPA + SEO) | Rust + Node.js | **Không bắt buộc** (dùng HTML/CSS, Tailwind…) | `saola add web` |
+| **2. Web + Tauri / Electron** (Desktop & Mobile WebView) | Rust + Node.js + Tauri OS deps *(hoặc chỉ Node cho Electron)* | **Không bắt buộc** (tái sử dụng nguyên UI web) | `saola add web native` *(hoặc `electron`)* |
+| **3. Web + Native thuần** (SwiftUI & Jetpack Compose) | Rust + Node.js + Xcode (Apple) + JDK 21 & Android SDK/NDK | **Nên/Cần cài** (`saola-ui` ánh xạ sang SwiftUI/Compose) | `cargo add saola-ui`, `--preset native`, `saola add web native ios android`, `saola platform:init` |
 
 ## Cài đặt môi trường theo hệ điều hành
 
-Trước khi tạo dự án, máy cần có **Rust 1.99+** (edition 2024), **Node.js 22.12+**, **Laravel CLI** (`laravel`) và **Saola Compiler** (`rust-saoc`).
+Trước khi tạo dự án, máy cần có **Rust 1.99+** (edition 2024), **Node.js 22.12+**, **Laravel CLI** (`laravel`), **Saola Compiler** (`rust-saoc`) và **lệnh `saola`** (gói npm `@saolabs/builder`).
 
 ### macOS
 
@@ -35,6 +35,9 @@ curl -fsSL https://laravel.com/install.sh | sh
 
 # 5. Saola Compiler (cung cấp lệnh rust-saoc)
 cargo install saola-compiler
+
+# 6. Lệnh saola
+npm install -g @saolabs/builder
 ```
 
 - **Nếu build Apple Native (iOS & macOS)**: cài thêm **Xcode** từ App Store.
@@ -56,10 +59,11 @@ winget install OpenJS.NodeJS.LTS
 powershell -ExecutionPolicy Bypass -c "irm https://laravel.com/install.ps1 | iex"
 ```
 
-Mở lại cửa sổ terminal mới để `PATH` có hiệu lực, sau đó cài `saola-compiler`:
+Mở lại cửa sổ terminal mới để `PATH` có hiệu lực, sau đó cài compiler và lệnh `saola`:
 
 ```powershell
 cargo install saola-compiler
+npm install -g @saolabs/builder
 ```
 
 - **Nếu build Desktop Tauri**: Windows 10/11 đã có sẵn **WebView2** (hoặc cài qua `winget install Microsoft.EdgeWebView2Runtime`).
@@ -85,6 +89,9 @@ curl -fsSL https://laravel.com/install.sh | sh
 
 # 5. Saola Compiler
 cargo install saola-compiler
+
+# 6. Lệnh saola
+npm install -g @saolabs/builder
 ```
 
 - **Nếu build Desktop Tauri trên Linux**: cài thêm WebKitGTK & GTK:
@@ -95,14 +102,17 @@ cargo install saola-compiler
 
 ### Kiểm tra nhanh môi trường & cài VS Code Extension
 
-Mở terminal mới và kiểm tra đủ 4 lệnh sau đều chạy được:
+Mở terminal mới và kiểm tra đủ 5 lệnh sau đều chạy được:
 
 ```bash
 rustc --version      # >= 1.99.0
 node --version       # >= v22.12.0
 laravel --version    # Laravel CLI
 rust-saoc --version  # saola-compiler
+saola --version      # @saolabs/builder và compiler đang dùng
 ```
+
+> Lệnh `saola` cài toàn cục sẽ chạy đúng phiên bản mà từng dự án khoá trong `package.json`. Không muốn cài toàn cục thì viết `cargo run -- saola:install` thay cho `saola install`, tương tự với các lệnh khác: xem [Tham chiếu CLI](cli-reference). Đừng dùng `npx saola`: gói npm tên `saola` không thuộc dự án này.
 
 Khuyến nghị cài extension **[Saola for VS Code](https://marketplace.visualstudio.com/items?itemName=saolabs.saola-language-support)**:
 
@@ -133,12 +143,12 @@ cargo add saola-kit --features page,tokens
 ### 2. Khởi tạo khung Saola
 
 ```bash
-cargo run -- saola:install
+saola install
 ```
 
-Lệnh này tạo `src/saola.rs`, các context mặc định, view `.sao` mẫu và `resources/views/_system/app.html`.
+Lệnh này tạo `src/saola.rs`, các context mặc định, view `.sao` mẫu và `resources/views/_system/app.html`. Lệnh cũng ghi điểm vào phía trình duyệt `resources/js/web.ts` và `vite.saola.ts`, thêm cả hai vào `vite.config.ts` của bộ khung, và cài `SameOrigin` để từ chối request ghi do website khác gửi. Tệp đã có được giữ nguyên.
 
-- Nếu dùng Claude Code, Codex hay Cursor, chạy thêm `cargo run -- saola:agents`: xem [Làm việc với AI coding agent](ai-agents).
+- Nếu dùng Claude Code, Codex hay Cursor, chạy thêm `saola agents`: xem [Làm việc với AI coding agent](ai-agents).
 - Nếu dự án dùng session hoặc bảng trong database, cấu hình `DATABASE_URL` trong `.env` rồi chạy:
   ```bash
   cargo run -- migrate
@@ -150,35 +160,41 @@ Tiếp theo, chọn **1 trong 3 lộ trình** bên dưới theo nhu cầu của 
 
 ## Lộ trình 1: Chỉ làm Web (SSR + SPA + SEO)
 
-Phù hợp khi bạn chỉ cần website có **MiniJinja SSR**, **hydrate thành SPA**, **chuẩn SEO**, hoặc xuất static SPA. Bạn **không cần** cài `saola-ui`, không cần Tauri, Xcode hay Android SDK, và không cần chạy `saola:platform:init`.
+Phù hợp khi bạn chỉ cần website có **MiniJinja SSR**, **hydrate thành SPA**, **chuẩn SEO**, hoặc xuất static SPA. Bạn **không cần** cài `saola-ui`, không cần Tauri, Xcode hay Android SDK, và không cần chạy `saola platform:init`.
 
 ### Bước 1: Cài gói frontend Web
 
 ```bash
-cargo run -- saola:add web
+saola add web
 ```
 
-Lệnh này chỉ cài `package.json` (`type: module`), `saola-compiler`, `@saolabs/client`, `@saolabs/builder` và `vite`. Bạn có thể viết `.sao` bằng HTML/CSS thuần hoặc Tailwind CSS tùy ý.
+Lệnh này cài `saola-compiler`, `@saolabs/client`, `@saolabs/builder` và Vite nếu còn thiếu, thêm script npm `build:sao` và `dev:sao`, rồi khai các view render phía server ở `serverViews` trong `sao.config.json` (chưa có tệp thì tạo theo preset `default`). Bạn có thể viết `.sao` bằng HTML/CSS thuần hoặc Tailwind CSS tùy ý.
 
-### Bước 2: Build và chạy server
+### Bước 2: Phát triển, rồi build
 
 ```bash
-cargo run -- saola:build web
+npm run dev
+```
+
+Lệnh này chạy cùng lúc server, hàng đợi, bộ biên dịch `.sao` và Vite. Lưu một tệp `.sao` là view được biên dịch và trang tự tải lại. Muốn chạy bản production:
+
+```bash
+saola build web
 cargo run -- serve --host 127.0.0.1 --port 8000
 ```
 
-Mở `http://127.0.0.1:8000` để xem ứng dụng `.sao` render SSR ngay request đầu và hydrate thành SPA.
+Mở địa chỉ server in ra (`http://127.0.0.1:8000`) để xem ứng dụng `.sao` render SSR ngay request đầu và hydrate thành SPA.
 
 ---
 
 ## Lộ trình 2: Web + App Desktop / Mobile với Tauri (hoặc Electron)
 
-Phù hợp khi bạn muốn đóng gói chính giao diện Web (HTML/CSS/Tailwind hoặc `saola-ui`) thành ứng dụng Desktop (`Windows / macOS / Linux`) hoặc Mobile bằng WebView shell qua `sao-dist`. Bạn **vẫn không bắt buộc** cài `saola-ui`.
+Phù hợp khi bạn muốn đóng gói chính giao diện Web (HTML/CSS/Tailwind hoặc `saola-ui`) thành ứng dụng Desktop (`Windows / macOS / Linux`) hoặc Mobile bằng WebView shell qua `saola dist`. Bạn **vẫn không bắt buộc** cài `saola-ui`.
 
 ### Bước 1: Khởi tạo `sao.config.json` (preset `default` hoặc `unified`)
 
 ```bash
-cargo run -- saola:config:init \
+saola config:init \
   --preset default \
   --name "My App" \
   --id com.example.myapp \
@@ -191,25 +207,25 @@ cargo run -- saola:config:init \
 
 - **Dùng Tauri (mặc định)**:
   ```bash
-  cargo run -- saola:add web native
+  saola add web native
   # Nếu muốn đóng gói thêm iOS/Android qua Tauri:
-  # cargo run -- saola:add web native ios android
+  # saola add web native ios android
   ```
-  Lệnh sẽ cài `@tauri-apps/cli`, khởi tạo `platforms/tauri/src-tauri` và gắn `saola-tauri` để lưu Bearer token an toàn vào Keychain/Keystore của hệ điều hành.
+  Lệnh sẽ cài `@tauri-apps/cli`, khởi tạo `platforms/tauri/src-tauri` và thiết lập `saola-tauri`: token nằm trong Keychain/Keystore của hệ điều hành, liên kết ngoài và đăng nhập Google mở bằng trình duyệt của người dùng.
 - **Hoặc dùng Electron** (chỉ cần Node.js):
   ```bash
-  cargo run -- saola:app:target main desktop --engine electron
-  cargo run -- saola:add web electron
+  saola app:target main desktop --engine electron
+  saola add web electron
   ```
 
 ### Bước 3: Build Web và App
 
 ```bash
-cargo run -- saola:build web
-cargo run -- saola:build desktop
+saola build web
+saola build desktop
 ```
 
-Xem thêm chi tiết chạy `tauri dev` và đóng gói phát hành tại [Desktop](desktop).
+Trước khi phát hành, điền địa chỉ server vào `.env.production`: xem [Build & Phát hành](build-release). Xem thêm chi tiết chạy `tauri dev` và đóng gói phát hành tại [Desktop](desktop).
 
 ---
 
@@ -228,7 +244,7 @@ cargo add saola-ui
 ### Bước 2: Khởi tạo `sao.config.json` với `--preset native`
 
 ```bash
-cargo run -- saola:config:init \
+saola config:init \
   --preset native \
   --name "My App" \
   --id com.example.myapp \
@@ -238,29 +254,29 @@ cargo run -- saola:config:init \
 Kiểm tra danh sách target đã phân giải:
 
 ```bash
-cargo run -- saola:config:show
+saola config:show
 ```
 
 ### Bước 3: Cài phụ thuộc và khởi tạo thư mục nền tảng
 
 ```bash
-cargo run -- saola:add web native ios android
-cargo run -- saola:platform:init
+saola add web native ios android
+saola platform:init
 ```
 
 ### Bước 4: Build và chạy
 
 ```bash
-cargo run -- saola:build web
+saola build web
 cargo run -- serve --host 127.0.0.1 --port 8000
 ```
 
 Và build từng nền tảng native:
 
 ```bash
-cargo run -- saola:build main:ios
-cargo run -- saola:build main:android
-cargo run -- saola:build main:macos
+saola build main:ios
+saola build main:android
+saola build main:macos
 ```
 
 ---
@@ -273,4 +289,4 @@ Nếu bạn đi theo **Lộ trình 1** hoặc **Lộ trình 2** nhưng muốn d�
 cargo add saola-ui
 ```
 
-Sau đó dùng `@use saolaui::{ Theme, Scaffold, Button }` trong view `.sao`; `saola:build` sẽ tự động phát hiện và gom CSS của `saola-ui`.
+Sau đó dùng `@use saolaui::{ Theme, Scaffold, Button }` trong view `.sao`; `saola build` sẽ tự động phát hiện và gom CSS của `saola-ui`.

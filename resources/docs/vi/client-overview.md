@@ -5,7 +5,7 @@ description: Kiến trúc runtime trình duyệt TypeScript: các entry ESM, lu�
 
 # Kiến trúc Web Client (`@saolabs/client`)
 
-`@saolabs/client` là runtime TypeScript chạy trên trình duyệt của Saola. Với trang SSR từ server, client tiếp quản DOM sẵn có và gắn hệ thống phản ứng mà không vẽ lại từ đầu; ngay sau đó toàn bộ chuyển trang chạy mượt dạng SPA, hoặc chạy độc lập bên trong gói tĩnh `sao-dist` / Tauri / Electron.
+`@saolabs/client` là runtime TypeScript chạy trên trình duyệt của Saola. Với trang SSR từ server, client tiếp quản DOM sẵn có và gắn hệ thống phản ứng mà không vẽ lại từ đầu; ngay sau đó toàn bộ chuyển trang chạy mượt dạng SPA, hoặc chạy độc lập bên trong gói tĩnh `saola dist` / Tauri / Electron.
 
 ## Các entry ESM công khai
 
@@ -13,7 +13,7 @@ description: Kiến trúc runtime trình duyệt TypeScript: các entry ESM, lu�
 
 | Đường dẫn import | Nội dung |
 |---|---|
-| `@saolabs/client` | Core bootstrap, `ViewManager`, `ViewController`, `Router`, `HttpService`, `BearerAuthClient`, `Store`, `Storage`, `I18n`, `Event`, `Logger` |
+| `@saolabs/client` | Core bootstrap, `ViewManager`, `ViewController`, `Router`, `HttpService`, `BearerAuthClient`, `StoreService`, `StorageService`, `EventService`, `LoggerService` |
 | `@saolabs/client/plugins` | `createPlugin`, `pluginManager` để mở rộng runtime theo plugin |
 | `@saolabs/client/testing` | `mount`, `mountView`, `nextFrame`, `Harness` cho kiểm thử component trên DOM/`jsdom` |
 
@@ -21,12 +21,12 @@ description: Kiến trúc runtime trình duyệt TypeScript: các entry ESM, lu�
 
 ## Luồng khởi động & vòng đời runtime
 
-Khi trình duyệt nạp `web.js`, client chạy tuần tự các bước:
+Điểm vào `resources/js/web.ts` đăng ký các view đã biên dịch rồi gọi `App.start()`. Sau đó client chạy tuần tự các bước:
 
 1. **Đọc cấu hình khởi động (`APP_CONFIGS`)**:
    - Đọc chế độ ngữ cảnh (`ssr` hoặc `dist`), bảng `routes`, chế độ xác thực (`cookie` hay `bearer` + `apiUrl`), snapshot `i18n` (`scope`, `revision`, `messages`) và metadata hydrate (`data-ref="saola-ssr"`).
 2. **Khởi tạo dịch vụ trên `App`**:
-   - Khởi tạo `App.Router` (History API trên web hoặc Hash router trên `dist` tĩnh), `App.Http`, `App.Auth`, `App.I18n`, `App.Store`, `App.Storage`, `App.Event` và `App.Logger`.
+   - Khởi tạo `App.Router` (History API trên web hoặc Hash router trên `dist` tĩnh), `App.Http`, `App.Auth`, `App.Helper` (bản dịch), `App.Store`, `App.Storage`, `App.Event` và `App.Native`.
    - Nếu `auth.mode === 'bearer'`: đọc token từ `KeychainTokenStorage` (Tauri/Electron) hoặc bộ nhớ trước khi render.
    - Nếu `auth.mode === 'cookie'`: bật `AuthTabSync` đồng bộ đăng nhập/đăng xuất giữa các tab qua `BroadcastChannel` và sự kiện focus.
 3. **Hydrate hoặc mount màn hình đầu tiên**:
@@ -52,7 +52,7 @@ Khi dùng hệ theme tách rời (`theme` / `admin-theme`), hãy externalize `@s
 
 Form hoặc view có thể đăng ký guard điều hướng mà không ghi đè `beforeEach` của host:
 
-```ts
+```sao
 <script setup lang="ts">
 let removeGuard: (() => void) | null = null
 

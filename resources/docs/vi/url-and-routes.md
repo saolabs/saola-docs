@@ -31,6 +31,18 @@ Tiền tố URL, slug đa ngôn ngữ, subdomain và origin API của bản đó
    App.Router.href('api.todos.update', { id: todo.id })
    ```
 
+### Tên ngắn trong script
+
+Từ `saola-compiler` 0.0.22, `@saolabs/client` 1.21.0, `@saolabs/builder` 1.19.0 và `saola-native` 0.4.14, script của view gọi thẳng được `href`, `go`, `text` và `trans`:
+
+```ts
+function open(id: string): void {
+    go('web.todos.show', { id })
+}
+```
+
+Tệp `.sao` không cần import gì; module `.ts` thì viết `import { href, go } from '@saolabs/client'`. Với các bản cũ hơn, hãy viết `App.Router.href(...)` và `App.Router.go(...)`; cách viết này vẫn dùng được về sau.
+
 ### Ngoại lệ có chủ đích (`sao-allow-url`)
 
 Nếu bắt buộc giữ một đường dẫn cố định đặc biệt, thêm `sao-allow-url` trên đúng dòng đó và nêu rõ lý do khi review:
@@ -47,7 +59,9 @@ Nếu bắt buộc giữ một đường dẫn cố định đặc biệt, thêm
 | Web SSR / dev, khác context hoặc subdomain | URL đầy đủ theo domain khai báo trên `ContextSpec` |
 | Bản `dist` / app native, cùng context | Đường dẫn tương đối (do history/hash hoặc `SaolaRouter` xử lý) |
 | Bản `dist` / app native, tới `api` hoặc context khác | URL đầy đủ (`productionUrl` / `apiUrl` + đường dẫn) |
-| Truyền thêm `{ absolute: true }` | Luôn kèm origin đầy đủ |
+| Gọi `href(name, params, { absolute: true })` | Luôn kèm origin đầy đủ |
+
+Trong app đóng gói, liên kết tới context khác mở địa chỉ đầy đủ trên website bằng trình duyệt của người dùng, vì app chỉ chứa context của chính nó.
 
 ## 3. Cấu hình origin không chạm vào view
 
@@ -72,4 +86,4 @@ Khai báo `productionUrl` và `apiUrl` qua `sao.config.json` hoặc biến môi 
 ## 4. Kiểm tra tự động khi dựng & đóng gói
 
 - **Kiểm tra tên route (`saola-kit`)**: ném `ContextError::UnnamedRoutes` nếu thiếu `.name(...)` ngoài context `api`.
-- **Kiểm tra URL viết cứng (`sao-dist`)**: chạy `builder/src/url-lint.js` quét toàn bộ `.sao` trước khi build; gặp `href="/..."`, `action="/..."`, `navigate('/...')`, hoặc `location.href = '/...'` sẽ dừng build và báo chính xác tệp và dòng.
+- **Kiểm tra URL viết cứng (`saola dist`)**: quét toàn bộ `.sao` trước khi build; gặp `href="/..."`, `action="/..."`, `navigate('/...')`, hoặc `location.href = '/...'` sẽ dừng build và báo chính xác tệp và dòng.

@@ -12,7 +12,7 @@ Khi bật feature `permission` trên `saola-kit`, bạn khai báo phân quyền 
 Khai báo trong `Cargo.toml`:
 
 ```toml
-saola-kit = { version = "0.6", features = ["page", "tokens", "module", "permission"] }
+saola-kit = { version = "0.9", features = ["page", "tokens", "module", "permission"] }
 ```
 
 Cài đặt trait `PermissionSubject` cho model người dùng:

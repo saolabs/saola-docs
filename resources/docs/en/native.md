@@ -27,7 +27,7 @@ SaolaNative (Swift)         saolanative (Kotlin)
 
 - **No WebView**: Native layouts map HTML flex/grid boxes directly to `VStack`/`HStack`/`LazyVGrid` in SwiftUI and `Column`/`Row` in Jetpack Compose.
 - **Live data sync**: Pages annotated with `@await` use `SaolaPageData` to render immediately with `@props` defaults and re-render as soon as `GET <apiUrl><route.path>` returns.
-- **Never edit `platforms/*/generated/`**: Those files are regenerated on every `saola:build`. Fix issues in your `.sao`/CSS/TS sources, in `saola-compiler`, or in `saola-native`/`saola-ui`.
+- **Never edit `platforms/*/generated/`**: Those files are regenerated on every `saola build`. Fix issues in your `.sao`/CSS/TS sources, in `saola-compiler`, or in `saola-native`/`saola-ui`.
 
 ## Step-by-step: building your first native app
 
@@ -53,7 +53,7 @@ SaolaNative (Swift)         saolanative (Kotlin)
 ### Step 2: Scaffold missing native platform files
 
 ```bash
-cargo run -- saola:platform:init
+saola platform:init
 ```
 
 This creates `platforms/apple/Info.plist`, `platforms/apple/Info.macos.plist`, `platforms/apple/SaolaNativeApp.swift`, and `platforms/android/` Gradle wrappers while preserving any manual customizations.
@@ -62,13 +62,16 @@ This creates `platforms/apple/Info.plist`, `platforms/apple/Info.macos.plist`, `
 
 ```bash
 # macOS native app (SwiftUI)
-cargo run -- saola:build main:macos --no-installer
+saola build main:macos --no-installer
 
 # iOS Simulator
-cargo run -- saola:build main:ios
+saola build main:ios
 
 # Android APK
-cargo run -- saola:build main:android
+saola build main:android
+
+# Only generate the code and print the compiler warnings
+saola build main:ios --codegen-only
 ```
 
 When developing locally against workspace checkouts of `saola-compiler` and `saola-native`:
@@ -76,7 +79,7 @@ When developing locally against workspace checkouts of `saola-compiler` and `sao
 ```bash
 SAOLA_COMPILER=$PWD/../.cargo-target/debug/rust-saoc \
 SAOLA_NATIVE_DIR=$PWD/../saola-native \
-cargo run -- saola:build main:macos --no-installer
+saola build main:macos --no-installer
 ```
 
 ## Supported HTML, CSS & Script subset
@@ -86,7 +89,7 @@ cargo run -- saola:build main:macos --no-installer
 | Layout CSS | `display: flex`, `flex-direction`, `gap`, `align-items`, `justify-content`, `flex: 1`, `display: grid` (`repeat(N, minmax(0, 1fr))`), `margin`, `padding` | Avoid `flex-wrap`, `linear-gradient`, `backdrop-filter`, `position: absolute` for main layout |
 | Visual CSS | Colors, `var(--...)`, `@media (prefers-color-scheme: dark)`, `@media (max-width: ...)`, `border`, `border-radius`, typography | Use uniform borders when combining with `border-radius` |
 | Tags | `div`, `section`, `header`, `footer`, `nav`, `article`, `h1`–`h3`, `p`, `span`, `a`, `button`, `form`, `input`, `textarea`, `select`, `img`, `table`, static `<svg>` | Use `saolaui::*` components for `Scaffold`, `Menu`, `NavBar`, `TopAppBar`, `IconButton` |
-| Script | Top-level functions, `@state`, `@computed`, `App.Router/Http/Auth/Store/Storage/I18n` | Browser DOM (`document`, `window`) is rejected unless isolated in `.native.ts` / `.native.sao` |
+| Script | Functions, constants, arrow functions and classes, imports of your own `.ts` files, `@state`, `@computed`, `App.Router/Http/Auth/Store/Storage/Helper/Native` | DOM calls (`document`, `window`) do nothing and give a warning; `Intl` fails when it runs. Put such code in a `.native.ts` / `.native.sao` pair. Module translation needs a `tsconfig.json` in the project |
 
 ## Native escape hatches (ignored by Web)
 

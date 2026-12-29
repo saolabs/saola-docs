@@ -11,15 +11,17 @@ Every Saola runtime (`@saolabs/client`, Tauri/Electron, iOS/macOS SwiftUI, and A
 
 | Service | Purpose |
 |---|---|
-| `App.API.getHttpService()` / `App.Http` | Named-route & URL HTTP client (`get`, `post`, `put`, `patch`, `delete`, `listen`) |
-| `App.Router` | Route resolution (`href`) and screen navigation (`go`, `replace`, `back`, guards) |
+| `App.API.getHttpService()` / `App.Http` | Named-route & URL HTTP client (`get`, `post`, `put`, `patch`, `delete`, `upload`, `listen`) |
+| `App.Router` | Route resolution (`href`) and screen navigation (`go`, `navigate`, `replace`, `back`, `current`, guards) |
 | `App.Auth` | Session restore, user state, rotating Bearer refresh tokens, tab sync |
 | `App.Store` | Reactive session RAM store (TTL in minutes) |
 | `App.Storage` | Persistent JSON key-value store (TTL in seconds) |
 | `App.Event` | Decoupled publish/subscribe event bus |
-| `App.I18n` | Translation lookup (`trans` / `text`), locale catalog sync |
-| `App.Logger` | Structured console / `os.Logger` / `android.util.Log` + 500-entry ring buffer |
-| `App.Native` | Platform utilities (`openUrl`, keychain/clipboard hooks) |
+| `App.Helper` | Translation lookup (`trans`, `text`) and the string and array helpers also available in templates |
+| `App.Logger` | Structured logging to the console / `os.Logger` / `android.util.Log`, with a 500-entry history |
+| `App.Native` | Device features: files, camera, clipboard, sharing, location, biometrics, notifications, audio |
+
+> **Up to `@saolabs/client` 1.21.0**, two services fall short in the browser: `App.Storage` keeps its values in memory only, so they are gone after a reload, and `App.Logger` does not exist. The next release has both. [State & Storage](state) shows how to keep a setting until then.
 
 ## HTTP wire protocol & response envelopes
 
@@ -59,9 +61,43 @@ try {
 
 `res.status` is `true` for HTTP 2xx. An error status (422, for example) is **thrown** as an `Error`: `err.message` is the server message and `err.response.data` keeps the per-field `errors`.
 
-- **Web SSR mode**: automatically includes same-origin cookies and CSRF tokens.
+- **Web SSR mode**: automatically includes same-origin cookies. There is no CSRF token to send: the server checks where a write comes from (see [Authentication](auth)).
 - **Packaged `dist` / Native mode**: targets configured `apiUrl` with `Authorization: Bearer <access_token>` (`credentials: 'omit'`), refreshes short-lived access tokens (`15m`) cleanly inside a `30s` expiry buffer using single-use rotating refresh tokens (`30d`), and retries once on `401`.
 - **Browser multi-tab SSR sync**: `AuthTabSync` listens on `BroadcastChannel` + tab focus/visibility events to check server session identity and cleanly reload if another tab logged in or out.
+
+## Uploading a file
+
+Let the person pick a file with `App.Native`, then pass the returned `name` to `App.Http.upload`. The same code runs on the web, iOS and Android:
+
+```ts
+async function sendPhoto(): Promise<void> {
+    const photo = await App.Native.pickImage()
+    if (!photo.ok) return
+    const res = await App.Http.upload(App.Router.href('api.photos.store'), 'photo', photo['name'], { album: 'trip' })
+    setPhotos([...photos, res.data.photo])
+}
+```
+
+The arguments are the address, the form field that carries the file, the file name and the other fields.
+
+## Device features (`App.Native`)
+
+Every `App.Native` method is asynchronous and returns `{ ok, error, ... }`. A feature the device lacks, or a permission the person refuses, gives `ok: false` instead of throwing:
+
+```ts
+const shared = await App.Native.share('https://example.com')
+if (!shared.ok) setMessage(shared.error)
+```
+
+| Group | Methods |
+|---|---|
+| Files | `pickFile`, `pickImage`, `writeFile`, `readFile`, `deleteFile`, `listFiles` |
+| Camera and sound | `capture`, `startRecording`, `stopRecording`, `playAudio`, `speak` |
+| Device | `info`, `status`, `location`, `motion`, `torch`, `vibrate`, `keepAwake`, `authenticate` |
+| Sharing | `copy`, `paste`, `share`, `openUrl`, `pickContact`, `notify` |
+| Time | `sleep(ms)`, to wait or poll without a timer |
+
+`App.Native.info()` includes a new `uuid`, the `timezone` and `today`. `sleep`, `info` with these fields and `App.Http.upload` need `@saolabs/client` 1.19 or newer.
 
 ## Live SSE streams (`listen`)
 
@@ -70,13 +106,13 @@ Subscribe to Server-Sent Events bound automatically to view and foreground/backg
 ```ts
 const stop = App.API.getHttpService().listen(
     App.Router.href('api.events.stream'),
-    (event) => {
-        setItems((prev) => [...prev, event.data])
+    (item) => {
+        setItems((prev) => [...prev, item])
     },
 )
 ```
 
-When the app moves to the background or a tab hides, streams close cleanly; on resume they reconnect automatically (`1s → 15s` exponential backoff) with Bearer headers intact for `apiURL`.
+The function receives the parsed JSON of each message. When the app moves to the background or a tab hides, streams close cleanly; on resume they reconnect automatically (`1s → 15s` exponential backoff) with Bearer headers intact for `apiURL`.
 
 ## Platform-specific service bridges (`.native.ts`)
 

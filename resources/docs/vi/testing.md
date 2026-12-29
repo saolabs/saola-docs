@@ -1,11 +1,11 @@
 ---
 title: Kiểm thử (Testing)
-description: Viết integration test SSR bằng Rust, kiểm tra nhanh native-build và kiểm thử đồng bộ đa nền tảng.
+description: Viết integration test SSR bằng Rust, kiểm tra view bằng saola check và kiểm thử đồng bộ đa nền tảng.
 ---
 
 # Kiểm thử (Testing)
 
-Ứng dụng Saola có thể được kiểm thử toàn diện qua ba lớp: kiểm thử HTTP/SSR bằng Rust, chạy thử `native-build` của trình biên dịch và kiểm thử đồng bộ thư viện giao diện.
+Ứng dụng Saola có thể được kiểm thử toàn diện qua ba lớp: kiểm thử HTTP/SSR bằng Rust, kiểm tra view cùng mã native sinh ra và kiểm thử đồng bộ thư viện giao diện.
 
 ## Bước 1: Kiểm thử HTTP & SSR bằng Rust
 
@@ -42,27 +42,22 @@ Chạy toàn bộ unit test và integration test:
 cargo test
 ```
 
-## Bước 2: Kiểm tra biên dịch native không cần mở Xcode hay Gradle
+## Bước 2: Kiểm tra view và mã native không cần Xcode hay Gradle
 
-Trước khi commit thay đổi ở `.sao` hoặc CSS, chạy `rust-saoc native-build` để bắt ngay thuộc tính CSS chưa hỗ trợ, selector xuyên component hoặc block bị thiếu chỉ trong vài giây:
+Trước khi commit thay đổi ở `.sao`, TypeScript hoặc CSS, chạy:
 
 ```bash
-rust-saoc native-build resources/saola/web/views \
-  --out=/tmp/gen-swift \
-  --runtime=storage/saola/dist-runtime.json \
-  --context=web \
-  --emit=swiftui \
-  --css-dir=resources/saola/web/assets/css
-
-rust-saoc native-build resources/saola/web/views \
-  --out=/tmp/gen-compose \
-  --runtime=storage/saola/dist-runtime.json \
-  --context=web \
-  --emit=compose \
-  --css-dir=resources/saola/web/assets/css
+saola check
+saola compile --check
+saola build main:ios --codegen-only
+saola build main:android --codegen-only
 ```
 
-Đảm bảo cả hai lệnh đều kết thúc với dòng `0 view chưa hỗ trợ`.
+- `saola check` báo lỗi cú pháp, chỗ đụng DOM và lỗi kiểu.
+- `saola compile --check` báo lỗi khi đầu ra web đã commit không còn khớp nguồn. Lệnh này cần `serverViews` trong `sao.config.json`.
+- `--codegen-only` sinh mã SwiftUI hoặc Compose rồi dừng trước bước build của nền tảng, đồng thời in ra mọi thuộc tính CSS, selector hay block mà compiler chưa dịch được.
+
+Hai lệnh native phải kết thúc bằng dòng `0 view chưa hỗ trợ`.
 
 ## Bước 3: Kiểm tra đồng bộ `saola-ui` và `saola-native`
 
@@ -81,4 +76,4 @@ Khi sửa component trong `saola-ui` hoặc runtime trong `saola-native`:
 
 ## Bước 4: Đối chiếu hiển thị thực tế
 
-Bật server web (`cargo run -- serve`) song song với bản app native (`cargo run -- saola:build main:macos` hoặc `main:ios`), sau đó đối chiếu bố cục ở độ rộng desktop (`>= 900px`) và màn hẹp (`390px`).
+Bật server web (`cargo run -- serve`) song song với bản app native (`saola build main:macos` hoặc `main:ios`), sau đó đối chiếu bố cục ở độ rộng desktop (`>= 900px`) và màn hẹp (`390px`).

@@ -1,6 +1,6 @@
 ---
 title: Trình soạn thảo & Trình biên dịch
-description: Extension VS Code cho tệp .sao và các lệnh rust-saoc để xem mã sinh ra và kiểm tra cảnh báo.
+description: Extension VS Code cho tệp .sao, lệnh saola check và saola compile, và cách xem mã sinh ra.
 ---
 
 # Trình soạn thảo & trình biên dịch
@@ -24,9 +24,20 @@ Hoặc mở trang chính thức tại [Visual Studio Code Marketplace](https://m
 }
 ```
 
-## `rust-saoc`
+## Kiểm tra và biên dịch
 
-`saola:build` gọi trình biên dịch này giúp bạn. Chạy tay khi cần xem mã sinh ra hoặc cảnh báo.
+Mọi việc hằng ngày đều nằm trong lệnh `saola`:
+
+| Lệnh | Việc làm |
+|---|---|
+| `saola check` | Tìm lỗi cú pháp, chỗ đụng DOM và lỗi kiểu trong tệp `.sao` và `.ts` |
+| `saola compile` | Biên dịch view cho web; `--watch` để chạy liên tục, `--check` chỉ báo đầu ra đã cũ |
+| `saola build <đích>` | Biên dịch và build một nền tảng |
+| `saola --version` | In phiên bản builder và trình biên dịch đang dùng |
+
+## Xem mã sinh ra
+
+`saola` tự gọi trình biên dịch `rust-saoc`. Chỉ cần gọi tay khi muốn đọc một view được dịch thành gì.
 
 ```bash
 cargo install saola-compiler
@@ -38,6 +49,6 @@ rust-saoc --version
 | `rust-saoc view-file page.sao` | Lớp view JavaScript cho client |
 | `rust-saoc view-ssr page.sao` | Template MiniJinja cho SSR |
 | `rust-saoc compile page.sao --json --strict-urls` | JSON gồm mã và `warnings`; từ chối đường dẫn viết cứng |
-| `rust-saoc native-build <views> --out=<dir> ...` | Mã SwiftUI, Compose hoặc desktop; `saola:build` truyền sẵn tham số |
+| `rust-saoc native-build <views> --out=<dir> ...` | Mã SwiftUI, Compose hoặc desktop; `saola build` truyền sẵn tham số |
 
 `rust-saoc --version` phải in ra số phiên bản. Bản cũ không in được thì cài đè bằng `cargo install saola-compiler --force`.

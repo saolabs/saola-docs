@@ -23,7 +23,8 @@ Saola docs site and app: Laravel for Rust + Saola Kit, views in `.sao` (no Inert
 - Run app commands: `laravel <command>` (e.g. `laravel route:list`, `laravel list`, `laravel migrate`), or `cargo run -- <command>` if the `laravel` CLI is not installed
 - Lint Rust: `cargo clippy --all-targets`
 - Format Rust: `cargo fmt`
-- Build views (SSR templates + client bundle): `npm run build` (`cargo run -- saola:build web`)
+- Build views (SSR templates + client bundle): `npm run build` (`saola build web`)
+- Check `.sao` and TypeScript: `saola check`
 - Packaged desktop app: `npm run dist:app`, `npm run desktop`
 
 ## Conventions

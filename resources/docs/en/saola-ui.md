@@ -7,7 +7,7 @@ description: Cross-platform component library with one JSON spec and four implem
 
 `saola-ui` is the official cross-platform component library for Saola (`@use saolaui::...`). Every component is defined by a single JSON specification and implemented identically across four targets:
 
-- **Web**: `.sao` + CSS (`resources/sao/`)
+- **Web**: `.sao` + CSS (`sao/`)
 - **Apple (iOS & macOS)**: SwiftUI (`SaolaUI`)
 - **Android**: Jetpack Compose (`dev.saola.ui`)
 - **Linux & Windows**: Rust desktop (`saola-ui` `desktop` feature on `saola-native`)
@@ -23,10 +23,10 @@ Add `saola-ui` to your `Cargo.toml` (or run `cargo add saola-ui`):
 
 ```toml
 [dependencies]
-saola-ui = "0.2"
+saola-ui = "0.3"
 ```
 
-`saola-kit` discovers any Cargo dependency carrying `[package.metadata.saola] ui = "saolaui"` automatically during `saola:build`, registers it in `storage/saola/ui-libraries.json`, and wires its CSS, Swift package and Android Gradle module.
+`saola-kit` discovers any Cargo dependency carrying `[package.metadata.saola] ui = "saolaui"` automatically during `saola build`, registers it in `storage/saola/ui-libraries.json`, and wires its CSS, Swift package and Android Gradle module.
 
 ## Adaptive shell (`Theme` and `Scaffold`)
 
@@ -82,4 +82,4 @@ Always render the language switcher as a `Menu` dropdown with `caret="true"` and
 | Actions & Inputs | `Button`, `IconButton`, `Fab`, `TextField`, `SearchField`, `Select`, `Checkbox`, `Radio`, `Switch`, `Slider`, `DatePicker`, `Composer` |
 | Overlays & Feedback | `Menu`, `MenuItem`, `Modal`, `Alert`, `Toast`, `Badge`, `Spinner`, `ProgressBar`, `Skeleton`, `Banner`, `EmptyState`, `Stat` |
 
-Props, events and slots of all 77 components are listed in `resources/COMPONENTS.md` inside `saola-ui` (generated from the specs).
+Props, events and slots of all 77 components are listed in `COMPONENTS.md` inside `saola-ui` (generated from the specs).

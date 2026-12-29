@@ -23,7 +23,7 @@ description: Shared settings, resource/CRUD, media, languages and admin UI; what
 cargo add saola-admin --features database-postgres
 ```
 
-The UI is not copied into your project: the build script merges the package sources (by default the sibling `../saola-admin`, override with `SAOLA_ADMIN_DIR`) with your own views.
+The UI is not copied into your project: `saola compile` merges the package sources (by default the sibling `../saola-admin`, override with `SAOLA_ADMIN_DIR`) with your own views. Declare them under `serverViews.contexts.admin` in [sao.config.json](configuration); this needs `@saolabs/builder` 1.18 or newer.
 
 ## Package and project boundary
 

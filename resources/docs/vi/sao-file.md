@@ -78,8 +78,8 @@ Mọi khai báo nằm **bên ngoài** `<script setup>` và `<template>`, theo đ
 - Nên khai báo kiểu rõ ràng cho tham số và giá trị trả về, tránh `any`.
 - **Không đụng DOM hay biến toàn cục trình duyệt** (`window`, `document`, `localStorage`, `fetch`) trong mã dùng chung `.sao`, vì tệp này còn biên dịch sang SwiftUI/Compose. Hãy dùng:
   - `@state` / `@bind` cho giao diện.
-  - `App.Http`, `App.Router`, `App.Storage`, `App.Store`, `App.Auth`, `App.I18n`, `App.Native`.
-  - Nếu có mã chỉ chạy trên trình duyệt, tách riêng vào tệp `*.web.ts` hoặc kiểm tra bằng `rust-saoc lint <file.sao>` và `sao-check`.
+  - `App.Http`, `App.Router`, `App.Storage`, `App.Store`, `App.Auth`, `App.Helper`, `App.Native`.
+  - Mã chỉ chạy trên trình duyệt thì tách vào tệp `*.web.ts`, rồi kiểm tra bằng `saola check`.
 
 ## Layout, Block và SEO Meta
 
@@ -92,6 +92,11 @@ Mọi khai báo nằm **bên ngoài** `<script setup>` và `<template>`, theo đ
 ## Kiểm tra lỗi trước khi build
 
 ```bash
-rust-saoc lint resources/saola/web/views/modules/todos/index.sao
-npx sao-check
+saola check
+```
+
+Một lệnh này tìm chỗ đụng DOM và lỗi cú pháp trong mọi view, rồi kiểm kiểu phần mã dùng chung. Muốn kiểm riêng một phần thì ghi tên tệp hoặc thư mục:
+
+```bash
+saola check resources/saola/web/views/modules/todos
 ```

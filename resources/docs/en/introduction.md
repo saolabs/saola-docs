@@ -26,7 +26,7 @@ description: Technical overview of the Saola ecosystem: the 6 pillars, SSR/SPA h
 
 1. **First request (SSR)**: The Rust server renders complete HTML via MiniJinja with `@section('meta:...')`, `hreflang`, `/sitemap.xml`, and `robots.txt` for SEO. The browser paints immediately with zero extra API round-trips.
 2. **In-place Hydration**: `@saolabs/client` attaches event listeners and restores `@state`/`@computed` directly onto the existing DOM (no Virtual DOM overhead).
-3. **SPA Navigation & Packaging**: In-context navigation fetches only a compact JSON envelope (`{ data, view?, auth?, i18n? }`). When packaged via `sao-dist` (static SPA, Tauri, Electron, or True Native), the client switches automatically from **Cookie + CSRF** to **Bearer tokens** in OS secure storage.
+3. **SPA Navigation & Packaging**: In-context navigation fetches only a compact JSON envelope (`{ data, view?, auth?, i18n? }`). When packaged via `saola dist` (static SPA, Tauri, Electron, or True Native), the client switches automatically from **session cookies** to **Bearer tokens** in OS secure storage.
 
 ## Lifecycle of one screen
 
@@ -89,10 +89,10 @@ function addTodo(): void {
 ### Step 3: Build only the targets you want
 
 ```bash
-cargo run -- saola:build web          # SSR MiniJinja + Vite SPA bundle
-cargo run -- saola:build main:desktop # Desktop app (Tauri/Electron or Rust native)
-cargo run -- saola:build main:ios     # iOS app (Tauri or true native SwiftUI)
-cargo run -- saola:build main:android # Android app (Tauri or true native Jetpack Compose)
+saola build web          # SSR MiniJinja + Vite SPA bundle
+saola build main:desktop # Desktop app (Tauri/Electron or Rust native)
+saola build main:ios     # iOS app (Tauri or true native SwiftUI)
+saola build main:android # Android app (Tauri or true native Jetpack Compose)
 ```
 
 ## Recommended reading path

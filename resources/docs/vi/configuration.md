@@ -1,6 +1,6 @@
 ---
 title: Cấu hình & Build
-description: Context, app, target, engine và chế độ trình bày; sinh cấu hình bằng CLI và kiểm tra bằng saola:config:show.
+description: Context, app, target, engine và chế độ trình bày; sinh cấu hình bằng CLI và kiểm tra bằng saola config:show.
 ---
 
 # Tạo cấu hình và build
@@ -12,43 +12,43 @@ Một tệp `sao.config.json` điều khiển mọi nền tảng. Nó tách **co
 Sau khi [cài đặt](installation) `saola-kit`, chạy lần lượt. Máy cần có database mà `.env` trỏ tới (bộ khung Laravel dùng PostgreSQL); chạy `cargo run -- migrate` trước khi `serve`.
 
 ```bash
-cargo run -- saola:install
+saola install
 ```
 
 ```bash
-cargo run -- saola:config:init --preset default --name "Notes" --id com.example.notes
+saola config:init --preset default --name "Notes" --id com.example.notes
 ```
 
 ```bash
-cargo run -- saola:config:show
+saola config:show
 ```
 
-`saola:config:show` in ra cấu hình đã phân giải:
+`saola config:show` in ra cấu hình đã phân giải:
 
 ```text
-TARGET        CONTEXT  ENGINE  ID                 PLATFORM_DIR     OUT_DIR      AUTH
-main:web      web      ssr     com.example.notes  platforms/web    build        cookie
-main:desktop  app      tauri   com.example.notes  platforms/tauri  build/tauri  bearer
-main:mobile   app      tauri   com.example.notes  platforms/tauri  build/tauri  bearer
+TARGET        CONTEXT  ENGINE  ID                 PLATFORM_DIR     OUT_DIR      AUTH    SERVER
+main:web      web      ssr     com.example.notes  platforms/web    build        cookie  -
+main:desktop  app      tauri   com.example.notes  platforms/tauri  build/tauri  bearer  http://127.0.0.1:8000
+main:mobile   app      tauri   com.example.notes  platforms/tauri  build/tauri  bearer  http://127.0.0.1:8000
+```
+
+Cột SERVER là địa chỉ mà từng app sẽ gọi. `saola config:show --release` cho biết địa chỉ của bản phát hành.
+
+```bash
+saola add web
 ```
 
 ```bash
-cargo run -- saola:add web
+npm run dev
 ```
 
-```bash
-cargo run -- saola:build web
-```
+`npm run dev` chạy ứng dụng và biên dịch tệp `.sao` mỗi khi bạn lưu. `saola build web` tạo bản production trong `public/build`.
 
-```bash
-cargo run -- serve
-```
-
-`saola:build web` đặt bản web vào `public/saola/web`.
+> Dự án tạo bằng `saola-kit` cũ hơn 0.9 vẫn để script và stylesheet ở `public/saola/web`. Cách đó còn build được; ở dự án đó, chạy `saola build web` sau mỗi lần sửa.
 
 ## Chọn preset
 
-`saola:config:init` ghi `apps` và `defaults` theo một trong sáu kiểu:
+`saola config:init` ghi `apps` và `defaults` theo một trong sáu kiểu:
 
 | `--preset` | Kết quả |
 |---|---|
@@ -89,31 +89,39 @@ Rút gọn từ preset `default` (`…` là phần lược bớt):
 }
 ```
 
-Thường chỉ sửa tay `name`, `id`, `apiUrl`. `apiUrl` nhận `${BIẾN:-mặc định}`: khi build bản phát hành, đặt `SAOLA_DIST_API_URL` là địa chỉ server thật, nếu không app sẽ gọi `127.0.0.1`.
+Thường chỉ sửa tay `name`, `id`, `apiUrl`. `apiUrl` nhận `${BIẾN:-mặc định}`. Khi phát hành, ghi địa chỉ server thật vào `.env.production` do `saola config:init` tạo sẵn:
+
+```dotenv
+SAOLA_DIST_API_URL=https://api.example.com
+```
+
+`saola build --release` đọc tệp này cho mọi đích và dừng lại nếu app sẽ gọi `localhost`.
+
+`serverViews` khai các view do server render, mỗi context một mục. `saola compile` ghi template vào `resources/views/<context>` và module cho trình duyệt vào `resources/js/saola/<context>`. Commit cả hai thư mục để server chạy không cần Node, và không sửa tay các tệp đó.
 
 ## Thêm context, app, target
 
-| Muốn | Lệnh (đặt `cargo run --` phía trước) |
+| Muốn | Lệnh |
 |---|---|
-| Thêm context | `saola:context:add admin --mode standalone --mkdir` |
-| Thêm một app | `saola:app:add admin --id com.example.admin --context admin --guard admin` |
-| Đổi engine của một nền tảng | `saola:app:target main ios --engine swiftui` |
-| Tắt một nền tảng | `saola:app:target main desktop --disable` |
+| Thêm context | `saola context:add admin --mode standalone --mkdir` |
+| Thêm một app | `saola app:add admin --id com.example.admin --context admin --guard admin` |
+| Đổi engine của một nền tảng | `saola app:target main ios --engine swiftui` |
+| Tắt một nền tảng | `saola app:target main desktop --disable` |
 
-Sửa xong chạy lại `saola:config:show`.
+Sửa xong chạy lại `saola config:show`.
 
 ## Build các nền tảng khác
 
-| Muốn | Lệnh (đặt `cargo run --` phía trước) |
+| Muốn | Lệnh |
 |---|---|
-| Cài khung native (làm trước khi build app) | `saola:add native` |
-| Tạo tệp dự án còn thiếu (không ghi đè tệp bạn sửa) | `saola:platform:init` |
-| Bộ cài desktop | `saola:build main:desktop --release` |
-| App iOS cho simulator (engine `swiftui`) | `saola:build main:ios` |
-| `.ipa` cho máy thật (engine `swiftui`) | `saola:build main:ios --device --release` |
-| App Android | `saola:build main:android --release` |
-| Mọi target đang bật | `saola:build all --release` |
-| Sinh workflow GitHub Actions dựng bộ cài | `saola:ci:init` |
+| Cài khung native (làm trước khi build app) | `saola add native` |
+| Tạo tệp dự án còn thiếu (không ghi đè tệp bạn sửa) | `saola platform:init` |
+| Bộ cài desktop | `saola build main:desktop --release` |
+| App iOS cho simulator (engine `swiftui`) | `saola build main:ios` |
+| `.ipa` cho máy thật (engine `swiftui`) | `saola build main:ios --device --release` |
+| App Android | `saola build main:android --release` |
+| Mọi target đang bật | `saola build all --release` |
+| Sinh workflow GitHub Actions dựng bộ cài | `saola ci:init` |
 
 Mỗi hệ điều hành desktop phải build trên chính nó; iOS cần macOS và Xcode; Android cần JDK và Android SDK.
 
@@ -138,13 +146,13 @@ Context mặc định của app là `app`; chỉ rơi về `web` khi không có 
 CSS luôn nằm trong `assets/css/app.css`; công cụ build tự nhận, không cần khai trong cấu hình.
 
 ```bash
-cargo run -- saola:context:add store --mode theme --theme aurora --mkdir
+saola context:add store --mode theme --theme aurora --mkdir
 ```
 
 ## Nhiều app
 
 ```bash
-cargo run -- saola:app:add admin --title "Acme Admin" --id com.acme.admin --context admin --guard admin
+saola app:add admin --title "Acme Admin" --id com.acme.admin --context admin --guard admin
 ```
 
 Với từ hai app trở lên, mỗi app có `platforms/<app>/...`, `build/<app>/...` và **bundle id riêng**. Không đổi `id` sau khi đã phát hành: người dùng bị đăng xuất và bản cập nhật không còn nối tiếp.

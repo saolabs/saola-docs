@@ -27,7 +27,7 @@ SaolaNative (Swift)         saolanative (Kotlin)
 
 - **Không có WebView**: Bố cục flex/grid CSS được ánh xạ trực tiếp sang `VStack`/`HStack`/`LazyVGrid` của SwiftUI và `Column`/`Row` của Jetpack Compose.
 - **Nạp dữ liệu trang tự động**: Các trang có `@await` dùng `SaolaPageData` để vẽ ngay với giá trị mặc định của `@props`, sau đó cập nhật ngay khi `GET <apiUrl><route.path>` trả về.
-- **Không sửa tệp trong `platforms/*/generated/`**: Toàn bộ thư mục này bị ghi đè mỗi lần chạy `saola:build`. Mọi chỉnh sửa phải thực hiện ở `.sao`/CSS/TS nguồn, `saola-compiler` hoặc `saola-native`/`saola-ui`.
+- **Không sửa tệp trong `platforms/*/generated/`**: Toàn bộ thư mục này bị ghi đè mỗi lần chạy `saola build`. Mọi chỉnh sửa phải thực hiện ở `.sao`/CSS/TS nguồn, `saola-compiler` hoặc `saola-native`/`saola-ui`.
 
 ## Từng bước: build ứng dụng native đầu tiên
 
@@ -53,7 +53,7 @@ SaolaNative (Swift)         saolanative (Kotlin)
 ### Bước 2: Khởi tạo tệp cấu hình nền tảng còn thiếu
 
 ```bash
-cargo run -- saola:platform:init
+saola platform:init
 ```
 
 Lệnh này tạo `platforms/apple/Info.plist`, `platforms/apple/Info.macos.plist`, `platforms/apple/SaolaNativeApp.swift` và cấu hình Gradle trong `platforms/android/` mà không ghi đè tệp bạn đã chỉnh sửa.
@@ -62,13 +62,16 @@ Lệnh này tạo `platforms/apple/Info.plist`, `platforms/apple/Info.macos.plis
 
 ```bash
 # App macOS native (SwiftUI)
-cargo run -- saola:build main:macos --no-installer
+saola build main:macos --no-installer
 
 # iOS Simulator
-cargo run -- saola:build main:ios
+saola build main:ios
 
 # Android APK
-cargo run -- saola:build main:android
+saola build main:android
+
+# Chỉ sinh mã và in cảnh báo của compiler
+saola build main:ios --codegen-only
 ```
 
 Khi phát triển cục bộ cùng mã nguồn `saola-compiler` và `saola-native`:
@@ -76,7 +79,7 @@ Khi phát triển cục bộ cùng mã nguồn `saola-compiler` và `saola-nativ
 ```bash
 SAOLA_COMPILER=$PWD/../.cargo-target/debug/rust-saoc \
 SAOLA_NATIVE_DIR=$PWD/../saola-native \
-cargo run -- saola:build main:macos --no-installer
+saola build main:macos --no-installer
 ```
 
 ## Tập HTML, CSS & Script được hỗ trợ
@@ -86,7 +89,7 @@ cargo run -- saola:build main:macos --no-installer
 | CSS bố cục | `display: flex`, `flex-direction`, `gap`, `align-items`, `justify-content`, `flex: 1`, `display: grid` (`repeat(N, minmax(0, 1fr))`), `margin`, `padding` | Tránh `flex-wrap`, `linear-gradient`, `backdrop-filter`, `position: absolute` cho bố cục chính |
 | CSS hiển thị | Màu sắc, `var(--...)`, `@media (prefers-color-scheme: dark)`, `@media (max-width: ...)`, `border`, `border-radius`, kiểu chữ | Dùng viền đồng nhất các cạnh khi đi kèm `border-radius` |
 | Thẻ HTML | `div`, `section`, `header`, `footer`, `nav`, `article`, `h1`–`h3`, `p`, `span`, `a`, `button`, `form`, `input`, `textarea`, `select`, `img`, `<svg>` tĩnh | Dùng `saolaui::*` cho `Scaffold`, `Menu`, `NavBar`, `TopAppBar`, `IconButton` |
-| Script | Hàm cấp ngoài, `@state`, `@computed`, `App.Router/Http/Auth/Store/Storage/I18n` | Lời gọi DOM (`document`, `window`) bị từ chối trừ khi tách vào `.native.ts` / `.native.sao` |
+| Script | Hàm, hằng, arrow function và class, import tệp `.ts` của dự án, `@state`, `@computed`, `App.Router/Http/Auth/Store/Storage/Helper/Native` | Lời gọi DOM (`document`, `window`) không làm gì và có cảnh báo; `Intl` lỗi khi chạy. Hãy tách phần đó vào cặp `.native.ts` / `.native.sao`. Muốn dịch module thì dự án phải có `tsconfig.json` |
 
 ## Lối riêng cho native (web bỏ qua)
 

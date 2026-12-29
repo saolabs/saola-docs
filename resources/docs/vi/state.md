@@ -11,7 +11,7 @@ Saola tách bạch rõ ràng trạng thái phản ứng trong view, kho RAM dùn
 |---|---|---|---|---|
 | Cục bộ view | `@state`, `@computed` | Trong thời gian mount view | Thể hiện component | Có |
 | RAM phiên chạy | `App.Store` | Theo phiên (`TTL` tính bằng **phút**) | Bộ nhớ RAM + signal phản ứng | Có (`SaolaAppState` / Web signals) |
-| Bền vững | `App.Storage` | Qua các lần mở lại app (`TTL` tính bằng **giây**) | `localStorage` / `UserDefaults` / `SharedPreferences` | Khi đăng ký listener (`on`) |
+| Bền vững | `App.Storage` | Qua các lần mở lại app trên iOS và Android (`TTL` tính bằng **giây**); trên web xem mục 3 | `UserDefaults` / `SharedPreferences` | Khi đăng ký listener (`on`) |
 | Bí mật xác thực | `App.Auth` (`SaolaAuth.store`) | Tới khi đăng xuất / xoay vòng | Keychain / Android Keystore AES-GCM / Tauri SafeStorage | Có (`authRevision` / `@useAuth`) |
 
 ## 1. Phản ứng cục bộ (`@state` và `@computed`)
@@ -41,8 +41,8 @@ Khai báo biến phản ứng ở đầu tệp `.sao`:
 // Ghi kèm TTL tùy chọn (phút)
 App.Store.set('cart.count', 3, 60)
 
-// Đọc kèm giá trị mặc định
-const count = App.Store.get('cart.count', 0)
+// Đọc; khóa không có hoặc đã hết hạn thì nhận null
+const count = App.Store.get('cart.count') ?? 0
 
 // Lắng nghe thay đổi (gộp theo batch)
 const stop = App.Store.subscribe('cart.count', (next) => {
@@ -54,28 +54,46 @@ Trên SwiftUI và Jetpack Compose, mọi view đọc `App.Store` tự động th
 
 ## 3. Lưu trữ bền vững (`App.Storage`)
 
-Dùng `App.Storage` cho tùy chọn người dùng, bản nháp form và cài đặt cục bộ (tuyệt đối không lưu token xác thực):
+Trên iOS và Android, dùng `App.Storage` cho tùy chọn người dùng, bản nháp form và cài đặt cục bộ (tuyệt đối không lưu token xác thực):
 
 ```ts
 // Lưu kèm TTL tùy chọn (giây)
 App.Storage.set('prefs.sidebar_collapsed', true, 86400)
 
-const collapsed = App.Storage.get('prefs.sidebar_collapsed', false)
+const collapsed = App.Storage.get('prefs.sidebar_collapsed') ?? false
 App.Storage.remove('prefs.sidebar_collapsed')
-
-// Sao lưu / khôi phục JSON
-const snapshot = App.Storage.export()
-App.Storage.importJSON(snapshot)
 ```
 
-- Phát sự kiện `set`, `set:<key>`, `remove`, `clear`, `import`, `restore`.
-- Tự động dọn mục hết hạn khi đọc.
+Mục hết hạn được dọn khi đọc tới.
+
+### Trên web
+
+Trong các bản sau `@saolabs/client` 1.21.0, `App.Storage` giữ giá trị trong `localStorage`, và các tab của cùng một trang dùng chung. Khi trình duyệt chặn dữ liệu trang, giá trị còn tới lúc đóng trang và `set()` trả về `false`.
+
+Tới bản 1.21.0, `App.Storage` trên trình duyệt chính là kho trong bộ nhớ của `App.Store`: tải lại trang là mất. Với các bản đó, dùng `StorageService` mà client xuất ra, đặt trong một module của bạn. Đây cũng là kho mà `App.Storage` dùng sau khi nâng cấp, nên chuyển sang không mất gì:
+
+```ts
+// resources/saola/app/prefs.ts
+import { StorageService } from '@saolabs/client'
+
+const storage = StorageService.instance()
+
+export function saveTheme(theme: string): void {
+    storage.set('prefs.theme', theme)
+}
+
+export function savedTheme(): string {
+    return storage.get('prefs.theme', 'light') ?? 'light'
+}
+```
+
+Nếu app còn chạy trên iOS hoặc Android, viết một bản cùng các hàm đó nhưng gọi `App.Storage`, đặt trong `prefs.native.ts` ngay bên cạnh: bản build native tự chọn tệp này. TTL của `StorageService` cũng tính bằng giây. `export()` trả về nội dung dạng JSON và `import(json)` khôi phục lại.
 
 ## 4. Kho bảo mật OS (`SaolaAuth.store`)
 
 Access token và refresh token **không bao giờ** ghi vào `App.Storage`, `localStorage`, `UserDefaults` hay HTML SSR:
 
-- **Web SSR**: cookie phiên HttpOnly + CSRF header.
+- **Web SSR**: cookie phiên HttpOnly, script không đọc được.
 - **Tauri / Electron**: `KeychainTokenStorage` gọi lệnh Rust (`secure_get`, `secure_set`, `secure_delete` giới hạn tiền tố `saola.*`).
 - **iOS / macOS (`SaolaNative`)**: Security Keychain (`AfterFirstUnlockThisDeviceOnly`).
 - **Android (`SaolaNative`)**: Android Keystore AES-GCM.
@@ -87,4 +105,7 @@ Phát và lắng nghe sự kiện tách rời giữa các module đang chạy:
 ```ts
 const off = App.Event.on('todos:updated', () => refreshList())
 App.Event.emit('todos:updated')
+off()   // ngừng lắng nghe
 ```
+
+> Tới `@saolabs/client` 1.21.0 và `@saolabs/builder` 1.19.0, `saola check` gọi dịch vụ này là `App.Events`, tên không tồn tại khi trang chạy. Hãy giữ `App.Event`, đặt `// @ts-expect-error` ở dòng ngay trên, rồi bỏ chú thích đó sau khi nâng cả hai.

@@ -27,7 +27,7 @@
                         <a class="brand" href="{{ href(__site.rp + 'home') }}">
                             <span class="brand-mark"><Icon name="saola-mark" :size="26" :filled="true" :weight="0" color="inherit" /></span>
                             <span class="brand-name"><span class="logo-sao">Sao</span><span class="logo-la">la</span></span>
-                            <span class="brand-ver">v0.6</span>
+                            <span class="brand-ver">v0.9</span>
                         </a>
                         <nav class="topnav" aria-label="{{ trans('web.nav.menu') }}">
                             <a @class({ 'topnav-link': true, 'topnav-on': tab === 'home' }) href="{{ href(__site.rp + 'home') }}">{{ trans('web.nav.home') }}</a>

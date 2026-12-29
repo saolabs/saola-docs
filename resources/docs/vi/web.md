@@ -1,53 +1,50 @@
 ---
 title: Web (SSR + SPA + SEO)
-description: Quy trình build gói SSR MiniJinja và SPA Vite, cấu hình cache-busting, tối ưu SEO (meta, hreflang, sitemap, robots.txt) và xuất static SPA.
+description: Phát triển và build SSR MiniJinja cùng SPA Vite, tối ưu SEO (meta, hreflang, sitemap, robots.txt) và xuất static SPA.
 ---
 
 # Web (SSR + SPA + SEO)
 
 Đích `web` biên dịch các view `.sao` cho SSR phía Rust đồng thời đóng gói JavaScript và CSS qua Vite để trình duyệt nhận HTML tức thì kèm tương tác SPA mượt mà — mà **không bắt buộc** phải cài `saola-ui` hay SDK di động.
 
-## 1. Build gói Web
+## 1. Phát triển
 
 ```bash
-# Build dev (nhanh, chưa minify)
-cargo run -- saola:build web
-
-# Build production (minify JS/CSS qua Vite)
-cargo run -- saola:build web --release
+npm run dev
 ```
 
-Khi chạy `saola:build web`:
-1. `saola-kit` xuất bảng route runtime ra `storage/saola/dist-runtime.json`.
-2. `rust-saoc` biên dịch toàn bộ `.sao` trong context `web` sang:
-   - Template **MiniJinja**: `resources/views/web/` (và `resources/views/saolaui/` nếu có dùng `saola-ui`).
-   - Module **JS/TS**: `platforms/web/generated/js/`.
-3. Vite đóng gói tài nguyên tối ưu vào `public/saola/web/web.js` và `public/saola/web/web.css`.
+Lệnh này chạy cùng lúc server, hàng đợi, bộ biên dịch `.sao` và Vite. Lưu một tệp `.sao` là view được biên dịch, trang tải lại với HTML và script mới từ server. View nào biên dịch lỗi thì các dòng `sao` trong đầu ra cho biết vị trí. Kiểu được kiểm riêng bằng `saola check`.
 
-## 2. Chạy server & Cache-busting
+## 2. Build và chạy server
 
 ```bash
-# Phát triển cục bộ
-cargo run -- serve --host 127.0.0.1 --port 8030
-
-# Production
+saola build web
 cargo build --release
 ./target/release/my-app serve --host 0.0.0.0 --port 8030
 ```
 
-> [!TIP]
-> Trong `resources/views/_system/app.html`, luôn gắn tham số phiên bản `?v=...` cho `/saola/{{ saola_context }}/{{ saola_context }}.css?v=...` và `.js?v=...` mỗi lần phát hành để trình duyệt không dùng nhầm cache cũ sau khi cập nhật giao diện.
+`saola build web` làm hai việc:
 
-## 3. Xuất Static SPA (`sao-dist`)
+1. `saola compile` biến view của context `web` thành template **MiniJinja** trong `resources/views/web/` và module **TypeScript** trong `resources/js/saola/web/`. Commit cả hai; server chạy không cần Node.
+2. `npm run build` để Vite đóng gói `resources/js/web.ts` và `resources/saola/web/assets/css/app.css` vào `public/build/`.
+
+Khung `resources/views/_system/app.html` nạp gói đó bằng `vite([...])`. Tên tệp có mã băm nên trình duyệt không bao giờ ghép script cũ với HTML mới.
+
+> [!NOTE]
+> Dự án tạo bằng `saola-kit` cũ hơn 0.9 nạp `/saola/web/web.js` và `/saola/web/web.css` trong khung HTML. Cách đó vẫn build được, đầu ra ở `public/saola/web/`. Với dự án đó, thêm `?v=...` vào hai địa chỉ mỗi lần phát hành, và chạy `saola build web` sau mỗi lần sửa vì `npm run dev` không cập nhật hai tệp này.
+
+## 3. Xuất Static SPA (`saola dist`)
 
 Nếu bạn muốn host giao diện Web dưới dạng static SPA (Nginx, Cloudflare Pages, CDN) gọi về API Rust riêng:
 
 ```bash
-cargo run -q -- saola:export-dist
-SAOLA_DIST_API_URL=https://api.example.com npx sao-dist --app main:web --mode spa
+saola export-dist
+SAOLA_DIST_API_URL=https://api.example.com saola dist web
 ```
 
-`sao-dist` tự động chuyển router sang chế độ phù hợp, gắn `apiUrl` tuyệt đối và chuyển xác thực sang Bearer token.
+Tệp nằm trong `build/web`. Muốn một context luôn là bản tĩnh, đặt chế độ `spa` cho đích đó trong `sao.config.json` (`{ "context": "admin", "mode": "spa" }`) rồi dùng `saola build`.
+
+`saola dist` tự động chuyển router sang chế độ phù hợp, gắn `apiUrl` tuyệt đối và chuyển xác thực sang Bearer token. Trên server, cho phép origin của site trong `src/config/cors.rs`; nếu site còn ghi vào route của context `web` thì khai thêm trong `SameOrigin::new().trust([...])`.
 
 ## 4. Cấu hình chuẩn SEO (`meta`, `hreflang`, `sitemap.xml`, `robots.txt`)
 

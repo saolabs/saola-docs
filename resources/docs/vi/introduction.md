@@ -26,7 +26,7 @@ description: Tổng quan kỹ thuật về hệ sinh thái Saola: kiến trúc 6
 
 1. **Lần truy cập đầu tiên (SSR)**: Server Rust render sẵn HTML đầy đủ bằng MiniJinja kèm `@section('meta:...')`, `hreflang`, `/sitemap.xml` và `robots.txt` chuẩn SEO. Trình duyệt hiển thị ngay nội dung mà không cần gọi thêm API.
 2. **Hydrate tại chỗ**: `@saolabs/client` gắn listener sự kiện và khôi phục `@state`/`@computed` trực tiếp lên DOM sẵn có (không dùng Virtual DOM).
-3. **Điều hướng SPA & Đóng gói**: Chuyển trang trong cùng context chỉ tải JSON envelope (`{ data, view?, auth?, i18n? }`). Khi đóng gói bằng `sao-dist` (SPA tĩnh, Tauri, Electron hoặc Native), client tự động chuyển từ **Cookie + CSRF** sang **Bearer token** lưu trong kho bảo mật hệ điều hành.
+3. **Điều hướng SPA & Đóng gói**: Chuyển trang trong cùng context chỉ tải JSON envelope (`{ data, view?, auth?, i18n? }`). Khi đóng gói bằng `saola dist` (SPA tĩnh, Tauri, Electron hoặc Native), client tự động chuyển từ **cookie phiên** sang **Bearer token** lưu trong kho bảo mật hệ điều hành.
 
 ## Vòng đời một màn hình
 
@@ -89,10 +89,10 @@ function addTodo(): void {
 ### Bước 3: Biên dịch theo đúng đích bạn chọn
 
 ```bash
-cargo run -- saola:build web          # Web SSR MiniJinja + gói SPA Vite
-cargo run -- saola:build main:desktop # App Desktop (Tauri/Electron hoặc Rust native)
-cargo run -- saola:build main:ios     # App iOS (Tauri hoặc SwiftUI native thuần)
-cargo run -- saola:build main:android # App Android (Tauri hoặc Jetpack Compose native thuần)
+saola build web          # Web SSR MiniJinja + gói SPA Vite
+saola build main:desktop # App Desktop (Tauri/Electron hoặc Rust native)
+saola build main:ios     # App iOS (Tauri hoặc SwiftUI native thuần)
+saola build main:android # App Android (Tauri hoặc Jetpack Compose native thuần)
 ```
 
 ## Lộ trình đọc tài liệu đề xuất

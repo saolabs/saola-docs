@@ -1,6 +1,6 @@
 ---
 title: Làm việc với AI coding agent
-description: Cài bộ hướng dẫn và skill Saola bằng saola:agents, rồi thiết lập Claude Code, Codex, Cursor và các agent khác để viết đúng quy ước.
+description: Cài bộ hướng dẫn và skill Saola bằng saola agents, rồi thiết lập Claude Code, Codex, Cursor và các agent khác để viết đúng quy ước.
 ---
 
 # Làm việc với AI coding agent
@@ -12,14 +12,14 @@ description: Cài bộ hướng dẫn và skill Saola bằng saola:agents, rồi
 Sau khi đã thêm `saola-kit` và đăng ký `SaolaServiceProvider` (xem [Cài đặt](installation)), chạy tại thư mục chứa `Cargo.toml`:
 
 ```bash
-cargo run -- saola:agents
+saola agents
 ```
 
 Lệnh này làm ba việc:
 
 | Tạo ra | Nội dung |
 |---|---|
-| `.agents/saola/*.md` | Hướng dẫn trung lập với mọi agent: kiến trúc, context và trình bày, URL và xác thực, lập kế hoạch, cấu hình đa nền tảng, bố cục dự án, app native |
+| `.agents/saola/*.md` | Hướng dẫn trung lập với mọi agent: kiến trúc, context và trình bày, URL và xác thực, lập kế hoạch, cấu hình đa nền tảng, bố cục dự án, script, saola-ui, app native, phát hành |
 | `.claude/skills/saola-*/SKILL.md` | Skill cho Claude Code, mỗi skill trỏ về một hướng dẫn ở trên |
 | Một dòng trong `AGENTS.md` | Yêu cầu agent đọc `.agents/saola/README.md` (tạo `AGENTS.md` nếu chưa có) |
 
@@ -41,7 +41,7 @@ echo '@AGENTS.md' > CLAUDE.md
 
 ### Codex
 
-Codex đọc `AGENTS.md`, nên đã đi tới `.agents/saola/`. Skill theo dự án của Codex lại nằm ở `.agents/skills/`, còn `saola:agents` ghi vào `.claude/skills/`. Muốn gọi `$saola-plan`, chép sang:
+Codex đọc `AGENTS.md`, nên đã đi tới `.agents/saola/`. Skill theo dự án của Codex lại nằm ở `.agents/skills/`, còn `saola agents` ghi vào `.claude/skills/`. Muốn gọi `$saola-plan`, chép sang:
 
 ```bash
 mkdir -p .agents/skills && cp -R .claude/skills/saola-* .agents/skills/
@@ -64,8 +64,8 @@ Cách các công cụ tìm skill thay đổi theo phiên bản; khi khác mô t�
 ## Giao việc cho agent hiệu quả
 
 - Nói rõ context và nền tảng: "thêm trang đơn hàng cho context `admin`, chỉ web".
-- Yêu cầu agent tự kiểm: `cargo test`, `cargo run -- saola:build web`, `cargo run -- saola:config:show`.
-- Không cho sửa mã sinh ra: `platforms/*/generated/`, `public/saola/`, view đã biên dịch.
+- Yêu cầu agent tự kiểm: `saola check`, `cargo test`, `saola build web`, `saola config:show`.
+- Không cho sửa mã sinh ra: `platforms/*/generated/`, `public/build/`, `resources/js/saola/`, `resources/views/<context>/`.
 - Với giao diện, yêu cầu tra `COMPONENTS.md` của saola-ui thay vì đoán tên prop.
 
 ## Không dùng agent

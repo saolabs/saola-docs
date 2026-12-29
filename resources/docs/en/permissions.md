@@ -12,7 +12,7 @@ With the `permission` feature enabled on `saola-kit`, you declare route authoriz
 Enable `permission` in `Cargo.toml`:
 
 ```toml
-saola-kit = { version = "0.6", features = ["page", "tokens", "module", "permission"] }
+saola-kit = { version = "0.9", features = ["page", "tokens", "module", "permission"] }
 ```
 
 Implement `PermissionSubject` on your authenticatable user model:

@@ -1,22 +1,23 @@
 ---
 title: Các skill Saola
-description: saola-plan, saola-name, saola-config, saola-urls-and-auth, saola-ui và saola-native, khi nào dùng, cách gọi và kết quả trả về.
+description: saola-plan, saola-name, saola-config, saola-urls-and-auth, saola-script, saola-ui và saola-native, khi nào dùng, cách gọi và kết quả trả về.
 ---
 
 # Các skill Saola
 
-Mỗi skill là một tệp `SKILL.md` ngắn: phần `description` cho agent biết khi nào dùng, phần thân trỏ tới hướng dẫn đầy đủ trong `.agents/saola/`. Cài bằng `cargo run -- saola:agents` (xem [Làm việc với AI coding agent](ai-agents)).
+Mỗi skill là một tệp `SKILL.md` ngắn: phần `description` cho agent biết khi nào dùng, phần thân trỏ tới hướng dẫn đầy đủ trong `.agents/saola/`. Cài bằng `saola agents` (xem [Làm việc với AI coding agent](ai-agents)).
 
 | Skill | Dùng khi | Kết quả |
 |---|---|---|
 | `saola-plan` | Bắt đầu, mở rộng hoặc thiết kế lại ứng dụng | `docs/DESIGN_<slug>_<ngày>.md` đã được bạn duyệt, danh sách thư viện cần cài |
 | `saola-name` | Chưa có tên hoặc phân vân về tên | 3–5 tên đã kiểm registry và tên miền; slug, bundle id |
-| `saola-config` | Thêm context, nền tảng hoặc app (người dùng, quản trị) | `sao.config.json` sinh bằng CLI và đã kiểm bằng `saola:config:show` |
+| `saola-config` | Thêm context, nền tảng hoặc app (người dùng, quản trị) | `sao.config.json` sinh bằng CLI và đã kiểm bằng `saola config:show` |
 | `saola-urls-and-auth` | Viết link, form, gọi API, route, đăng nhập | Mã chỉ dùng `href()`, route có tên, đúng chế độ cookie/Bearer |
+| `saola-script` | Viết script của view hoặc module `.ts` dùng chung, hoặc sửa lỗi do `saola check` báo | Mã có kiểu, biên dịch được cho mọi nền tảng |
 | `saola-ui` | Dựng hoặc sửa màn hình | Dùng đúng component và prop của saola-ui |
 | `saola-native` | Sửa view/script/CSS chạy trên iOS, Android, desktop native; ký và phát hành | Không sửa `generated/`, web không đổi hành vi |
 
-> `saola-kit` 0.8 cài đủ sáu skill. Bản 0.7 chỉ có bốn skill đầu: nâng cấp rồi chạy lại `saola:agents`.
+> `saola-kit` 0.9 cài đủ bảy skill. Bản cũ hơn có ít hơn: nâng cấp rồi chạy lại `saola agents`.
 
 ## `saola-plan`: từ ý tưởng tới bản thiết kế
 
@@ -40,7 +41,7 @@ Agent đề xuất nhiều hướng tên, kiểm bằng lệnh thật (`cargo se
 /saola-config Thêm app quản trị riêng, desktop dùng Tauri.
 ```
 
-Agent dùng `saola:config:init`, `saola:context:add`, `saola:app:add`, `saola:app:target` rồi xác nhận bằng `saola:config:show`. Chi tiết ở [Cấu hình sao.config.json](configuration).
+Agent dùng `saola config:init`, `saola context:add`, `saola app:add`, `saola app:target` rồi xác nhận bằng `saola config:show`. Chi tiết ở [Cấu hình sao.config.json](configuration).
 
 ## `saola-urls-and-auth`: route và xác thực
 
@@ -50,7 +51,11 @@ Agent dùng `saola:config:init`, `saola:context:add`, `saola:app:add`, `saola:ap
 
 Quy tắc ở [URL & Route](url-and-routes) và [Xác thực](auth).
 
-## `saola-ui` và `saola-native`
+## `saola-script`, `saola-ui` và `saola-native`
+
+```text
+Dùng skill saola-script: chạy saola check và sửa hết lỗi trong resources/saola/app.
+```
 
 ```text
 Dùng skill saola-ui: dựng màn hình danh sách đơn hàng có tìm kiếm, phân trang và trạng thái rỗng.
@@ -71,7 +76,7 @@ description: Use before releasing this app to production.
 ---
 
 1. Run cargo test.
-2. Run cargo run -- saola:build web.
+2. Run saola build web.
 3. Follow docs/RELEASE.md.
 ```
 

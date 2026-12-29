@@ -7,7 +7,7 @@ description: Thư viện giao diện đa nền tảng từ một đặc tả JSO
 
 `saola-ui` là thư viện thành phần giao diện chính thức của hệ sinh thái Saola (`@use saolaui::...`). Mỗi thành phần xuất phát từ một đặc tả JSON duy nhất và được triển khai đồng bộ trên bốn nền tảng:
 
-- **Web**: `.sao` + CSS (`resources/sao/`)
+- **Web**: `.sao` + CSS (`sao/`)
 - **Apple (iOS & macOS)**: SwiftUI (`SaolaUI`)
 - **Android**: Jetpack Compose (`dev.saola.ui`)
 - **Linux & Windows**: Rust desktop (`saola-ui` feature `desktop` trên `saola-native`)
@@ -23,10 +23,10 @@ Thêm `saola-ui` vào `Cargo.toml` (hoặc chạy `cargo add saola-ui`):
 
 ```toml
 [dependencies]
-saola-ui = "0.2"
+saola-ui = "0.3"
 ```
 
-Khi chạy `saola:build`, `saola-kit` tự phát hiện mọi crate có `[package.metadata.saola] ui = "saolaui"`, ghi vào `storage/saola/ui-libraries.json`, rồi tự động nối CSS, gói Swift và module Gradle Android.
+Khi chạy `saola build`, `saola-kit` tự phát hiện mọi crate có `[package.metadata.saola] ui = "saolaui"`, ghi vào `storage/saola/ui-libraries.json`, rồi tự động nối CSS, gói Swift và module Gradle Android.
 
 ## Khung thích ứng (`Theme` và `Scaffold`)
 
@@ -82,4 +82,4 @@ Luôn dựng bộ chọn ngôn ngữ bằng `Menu` có `caret="true"` và `MenuI
 | Hành động & Nhập liệu | `Button`, `IconButton`, `Fab`, `TextField`, `SearchField`, `Select`, `Checkbox`, `Radio`, `Switch`, `Slider`, `DatePicker`, `Composer` |
 | Lớp phủ & Phản hồi | `Menu`, `MenuItem`, `Modal`, `Alert`, `Toast`, `Badge`, `Spinner`, `ProgressBar`, `Skeleton`, `Banner`, `EmptyState`, `Stat` |
 
-Bảng props, sự kiện và slot của cả 77 thành phần nằm ở `resources/COMPONENTS.md` trong `saola-ui` (sinh từ đặc tả).
+Bảng props, sự kiện và slot của cả 77 thành phần nằm ở `COMPONENTS.md` trong `saola-ui` (sinh từ đặc tả).

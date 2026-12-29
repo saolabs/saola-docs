@@ -29,10 +29,10 @@ cargo add saola-kit --features page,tokens
 ## 2. Sinh khung ứng dụng
 
 ```bash
-cargo run -- saola:install
+saola install
 ```
 
-`saola:install` tạo `src/saola.rs`, các context, màn hình mẫu và khung HTML `resources/views/_system/app.html`.
+`saola install` tạo `src/saola.rs`, các context, màn hình mẫu, khung HTML `resources/views/_system/app.html` và điểm vào cho trình duyệt `resources/js/web.ts` do Vite đóng gói.
 
 ## 3. Viết module
 
@@ -103,8 +103,8 @@ Tạo `resources/saola/web/views/modules/notes/index.sao`:
 @state title: string = ''
 
 <script setup lang="ts">
-    async function add() {
-        const res = await App.API.getHttpService().post(App.Router.href('web.notes.store'), { title })
+    async function add(): Promise<void> {
+        const res = await App.Http.post(App.Router.href('web.notes.store'), { title })
         if (res.status) {
             setItems(res.data)
             setTitle('')
@@ -135,15 +135,15 @@ Tạo `resources/saola/web/views/modules/notes/index.sao`:
 ## 5. Cấu hình, build, chạy
 
 ```bash
-cargo run -- saola:config:init --preset default --name Notes --id com.example.notes
+saola config:init --preset default --name Notes --id com.example.notes
 ```
 
 ```bash
-cargo run -- saola:add web
+saola add web
 ```
 
 ```bash
-cargo run -- saola:build web
+saola build web
 ```
 
 Skeleton lưu phiên và cache trong Postgres. Cách chuẩn: đặt `DATABASE_URL` trong `.env` rồi `cargo run -- migrate`. Chỉ để chạy thử bài này thì không cần database:
@@ -151,5 +151,7 @@ Skeleton lưu phiên và cache trong Postgres. Cách chuẩn: đặt `DATABASE_U
 ```bash
 SESSION_DRIVER=cookie CACHE_STORE=memory cargo run -- serve --host 127.0.0.1 --port 8000
 ```
+
+Khi còn sửa tiếp, `npm run dev` chạy server và biên dịch lại view cùng tài nguyên mỗi lần lưu.
 
 Mở `http://127.0.0.1:8000/notes`, thêm vài mục rồi tải lại trang: danh sách được render sẵn từ server.

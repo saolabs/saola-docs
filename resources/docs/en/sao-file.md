@@ -78,8 +78,8 @@ All declarations live **outside** `<script setup>` and `<template>`, in this ord
 - Always type parameters and return values; avoid `any`.
 - **Never touch DOM or browser globals** (`window`, `document`, `localStorage`, `fetch`) in shared `.sao` code because it also compiles to SwiftUI/Compose. Use:
   - `@state` / `@bind` for UI state.
-  - `App.Http`, `App.Router`, `App.Storage`, `App.Store`, `App.Auth`, `App.I18n`, `App.Native`.
-  - Put browser-only code in `*.web.ts` files and verify with `rust-saoc lint <file.sao>` and `sao-check`.
+  - `App.Http`, `App.Router`, `App.Storage`, `App.Store`, `App.Auth`, `App.Helper`, `App.Native`.
+  - Put browser-only code in `*.web.ts` files and verify with `saola check`.
 
 ## Layouts, blocks, and SEO meta
 
@@ -92,6 +92,11 @@ All declarations live **outside** `<script setup>` and `<template>`, in this ord
 ## Lint & type-check before building
 
 ```bash
-rust-saoc lint resources/saola/web/views/modules/todos/index.sao
-npx sao-check
+saola check
+```
+
+This one command looks for DOM use and syntax problems in every view, then type-checks the shared code. Name a file or folder to check only that part:
+
+```bash
+saola check resources/saola/web/views/modules/todos
 ```

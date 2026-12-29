@@ -13,22 +13,23 @@ Nếu dự án kéo hai phiên bản `laravel-rust` hoặc lệch phiên bản `
 cargo tree -d
 ```
 
-Đảm bảo `Cargo.toml` khớp phiên bản hệ sinh thái (ví dụ `laravel-rust = "0.4"`, `saola-kit = "0.8"`, `saola-ui = "0.3"` khi trỏ `../saola-ui`).
+Đảm bảo `Cargo.toml` khớp phiên bản hệ sinh thái (ví dụ `laravel-rust = "0.7"`, `saola-kit = "0.9"`, `saola-ui = "0.3"` khi trỏ `../saola-ui`).
 
 ## 2. Giao diện vỡ layout hoặc bấm không phản hồi sau khi deploy
 
-- **Thiếu cache-busting**: Nếu vừa deploy bản build mới mà trình duyệt vẫn giữ `web.css`/`web.js` cũ, JS cũ sẽ hydrate sai marker lên HTML SSR mới. Hãy gắn `?v=...` vào `<link>` và `<script>` trong `resources/views/_system/app.html`.
+- **Chỉ deploy một phần bản build**: `saola build web` ghi `public/build` và `resources/views/<context>` cùng lúc. Phải deploy cả hai từ cùng một lần build, nếu không script sẽ lệch với HTML của server.
+- **Thiếu cache-busting (dự án tạo trước `saola-kit` 0.9)**: khung HTML của các dự án này nạp `web.css` và `web.js` với tên cố định, nên cần gắn `?v=...` cho cả hai trong `resources/views/_system/app.html`. Từ 0.9 tên tệp đã kèm mã băm nên không cần nữa.
 - **View chưa bọc `_system/app.html`**: Kiểm tra mã nguồn HTML trang; nếu thiếu `<script type="module">`, thường do `rust-saoc` trên `PATH` quá cũ. Cập nhật rồi build lại:
   ```bash
   cargo install saola-compiler --force
-  cargo run -- saola:build web
+  saola build web
   ```
 
-## 3. Lỗi `rust-saoc lint` báo dùng `window`, `document`, `fetch`
+## 3. `saola check` báo dùng `window`, `document`, `fetch`
 
 Mã dùng chung trong `.sao` không được đụng DOM hay biến toàn cục trình duyệt vì còn biên dịch sang SwiftUI/Compose. Hãy:
 - Dùng `@state` / `@bind` thay cho thao tác DOM trực tiếp.
-- Dùng `App.Http` thay `fetch`, `App.Router` thay `window.location`, `App.Storage` thay `localStorage`.
+- Dùng `App.Http` thay `fetch`, `App.Router` thay `window.location`, và `App.Storage` thay `localStorage` trên iOS và Android ([trên web](state)).
 - Tách logic chỉ dành cho trình duyệt sang tệp `*.web.ts`.
 
 ## 4. Khởi động lỗi `cache store ... isn't defined`
@@ -49,7 +50,7 @@ Khi gặp lỗi `Routes outside the api context must be named with .name(..)`: t
 
 ## 7. Build bản dist bị từ chối vì đường dẫn viết cứng
 
-`sao-dist` chặn mọi `href="/x"`, `navigate('/x')`, `'/api/...'`. Thay bằng `href('<tên route>', params)` hoặc `App.Router.href(...)` / `App.Router.go(...)`. Xem [Quy tắc URL & Route](url-and-routes).
+`saola dist` chặn mọi `href="/x"`, `navigate('/x')`, `'/api/...'`. Thay bằng `href('<tên route>', params)` hoặc `App.Router.href(...)` / `App.Router.go(...)`. Xem [Quy tắc URL & Route](url-and-routes).
 
 ## 8. App Desktop / Mobile không gọi được API
 
@@ -59,6 +60,6 @@ Khi gặp lỗi `Routes outside the api context must be named with .name(..)`: t
    - Tauri (Windows): `http://tauri.localhost`
    - Electron: `app://saola`
 
-## 9. `saola:agents` báo `differs`
+## 9. `saola agents` báo `differs`
 
-Một tệp hướng dẫn trong `.agents/` hoặc `CLAUDE.md` đã được sửa cục bộ hoặc thuộc phiên bản cũ. Đổi tên hoặc backup tệp đó, chạy lại `cargo run -- saola:agents`, rồi đối chiếu hai bản.
+Một tệp hướng dẫn trong `.agents/` hoặc `CLAUDE.md` đã được sửa cục bộ hoặc thuộc phiên bản cũ. Đổi tên hoặc backup tệp đó, chạy lại `saola agents`, rồi đối chiếu hai bản.
