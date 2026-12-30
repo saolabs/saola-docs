@@ -159,7 +159,9 @@ With two or more apps each gets its own `platforms/<app>/...`, `build/<app>/...`
 
 ## Signing native apps
 
-| Folder | Key file (git-ignored) | CI environment variables |
+The signing keys go in `.env`; the `saola` commands add the missing lines. How to get each one: [Build & Release](build-release).
+
+| Folder | Key file instead of `.env` (git-ignored) | Variables in `.env` or CI |
 |---|---|---|
 | `platforms/apple` | `Signing.xcconfig`, copied from `Signing.example.xcconfig` | `SAOLA_APPLE_TEAM_ID`, `SAOLA_SIGN_IDENTITY`, `SAOLA_IOS_PROVISION_PROFILE` |
 | `platforms/android` | `keystore.properties`, copied from `keystore.properties.example` | `SAOLA_ANDROID_KEYSTORE`, `SAOLA_ANDROID_STORE_PASSWORD`, `SAOLA_ANDROID_KEY_ALIAS`, `SAOLA_ANDROID_KEY_PASSWORD` |

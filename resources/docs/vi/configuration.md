@@ -159,7 +159,9 @@ Với từ hai app trở lên, mỗi app có `platforms/<app>/...`, `build/<app>
 
 ## Ký ứng dụng native
 
-| Thư mục | Tệp khoá (đã gitignore) | Biến môi trường cho CI |
+Khoá ký điền trong `.env`; các lệnh `saola` tự thêm sẵn dòng còn thiếu. Cách lấy từng khoá: [Build & Phát hành](build-release).
+
+| Thư mục | Tệp khoá thay cho `.env` (đã gitignore) | Biến trong `.env` hoặc CI |
 |---|---|---|
 | `platforms/apple` | `Signing.xcconfig`, chép từ `Signing.example.xcconfig` | `SAOLA_APPLE_TEAM_ID`, `SAOLA_SIGN_IDENTITY`, `SAOLA_IOS_PROVISION_PROFILE` |
 | `platforms/android` | `keystore.properties`, chép từ `keystore.properties.example` | `SAOLA_ANDROID_KEYSTORE`, `SAOLA_ANDROID_STORE_PASSWORD`, `SAOLA_ANDROID_KEY_ALIAS`, `SAOLA_ANDROID_KEY_PASSWORD` |
