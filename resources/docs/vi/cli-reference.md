@@ -5,22 +5,21 @@ description: Lệnh saola từ đầu đến cuối: kiểm tra, biên dịch, c
 
 # Tham chiếu CLI
 
-Một lệnh `saola` dùng cho cả dự án. Chạy ở thư mục gốc, nơi có `Cargo.toml` và `sao.config.json`. Lệnh nằm trong `@saolabs/builder` từ bản 1.17:
+Một lệnh `saola` dùng cho cả dự án. Chạy ở thư mục bất kỳ trong dự án. Lệnh nằm trong `saola-compiler` từ bản 0.0.23:
 
 ```bash
-npm install -g @saolabs/builder
+cargo install saola-compiler
 saola --help
-saola --version     # builder và compiler mà dự án này đang dùng
+saola --version     # lệnh, builder và compiler mà dự án này đang dùng
 ```
 
-Lệnh cài toàn cục sẽ chạy đúng phiên bản dự án khoá trong `package.json`. Không cài toàn cục thì gọi `./node_modules/.bin/saola` hoặc qua script npm. Đừng dùng `npx saola`: gói npm tên `saola` không thuộc dự án này.
+Lệnh dùng đúng `@saolabs/builder` dự án khoá trong `package.json`. Nếu máy còn bản `saola` cài bằng npm từ trước, gỡ bằng `npm uninstall -g @saolabs/builder`. Đừng dùng `npx saola`: gói npm tên `saola` không thuộc dự án này.
 
 ## Hai loại lệnh
 
 - `check`, `compile`, `dist`, `web` và `config` là công cụ của builder.
-- Mọi tên khác là lệnh của chính ứng dụng, do `saola-kit` cung cấp: `saola build web` chạy `cargo run -- saola:build web`. Dạng dài này luôn dùng được, ví dụ khi dự án mới chưa cài gói npm nào.
-
-> Giữ dấu hai chấm trong `saola config:init` và `saola config:show`. `saola config init` (dấu cách) là công cụ riêng của builder cho dự án Laravel PHP: không ghi `serverViews` và `.env.production` mà dự án Rust cần.
+- Mọi tên khác là lệnh của chính ứng dụng, do `saola-kit` cung cấp: `saola build web` chạy `cargo run -- saola:build web`. Dạng dài này dùng được cả ở nơi chưa cài `saola`.
+- `saola new <tên>` tạo dự án mới, xem [Cài đặt](installation).
 
 ## Lệnh dùng hằng ngày
 

@@ -6,7 +6,7 @@ Created with `laravel new saola-docs --rust` and `saola install`.
 
 ## Run
 
-Needs Rust 1.99+, Node.js 22.12+, `rust-saoc` (`cargo install saola-compiler`) and the `saola` command (`npm install -g @saolabs/builder`).
+Needs Rust 1.99+, Node.js 22.12+, and the `saola` command with its compiler (`cargo install saola-compiler`).
 
 ```sh
 cp -n .env.example .env

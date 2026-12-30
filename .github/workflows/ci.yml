@@ -70,9 +70,11 @@ jobs:
             - name: Check formatting
               run: cargo fmt --check
 
-            - name: Build the .sao compiler
+            - name: Build the .sao compiler and the saola command
               working-directory: saola-compiler
-              run: cargo build --bin rust-saoc
+              run: |
+                  cargo build --bins
+                  echo "${{ github.workspace }}/saola-compiler/target/debug" >> "$GITHUB_PATH"
 
             - name: Install builder dependencies
               working-directory: builder

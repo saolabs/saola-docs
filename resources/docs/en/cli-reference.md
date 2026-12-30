@@ -5,22 +5,21 @@ description: The saola command from end to end: checking, compiling, configuring
 
 # CLI Reference
 
-One command, `saola`, covers the whole project. Run it from the project root, where `Cargo.toml` and `sao.config.json` live. It comes with `@saolabs/builder` 1.17 or newer:
+One command, `saola`, covers the whole project. Run it from any folder of the project. It comes with `saola-compiler` 0.0.23 or newer:
 
 ```bash
-npm install -g @saolabs/builder
+cargo install saola-compiler
 saola --help
-saola --version     # the builder and the compiler this project uses
+saola --version     # the command, the builder and the compiler this project uses
 ```
 
-The global command runs the version the project pins in `package.json`. Without a global install, use `./node_modules/.bin/saola` or an npm script. Do not use `npx saola`: the npm package named `saola` is not part of this project.
+It runs the `@saolabs/builder` the project pins in `package.json`. If an older `saola` from npm is still installed, remove it with `npm uninstall -g @saolabs/builder`. Do not use `npx saola`: the npm package named `saola` is not part of this project.
 
 ## Two kinds of commands
 
 - `check`, `compile`, `dist`, `web` and `config` are tools of the builder.
-- Every other name is a command of your application, provided by `saola-kit`: `saola build web` runs `cargo run -- saola:build web`. That long form always works, for example on a new project that has no npm packages yet.
-
-> Keep the colon in `saola config:init` and `saola config:show`. With a space, `saola config init` is the builder's own tool for Laravel PHP projects: it does not write `serverViews` or `.env.production`, which a Rust project needs.
+- Every other name is a command of your application, provided by `saola-kit`: `saola build web` runs `cargo run -- saola:build web`. That long form also works where `saola` is not installed.
+- `saola new <name>` creates a project, see [Installation](installation).
 
 ## Everyday commands
 

@@ -15,7 +15,7 @@ You do not need to install mobile SDKs or `saola-ui` for every project. Pick the
 
 ## Environment setup by OS
 
-Before creating a project, install **Rust 1.99+** (edition 2024), **Node.js 22.12+**, **Laravel CLI** (`laravel`), **Saola Compiler** (`rust-saoc`), and the **`saola` command** (npm package `@saolabs/builder`).
+Before creating a project, install **Rust 1.99+** (edition 2024), **Node.js 22.12+**, **Laravel CLI** (`laravel`), and the **`saola` command** with its compiler `rust-saoc` (crate `saola-compiler`).
 
 ### macOS
 
@@ -33,11 +33,8 @@ brew install node@22
 # 4. Laravel CLI (installs binary into ~/.laravel/bin)
 curl -fsSL https://laravel.com/install.sh | sh
 
-# 5. Saola Compiler (provides rust-saoc)
+# 5. The saola command and the rust-saoc compiler
 cargo install saola-compiler
-
-# 6. The saola command
-npm install -g @saolabs/builder
 ```
 
 - **For Apple Native (iOS & macOS)**: also install **Xcode** from the Mac App Store.
@@ -59,11 +56,10 @@ winget install OpenJS.NodeJS.LTS
 powershell -ExecutionPolicy Bypass -c "irm https://laravel.com/install.ps1 | iex"
 ```
 
-Open a new terminal window so `PATH` reloads, then install the compiler and the `saola` command:
+Open a new terminal window so `PATH` reloads, then install the `saola` command (the compiler comes with it):
 
 ```powershell
 cargo install saola-compiler
-npm install -g @saolabs/builder
 ```
 
 - **For Tauri Desktop**: Windows 10/11 includes **WebView2** (or install via `winget install Microsoft.EdgeWebView2Runtime`).
@@ -87,11 +83,8 @@ sudo apt install -y nodejs
 # 4. Laravel CLI (installs binary into ~/.laravel/bin)
 curl -fsSL https://laravel.com/install.sh | sh
 
-# 5. Saola Compiler
+# 5. The saola command and the rust-saoc compiler
 cargo install saola-compiler
-
-# 6. The saola command
-npm install -g @saolabs/builder
 ```
 
 - **For Tauri Desktop on Linux**: also install WebKitGTK & GTK dependencies:
@@ -108,11 +101,11 @@ Open a new terminal and verify all 5 commands work:
 rustc --version      # >= 1.99.0
 node --version       # >= v22.12.0
 laravel --version    # Laravel CLI
-rust-saoc --version  # saola-compiler
-saola --version      # @saolabs/builder and the compiler in use
+rust-saoc --version  # the compiler
+saola --version      # the saola command
 ```
 
-> The global `saola` runs the version each project pins in `package.json`. If you prefer not to install it globally, write `cargo run -- saola:install` instead of `saola install`, and so on: see the [CLI Reference](cli-reference). Do not use `npx saola`: the npm package named `saola` is not part of this project.
+> `saola` runs the `@saolabs/builder` each project pins in `package.json`. If an older `saola` from npm is still installed, remove it with `npm uninstall -g @saolabs/builder`. Where `saola` cannot be installed, write `cargo run -- saola:install` instead of `saola install`, and so on: see the [CLI Reference](cli-reference). Do not use `npx saola`: the npm package named `saola` is not part of this project.
 
 Install the official **[Saola for VS Code](https://marketplace.visualstudio.com/items?itemName=saolabs.saola-language-support)** extension:
 
@@ -124,7 +117,16 @@ code --install-extension saolabs.saola-language-support
 
 ## Base setup (shared across all paths)
 
-### 1. Create the app and add `saola-kit`
+### 1. Create the app
+
+```bash
+saola new my-app
+cd my-app
+```
+
+This creates a Laravel for Rust app, adds `saola-kit`, registers its provider and runs the `saola install` of step 2.
+
+To do it step by step, or to add Saola to an app you already have:
 
 ```bash
 laravel new my-app --rust

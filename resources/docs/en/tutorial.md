@@ -10,29 +10,15 @@ You will build a notes page: the server renders the list and a form adds items w
 ## 1. Create the project
 
 ```bash
-laravel new notes-app --rust
+saola new notes-app
 cd notes-app
 ```
 
-```bash
-cargo add saola-kit --features page,tokens
-```
+This creates a Laravel for Rust app, adds `saola-kit` and registers its provider in `src/app.rs`.
 
-Register the provider in `src/app.rs`, right after `Application::configure()`:
+## 2. The app skeleton
 
-```rust
-.with_providers(|providers| {
-    providers.add(saola_kit::SaolaServiceProvider::new());
-})
-```
-
-## 2. Scaffold the app
-
-```bash
-saola install
-```
-
-`saola install` creates `src/saola.rs`, the contexts, starter screens, the HTML shell `resources/views/_system/app.html` and the browser entry `resources/js/web.ts`, which Vite bundles.
+`saola new` has also run `saola install`, which creates `src/saola.rs`, the contexts, starter screens, the HTML shell `resources/views/_system/app.html` and the browser entry `resources/js/web.ts`, which Vite bundles.
 
 ## 3. Write the module
 

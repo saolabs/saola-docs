@@ -15,7 +15,7 @@ Không phải dự án nào cũng cần cài toàn bộ công cụ di động ha
 
 ## Cài đặt môi trường theo hệ điều hành
 
-Trước khi tạo dự án, máy cần có **Rust 1.99+** (edition 2024), **Node.js 22.12+**, **Laravel CLI** (`laravel`), **Saola Compiler** (`rust-saoc`) và **lệnh `saola`** (gói npm `@saolabs/builder`).
+Trước khi tạo dự án, máy cần có **Rust 1.99+** (edition 2024), **Node.js 22.12+**, **Laravel CLI** (`laravel`) và **lệnh `saola`** kèm trình biên dịch `rust-saoc` (gói `saola-compiler`).
 
 ### macOS
 
@@ -33,11 +33,8 @@ brew install node@22
 # 4. Laravel CLI (đặt binary vào ~/.laravel/bin)
 curl -fsSL https://laravel.com/install.sh | sh
 
-# 5. Saola Compiler (cung cấp lệnh rust-saoc)
+# 5. Lệnh saola và trình biên dịch rust-saoc
 cargo install saola-compiler
-
-# 6. Lệnh saola
-npm install -g @saolabs/builder
 ```
 
 - **Nếu build Apple Native (iOS & macOS)**: cài thêm **Xcode** từ App Store.
@@ -59,11 +56,10 @@ winget install OpenJS.NodeJS.LTS
 powershell -ExecutionPolicy Bypass -c "irm https://laravel.com/install.ps1 | iex"
 ```
 
-Mở lại cửa sổ terminal mới để `PATH` có hiệu lực, sau đó cài compiler và lệnh `saola`:
+Mở lại cửa sổ terminal mới để `PATH` có hiệu lực, sau đó cài lệnh `saola` (kèm trình biên dịch):
 
 ```powershell
 cargo install saola-compiler
-npm install -g @saolabs/builder
 ```
 
 - **Nếu build Desktop Tauri**: Windows 10/11 đã có sẵn **WebView2** (hoặc cài qua `winget install Microsoft.EdgeWebView2Runtime`).
@@ -87,11 +83,8 @@ sudo apt install -y nodejs
 # 4. Laravel CLI (đặt binary vào ~/.laravel/bin)
 curl -fsSL https://laravel.com/install.sh | sh
 
-# 5. Saola Compiler
+# 5. Lệnh saola và trình biên dịch rust-saoc
 cargo install saola-compiler
-
-# 6. Lệnh saola
-npm install -g @saolabs/builder
 ```
 
 - **Nếu build Desktop Tauri trên Linux**: cài thêm WebKitGTK & GTK:
@@ -108,11 +101,11 @@ Mở terminal mới và kiểm tra đủ 5 lệnh sau đều chạy được:
 rustc --version      # >= 1.99.0
 node --version       # >= v22.12.0
 laravel --version    # Laravel CLI
-rust-saoc --version  # saola-compiler
-saola --version      # @saolabs/builder và compiler đang dùng
+rust-saoc --version  # trình biên dịch
+saola --version      # lệnh saola
 ```
 
-> Lệnh `saola` cài toàn cục sẽ chạy đúng phiên bản mà từng dự án khoá trong `package.json`. Không muốn cài toàn cục thì viết `cargo run -- saola:install` thay cho `saola install`, tương tự với các lệnh khác: xem [Tham chiếu CLI](cli-reference). Đừng dùng `npx saola`: gói npm tên `saola` không thuộc dự án này.
+> Lệnh `saola` dùng đúng `@saolabs/builder` mà từng dự án khoá trong `package.json`. Nếu máy còn bản `saola` cài bằng npm từ trước, gỡ bằng `npm uninstall -g @saolabs/builder`. Ở nơi không cài được `saola` thì viết `cargo run -- saola:install` thay cho `saola install`, tương tự với các lệnh khác: xem [Tham chiếu CLI](cli-reference). Đừng dùng `npx saola`: gói npm tên `saola` không thuộc dự án này.
 
 Khuyến nghị cài extension **[Saola for VS Code](https://marketplace.visualstudio.com/items?itemName=saolabs.saola-language-support)**:
 
@@ -124,7 +117,16 @@ code --install-extension saolabs.saola-language-support
 
 ## Bước nền tảng (dùng chung cho mọi nhu cầu)
 
-### 1. Tạo dự án Laravel for Rust và thêm `saola-kit`
+### 1. Tạo dự án
+
+```bash
+saola new my-app
+cd my-app
+```
+
+Lệnh này tạo dự án Laravel for Rust, thêm `saola-kit`, đăng ký provider và chạy luôn `saola install` của bước 2.
+
+Muốn tự làm từng bước, hoặc thêm Saola vào dự án đã có:
 
 ```bash
 laravel new my-app --rust

@@ -10,29 +10,15 @@ Bài hướng dẫn này xây dựng một trang ghi chú: server render danh s�
 ## 1. Tạo dự án
 
 ```bash
-laravel new notes-app --rust
+saola new notes-app
 cd notes-app
 ```
 
-```bash
-cargo add saola-kit --features page,tokens
-```
+Lệnh này tạo dự án Laravel for Rust, thêm `saola-kit` và đăng ký provider trong `src/app.rs`.
 
-Đăng ký provider trong `src/app.rs`, ngay sau `Application::configure()`:
+## 2. Khung ứng dụng
 
-```rust
-.with_providers(|providers| {
-    providers.add(saola_kit::SaolaServiceProvider::new());
-})
-```
-
-## 2. Sinh khung ứng dụng
-
-```bash
-saola install
-```
-
-`saola install` tạo `src/saola.rs`, các context, màn hình mẫu, khung HTML `resources/views/_system/app.html` và điểm vào cho trình duyệt `resources/js/web.ts` do Vite đóng gói.
+`saola new` cũng đã chạy `saola install`. Lệnh đó tạo `src/saola.rs`, các context, màn hình mẫu, khung HTML `resources/views/_system/app.html` và điểm vào cho trình duyệt `resources/js/web.ts` do Vite đóng gói.
 
 ## 3. Viết module
 
