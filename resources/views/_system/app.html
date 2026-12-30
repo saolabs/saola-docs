@@ -27,6 +27,8 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/saola/{{ saola_context }}/{{ saola_context }}.css?v=202612251036">
   <script type="module" src="/saola/{{ saola_context }}/{{ saola_context }}.js?v=202612251036"></script>
+  {# `<link rel="stylesheet">` and `<style>` of the layout and the page #}
+  {% block head_assets %}{% endblock %}
 </head>
 <body>
   <div id="app-root" data-server-rendered="{{ 'true' if page_body else 'false' }}">{{ page_body }}</div>
