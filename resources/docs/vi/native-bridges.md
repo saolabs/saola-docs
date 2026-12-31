@@ -13,6 +13,7 @@ Khi biên dịch `.sao` trực tiếp thành SwiftUI, Jetpack Compose và Rust D
 |---|---|---|
 | `<tên>.native.ts` + `<tên>.ts` | Thay module dùng API DOM (`document`, `window`) hoặc gói npm web bằng mã tương thích native | Giữ nguyên chữ ký hàm export |
 | `<tên>.native.sao` + `<tên>.sao` | Thay riêng thành phần HTML/SVG phức tạp (vd code block tô màu cú pháp trên web vs `<pre>` gọn trên native) | Chỉ dùng cho **component**; không tách `layout.native.sao` vì `Scaffold` tự thích ứng |
+| Khối theo nền tảng: `<ios>`, `@only('ios', 'android')`, `<script ios setup>` | Khác nhau vài dòng giữa các nền tảng trong cùng một view | Xem mục bên dưới |
 | Thuộc tính `data-native-*` | Gợi ý hành vi riêng trên app native mà không ảnh hưởng DOM web | An toàn trong template dùng chung |
 | `declare function` + `*.native.swift` / `*.native.kt` | Gọi trực tiếp API phần cứng hoặc SDK iOS/Android từ `<script setup>` | Compiler liên kết thẳng tới symbol Swift/Kotlin của bạn |
 
@@ -25,6 +26,54 @@ views/components/
 ```
 
 Compiler tự chọn `.native.sao` khi chạy `native-build` trong khi bản Web vẫn dùng bản `.sao` bình thường.
+
+### Phần riêng cho một nền tảng trong cùng một view
+
+Cần `saola-compiler` 0.0.28 và `@saolabs/builder` 2.2. Có sáu tên, không phân biệt hoa thường: `web`, `ios`, `android`, `macos`, `linux`, `windows`. Phần không ghi tên nào thì dùng cho mọi nền tảng.
+
+```sao
+@only('macos', 'linux', 'windows')
+@const columns: number = 3
+@endonly
+@only('web', 'ios', 'android')
+@const columns: number = 1
+@endonly
+
+<script setup lang="ts">
+// mọi nền tảng
+</script>
+
+<script ios android setup lang="ts">
+// chỉ iOS và Android
+</script>
+
+<script setup="windows" lang="ts">
+// chỉ Windows, cách viết khác của <script windows setup>
+</script>
+
+<template>
+    @only('ios', 'macos')
+        <p>App Store</p>
+    @endonly
+    @androidonly
+        <p>Google Play</p>
+    @endandroidonly
+    <web>
+        <p>Thanh toán trên trang này</p>
+    </web>
+</template>
+
+<style ios>
+    p { font-weight: 600; }
+</style>
+```
+
+- **`web` là trang chạy trong trình duyệt**, kể cả trên điện thoại. App đóng gói tính theo hệ điều hành của nó: app Tauri trên Windows là `windows`, không phải `web`. iPad là `ios`.
+- Phần của nền tảng khác bị bỏ trước khi biên dịch, nên hai phần được trùng tên, như `columns` ở trên. Không có nhánh «còn lại»: viết `@only` với những tên còn lại.
+- Nhiều `<script setup>` trong một view gộp làm một. Hàm mà phần chung gọi tới thì nền tảng nào cũng phải có; `saola check` báo tên nền tảng còn thiếu.
+- `<script web setup>` được dùng DOM. Trong `<script>` không viết `@only`, hãy tách ra một thẻ `<script ios setup>`.
+- Mở bằng gì thì đóng bằng nấy: `</ios>`, `@endiosonly`, `@endonly`. Viết sai thì mọi bản build đều báo lỗi kèm số dòng.
+- Component không đặt tên `Web`, `Ios`, `Android`, `Macos`, `Linux`, `Windows`; đổi tên bằng `as`.
 
 ## 2. `SaolaValue` (dữ liệu động trên Swift & Kotlin)
 

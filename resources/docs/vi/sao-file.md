@@ -79,7 +79,7 @@ Mọi khai báo nằm **bên ngoài** `<script setup>` và `<template>`, theo đ
 - **Không đụng DOM hay biến toàn cục trình duyệt** (`window`, `document`, `localStorage`, `fetch`) trong mã dùng chung `.sao`, vì tệp này còn biên dịch sang SwiftUI/Compose. Hãy dùng:
   - `@state` / `@bind` cho giao diện.
   - `App.Http`, `App.Router`, `App.Storage`, `App.Store`, `App.Auth`, `App.Helper`, `App.Native`.
-  - Mã chỉ chạy trên trình duyệt thì tách vào tệp `*.web.ts`, rồi kiểm tra bằng `saola check`.
+  - Mã chỉ chạy trên trình duyệt thì đặt trong `<script web setup>` hoặc tệp `*.web.ts`, rồi kiểm tra bằng `saola check`. Phần riêng cho nền tảng khác xem [Native Bridges](native-bridges).
 
 ## Layout, Block và SEO Meta
 

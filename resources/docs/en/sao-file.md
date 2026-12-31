@@ -79,7 +79,7 @@ All declarations live **outside** `<script setup>` and `<template>`, in this ord
 - **Never touch DOM or browser globals** (`window`, `document`, `localStorage`, `fetch`) in shared `.sao` code because it also compiles to SwiftUI/Compose. Use:
   - `@state` / `@bind` for UI state.
   - `App.Http`, `App.Router`, `App.Storage`, `App.Store`, `App.Auth`, `App.Helper`, `App.Native`.
-  - Put browser-only code in `*.web.ts` files and verify with `saola check`.
+  - Put browser-only code in `<script web setup>` or a `*.web.ts` file and verify with `saola check`. For the other platforms see [Native Bridges](native-bridges).
 
 ## Layouts, blocks, and SEO meta
 

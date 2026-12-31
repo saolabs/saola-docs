@@ -13,6 +13,7 @@ When compiling `.sao` files directly into SwiftUI, Jetpack Compose, and native D
 |---|---|---|
 | `<name>.native.ts` + `<name>.ts` | Swap browser-only DOM/npm modules for native-compatible TypeScript stubs/implementations | Keep exported function signatures identical |
 | `<name>.native.sao` + `<name>.sao` | Replace complex HTML/SVG fragments (such as syntax-highlighted DOM vs plain native `<pre>`) | Use for focused **components**, never duplicate root `layouts/` (`Scaffold` adapts automatically) |
+| Platform blocks: `<ios>`, `@only('ios', 'android')`, `<script ios setup>` | A few lines that differ between platforms inside one view | See the section below |
 | `data-native-*` attributes | Hint native behavior inside shared views without affecting Web DOM | Safe inline annotation |
 | `declare function` + `*.native.swift` / `*.native.kt` | Call custom iOS/Android hardware or system APIs directly from `<script setup>` | Compiler binds generated views to your Swift/Kotlin symbols |
 
@@ -25,6 +26,54 @@ views/components/
 ```
 
 The compiler selects `code-block.native.sao` automatically during `native-build` while Web builds continue using `code-block.sao`.
+
+### Parts for one platform in the same view
+
+Needs `saola-compiler` 0.0.28 and `@saolabs/builder` 2.2. There are six names, in any case: `web`, `ios`, `android`, `macos`, `linux`, `windows`. What names no platform is for all of them.
+
+```sao
+@only('macos', 'linux', 'windows')
+@const columns: number = 3
+@endonly
+@only('web', 'ios', 'android')
+@const columns: number = 1
+@endonly
+
+<script setup lang="ts">
+// every platform
+</script>
+
+<script ios android setup lang="ts">
+// iOS and Android only
+</script>
+
+<script setup="windows" lang="ts">
+// Windows only, the same as <script windows setup>
+</script>
+
+<template>
+    @only('ios', 'macos')
+        <p>App Store</p>
+    @endonly
+    @androidonly
+        <p>Google Play</p>
+    @endandroidonly
+    <web>
+        <p>Pay on this page</p>
+    </web>
+</template>
+
+<style ios>
+    p { font-weight: 600; }
+</style>
+```
+
+- **`web` is a page in a browser**, on a phone too. A packaged app is its operating system: a Tauri app on Windows is `windows`, not `web`. An iPad is `ios`.
+- The parts of other platforms are removed before compiling, so two parts may use the same name, like `columns` above. There is no "else": write `@only` with the remaining names.
+- Several `<script setup>` of one view are merged. A function the shared part calls must exist on every platform; `saola check` names the ones that lack it.
+- `<script web setup>` may use the DOM. Never write `@only` inside `<script>`: use a separate `<script ios setup>`.
+- Close with the form that opened: `</ios>`, `@endiosonly`, `@endonly`. A mistake fails every build, with its line number.
+- A component cannot be called `Web`, `Ios`, `Android`, `Macos`, `Linux` or `Windows`; rename it with `as`.
 
 ## 2. `SaolaValue` (dynamic values in Swift & Kotlin)
 
