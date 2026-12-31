@@ -68,7 +68,7 @@ my-app/
 |---|---|
 | `src/saola.rs` | Cấu hình `SaolaServiceProvider`, các context (`web`, `api`, `app`) và danh sách module |
 | `src/modules/` | Các module Rust cài đặt `SaolaModule` (route và handler trả về page) |
-| `resources/saola/<context>/app/` | Service, helper phía client (xử lý dữ liệu, tương tác) dùng riêng cho context (cả web và các nền tảng khác); `_app/` cho code dùng chung mọi context |
+| `resources/saola/<context>/app/` | Service, helper phía client (xử lý dữ liệu, tương tác) dùng riêng cho context (cả web và các nền tảng khác); code dùng chung mọi context đặt ở `resources/saola/_common/`, nhập bằng `@common/…` |
 | `resources/saola/<context>/views/` | Toàn bộ layout, component và trang `.sao` của từng context |
 | `resources/saola/<context>/assets/css/` | Stylesheet được `@saolabs/builder` và `rust-saoc native-build` tự động nạp |
 | `lang/<locale>/<context>.json` | Kho từ điển bản dịch cấp riêng cho từng context (`trans('web.nav.home')`) |

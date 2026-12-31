@@ -68,7 +68,7 @@ my-app/
 |---|---|
 | `src/saola.rs` | Configures `SaolaServiceProvider`, contexts (`web`, `api`, `app`) and registered modules |
 | `src/modules/` | Rust feature modules implementing `SaolaModule` (routes + page handlers) |
-| `resources/saola/<context>/app/` | Client-side services and helpers (data handling, interaction) for that context across web and other platforms (`_app/` for shared code) |
+| `resources/saola/<context>/app/` | Client-side services and helpers (data handling, interaction) for that context across web and other platforms (code shared by every context goes in `resources/saola/_common/`, imported as `@common/…`) |
 | `resources/saola/<context>/views/` | `.sao` layouts, components and module pages for each context |
 | `resources/saola/<context>/assets/css/` | Stylesheets auto-discovered by `@saolabs/builder` and `rust-saoc native-build` |
 | `lang/<locale>/<context>.json` | Translation dictionaries served per context (`trans('web.nav.home')`) |

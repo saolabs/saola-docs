@@ -34,7 +34,7 @@ It runs the `@saolabs/builder` the project pins in `package.json`. If an older `
 ### `saola check`
 
 ```bash
-saola check                        # resources/saola, with types for app/ and _app/
+saola check                        # resources/saola, with types for app/ and _common/
 saola check resources/saola/web    # only this folder, types included
 ```
 

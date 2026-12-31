@@ -34,7 +34,7 @@ Lệnh dùng đúng `@saolabs/builder` dự án khoá trong `package.json`. Nế
 ### `saola check`
 
 ```bash
-saola check                        # resources/saola, kèm kiểm kiểu cho app/ và _app/
+saola check                        # resources/saola, kèm kiểm kiểu cho app/ và _common/
 saola check resources/saola/web    # chỉ thư mục này, có kiểm kiểu
 ```
 
