@@ -28,5 +28,6 @@ Thumbs.db
 /resources/views/web
 /resources/views/app
 /resources/views/mobile
+/resources/views/saolaui
 /storage/saola/
 /storage/app/*.sqlite*
