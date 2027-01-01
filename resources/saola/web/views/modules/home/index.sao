@@ -38,19 +38,31 @@
                     </div>
                     <div class="hero-metrics">
                         <div class="hero-metric">
-                            <span class="hero-metric-val">{{ trans('web.home.m1_val') }}</span>
+                            <div class="hero-metric-head">
+                                <span class="hero-metric-icon"><Icon name="sparkles" :size="14" color="inherit" /></span>
+                                <span class="hero-metric-val">{{ trans('web.home.m1_val') }}</span>
+                            </div>
                             <span class="hero-metric-lbl">{{ trans('web.home.m1_lbl') }}</span>
                         </div>
                         <div class="hero-metric">
-                            <span class="hero-metric-val">{{ trans('web.home.m2_val') }}</span>
+                            <div class="hero-metric-head">
+                                <span class="hero-metric-icon"><Icon name="globe" :size="14" color="inherit" /></span>
+                                <span class="hero-metric-val">{{ trans('web.home.m2_val') }}</span>
+                            </div>
                             <span class="hero-metric-lbl">{{ trans('web.home.m2_lbl') }}</span>
                         </div>
                         <div class="hero-metric">
-                            <span class="hero-metric-val">{{ trans('web.home.m3_val') }}</span>
+                            <div class="hero-metric-head">
+                                <span class="hero-metric-icon"><Icon name="gauge" :size="14" color="inherit" /></span>
+                                <span class="hero-metric-val">{{ trans('web.home.m3_val') }}</span>
+                            </div>
                             <span class="hero-metric-lbl">{{ trans('web.home.m3_lbl') }}</span>
                         </div>
                         <div class="hero-metric">
-                            <span class="hero-metric-val">{{ trans('web.home.m4_val') }}</span>
+                            <div class="hero-metric-head">
+                                <span class="hero-metric-icon"><Icon name="grid" :size="14" color="inherit" /></span>
+                                <span class="hero-metric-val">{{ trans('web.home.m4_val') }}</span>
+                            </div>
                             <span class="hero-metric-lbl">{{ trans('web.home.m4_lbl') }}</span>
                         </div>
                     </div>
@@ -62,12 +74,12 @@
                     <div class="runs">
                         <span class="runs-label">{{ trans('web.home.runs_on') }}</span>
                         <div class="runs-list">
-                            <span class="runs-item">{{ trans('web.home.platforms.web') }}</span>
-                            <span class="runs-item">{{ trans('web.home.platforms.windows') }}</span>
-                            <span class="runs-item">{{ trans('web.home.platforms.linux') }}</span>
-                            <span class="runs-item">{{ trans('web.home.platforms.macos') }}</span>
-                            <span class="runs-item">{{ trans('web.home.platforms.ios') }}</span>
-                            <span class="runs-item">{{ trans('web.home.platforms.android') }}</span>
+                            <span class="runs-item"><span class="runs-dot"></span><span>{{ trans('web.home.platforms.web') }}</span></span>
+                            <span class="runs-item"><span class="runs-dot"></span><span>{{ trans('web.home.platforms.windows') }}</span></span>
+                            <span class="runs-item"><span class="runs-dot"></span><span>{{ trans('web.home.platforms.linux') }}</span></span>
+                            <span class="runs-item"><span class="runs-dot"></span><span>{{ trans('web.home.platforms.macos') }}</span></span>
+                            <span class="runs-item"><span class="runs-dot"></span><span>{{ trans('web.home.platforms.ios') }}</span></span>
+                            <span class="runs-item"><span class="runs-dot"></span><span>{{ trans('web.home.platforms.android') }}</span></span>
                         </div>
                     </div>
                 </div>
