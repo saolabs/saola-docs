@@ -5,11 +5,19 @@ async fn home_renders_in_every_language(app: Application) {
     app.get("/")
         .await
         .assert_ok()
-        .assert_see("One codebase. Every platform.");
+        .assert_see("One codebase. Every platform.")
+        .assert_see("Flutter")
+        .assert_see("React Native")
+        .assert_see("Next.js / React")
+        .assert_see("Vue / Nuxt")
+        .assert_see("107.77 KB");
     app.get("/vi")
         .await
         .assert_ok()
-        .assert_see("Một codebase. Mọi nền tảng.");
+        .assert_see("Một codebase. Mọi nền tảng.")
+        .assert_see("Flutter")
+        .assert_see("So sánh hệ sinh thái")
+        .assert_see("107.77 KB");
 }
 
 #[laravel::test]
