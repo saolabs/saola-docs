@@ -28,6 +28,7 @@ trap 'rm -rf "$WORK"' EXIT
 git clone --quiet . "$WORK/src"
 mkdir "$WORK/out"
 (cd "$WORK/src" && cp .env.example .env && npm ci --no-audit --no-fund --loglevel=error && npm run -s build)
+perl -pi -e "s/\\?v=[0-9A-Za-z._-]+/?v=$REV/g" "$WORK/src/resources/views/_system/app.html"
 
 # Cross-compiled in a container of this computer's own architecture: emulating x86_64 takes ten times longer.
 docker run --rm -v "$WORK/src":/src:ro -v "$WORK/out":/out -v "$APP-rel-target":/target \
