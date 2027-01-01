@@ -84,7 +84,7 @@ Expired entries are removed when they are read.
 
 ### On the web
 
-Up to `@saolabs/client` 1.22.0, `App.Storage` in the browser is the same in-memory store as `App.Store`: its values are gone after a reload. To keep a setting there, use the `StorageService` the client exports, in a module of your own. It writes to `localStorage`, which the tabs of a site share:
+Up to `@saolabs/client` 1.22.1, `App.Storage` in the browser is the same in-memory store as `App.Store`: its values are gone after a reload. To keep a setting there, use the `StorageService` the client exports, in a module of your own. It writes to `localStorage`, which the tabs of a site share:
 
 ```ts
 // resources/saola/_common/prefs.ts

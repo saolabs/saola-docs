@@ -21,7 +21,7 @@ Every Saola runtime (`@saolabs/client`, Tauri/Electron, iOS/macOS SwiftUI, and A
 | `App.Logger` | Structured logging to the console / `os.Logger` / `android.util.Log`, with a 500-entry history |
 | `App.Native` | Device features: files, camera, clipboard, sharing, location, biometrics, notifications, audio |
 
-> **Up to `@saolabs/client` 1.22.0**, two services fall short in the browser: `App.Storage` keeps its values in memory only, so they are gone after a reload ([State & Storage](state) shows how to keep a setting), and `App.Logger` does not exist, so a script that calls it stops there.
+> **Up to `@saolabs/client` 1.22.1**, two services fall short in the browser: `App.Storage` keeps its values in memory only, so they are gone after a reload ([State & Storage](state) shows how to keep a setting), and `App.Logger` does not exist, so a script that calls it stops there.
 
 ## HTTP wire protocol & response envelopes
 

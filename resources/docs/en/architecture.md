@@ -64,7 +64,7 @@ All three UI runtimes (`@saolabs/client`, SwiftUI `SaolaNative`, and Compose `Sa
    - Jetpack Compose reads Snapshot `mutableIntStateOf` counters (`authRevision`, `localeRevision`, `storeRevision`) inside getters so UI recomposes automatically.
 5. **Three-tier Storage Separation**:
    - **Secrets (`SaolaAuth.store`)**: Keychain (`AfterFirstUnlockThisDeviceOnly`) / Android Keystore AES-GCM / Tauri keychain. Never written to `localStorage`, `UserDefaults`, plain `SharedPreferences`, or SSR HTML.
-   - **Persistent (`App.Storage`)**: JSON key-value store (`UserDefaults` / `SharedPreferences`) with per-key TTL in **seconds**. In the browser, up to `@saolabs/client` 1.22.0, it is in memory only ([details](state)).
+   - **Persistent (`App.Storage`)**: JSON key-value store (`UserDefaults` / `SharedPreferences`) with per-key TTL in **seconds**. In the browser, up to `@saolabs/client` 1.22.1, it is in memory only ([details](state)).
    - **In-memory (`App.Store`)**: reactive session RAM store with lazy TTL in **minutes**, `onExpire` hooks, and batched `subscribe`.
 6. **I18n Header Sync**:
    - Catalogs, fallback order, `:key`/`:KEY`/`:Key` single-pass interpolation, and CLDR pluralization are verified against shared golden vectors (`spec/vectors/i18n.json`).

@@ -84,7 +84,7 @@ Mục hết hạn được dọn khi đọc tới.
 
 ### Trên web
 
-Tới `@saolabs/client` 1.22.0, `App.Storage` trên trình duyệt chính là kho trong bộ nhớ của `App.Store`: tải lại trang là mất. Muốn giữ một thiết lập ở đó, dùng `StorageService` mà client xuất ra, đặt trong một module của bạn. Nó ghi vào `localStorage`, nơi các tab của cùng một site dùng chung:
+Tới `@saolabs/client` 1.22.1, `App.Storage` trên trình duyệt chính là kho trong bộ nhớ của `App.Store`: tải lại trang là mất. Muốn giữ một thiết lập ở đó, dùng `StorageService` mà client xuất ra, đặt trong một module của bạn. Nó ghi vào `localStorage`, nơi các tab của cùng một site dùng chung:
 
 ```ts
 // resources/saola/_common/prefs.ts

@@ -64,7 +64,7 @@ Cả ba runtime giao diện (`@saolabs/client`, SwiftUI `SaolaNative` và Compos
    - Jetpack Compose đọc bộ đếm Snapshot `mutableIntStateOf` (`authRevision`, `localeRevision`, `storeRevision`) trong getter để tự recompose.
 5. **Tách biệt 3 tầng lưu trữ**:
    - **Bí mật (`SaolaAuth.store`)**: Keychain (`AfterFirstUnlockThisDeviceOnly`) / Android Keystore AES-GCM / Tauri keychain. Không bao giờ ghi vào `localStorage`, `UserDefaults`, `SharedPreferences` thường hay HTML SSR.
-   - **Lưu bền vững (`App.Storage`)**: JSON (`UserDefaults` / `SharedPreferences`) có TTL tính bằng **giây**. Trên trình duyệt, tới `@saolabs/client` 1.22.0, giá trị chỉ nằm trong bộ nhớ ([chi tiết](state)).
+   - **Lưu bền vững (`App.Storage`)**: JSON (`UserDefaults` / `SharedPreferences`) có TTL tính bằng **giây**. Trên trình duyệt, tới `@saolabs/client` 1.22.1, giá trị chỉ nằm trong bộ nhớ ([chi tiết](state)).
    - **RAM phản ứng (`App.Store`)**: chỉ sống trong phiên chạy, TTL tính bằng **phút**, hook `onExpire` và gộp `subscribe` (batch).
 6. **Đồng bộ I18n & Header**:
    - Thứ tự fallback, nội suy `:key`/`:KEY`/`:Key` một lượt và số nhiều CLDR được đối chiếu bằng golden vector (`spec/vectors/i18n.json`).

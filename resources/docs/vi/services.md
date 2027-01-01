@@ -21,7 +21,7 @@ Mọi runtime của Saola (`@saolabs/client`, Tauri/Electron, SwiftUI iOS/macOS 
 | `App.Logger` | Ghi log có cấu trúc qua console / `os.Logger` / `android.util.Log`, kèm lịch sử 500 dòng |
 | `App.Native` | Tính năng thiết bị: tệp, máy ảnh, clipboard, chia sẻ, vị trí, sinh trắc học, thông báo, âm thanh |
 
-> **Tới `@saolabs/client` 1.22.0**, hai dịch vụ còn thiếu trên trình duyệt: `App.Storage` chỉ giữ giá trị trong bộ nhớ nên tải lại trang là mất (cách giữ một thiết lập có ở trang [State & Lưu trữ](state)), và chưa có `App.Logger`, nên script gọi nó sẽ dừng tại đó.
+> **Tới `@saolabs/client` 1.22.1**, hai dịch vụ còn thiếu trên trình duyệt: `App.Storage` chỉ giữ giá trị trong bộ nhớ nên tải lại trang là mất (cách giữ một thiết lập có ở trang [State & Lưu trữ](state)), và chưa có `App.Logger`, nên script gọi nó sẽ dừng tại đó.
 
 ## Giao thức HTTP & Phong bì phản hồi chuẩn
 
