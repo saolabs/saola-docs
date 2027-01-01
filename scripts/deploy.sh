@@ -60,9 +60,10 @@ mkdir -p storage/app storage/logs
 python3 -c "import sqlite3; sqlite3.connect('$DEST/storage/app/docs.sqlite').backup(sqlite3.connect('storage/app/docs.sqlite'))"
 chown -R "$APP:$APP" .
 chmod 755 . "$APP"
-as_app() { setpriv --reuid="$APP" --regid="$APP" --init-groups "$@"; }
-as_app "./$APP" migrate --force </dev/null
-as_app "./$APP" serve --host 127.0.0.1 --port "$PORT" >storage/logs/try.log 2>&1 &
+# An array, not a function: `$!` must be the app itself for the trap to stop it.
+as_app=(setpriv --reuid="$APP" --regid="$APP" --init-groups)
+"${as_app[@]}" "./$APP" migrate --force </dev/null
+"${as_app[@]}" "./$APP" serve --host 127.0.0.1 --port "$PORT" >storage/logs/try.log 2>&1 &
 trap 'kill $! 2>/dev/null || true; wait' EXIT
 # In production the server only answers to the host of APP_URL.
 get() { curl -s --max-time 20 -H "Host: ${ORIGIN#*://}" -H 'X-Forwarded-Proto: https' "$@"; }
