@@ -23,14 +23,48 @@ description: Settings, Resource/CRUD, media, ngôn ngữ và giao diện quản 
 cargo add saola-admin --features database-postgres
 ```
 
-Giao diện không chép vào dự án: `saola compile` trộn nguồn của gói (mặc định ở thư mục anh em `../saola-admin`, đổi bằng `SAOLA_ADMIN_DIR`) với view riêng của dự án. Khai báo ở `serverViews.contexts.admin` trong [sao.config.json](configuration); cần `@saolabs/builder` từ 1.18.
+Bản 0.5 cần `laravel-rust` 0.7 và `saola-kit` 0.9.
+
+Crate mang theo cả giao diện, và `saola compile` trộn phần đó với view của dự án. Không phải chép gì: một liên kết tên `.saola-admin` (đừng đưa vào git) trỏ tới crate mà Cargo đã tải. Tạo nó bằng một script nhỏ:
+
+```bash
+#!/usr/bin/env bash
+# scripts/link-admin.sh: point .saola-admin at the copy of saola-admin in Cargo.lock
+set -euo pipefail
+cd "$(dirname "$0")/.."
+dir="${SAOLA_ADMIN_DIR:-$(cargo metadata --format-version 1 --locked | node -e '
+  const { packages } = JSON.parse(require("fs").readFileSync(0, "utf8"))
+  const { manifest_path } = packages.find((p) => p.name === "saola-admin")
+  console.log(require("path").dirname(manifest_path))')}"
+ln -sfn "$(cd "$dir" && pwd)" .saola-admin
+```
+
+Gọi script này trước mọi bước đọc giao diện: `predev`, `prebuild:sao`, `prebuild` và `precheck` trong `package.json`. Muốn sửa một bản của gói ngay trên máy thì đặt `SAOLA_ADMIN_DIR=../saola-admin` cho lệnh đó.
+
+Sau đó liệt kê các nguồn trong [sao.config.json](configuration), gói đứng trước. Thư mục đứng sau thắng:
+
+```json
+{
+  "serverViews": {
+    "contexts": {
+      "admin": [
+        ".saola-admin/resources/saola/admin/themes/{theme}/views",
+        "resources/saola/admin/themes/{theme}/views",
+        "resources/saola/admin/views"
+      ]
+    }
+  }
+}
+```
+
+Trong `vite.config.ts` và `tsconfig.json`, trỏ tên import `@sao/admin` tới `.saola-admin/resources/saola/admin`.
 
 ## Ranh giới gói và dự án
 
 | Gói giữ | Dự án cung cấp |
 |---|---|
-| View, TypeScript, CSS của theme; hợp đồng JSON; khoá lang `admin.*` | Model `User` và guard, quyền (`ResourceAuthorizer`, `RecordGuard`) |
-| Khung, trang Settings, media, ngôn ngữ | Menu, nhóm Settings, định nghĩa resource, màn nghiệp vụ riêng |
+| View, TypeScript, CSS của theme; hợp đồng JSON; tên các khoá lang `admin.*` | Model `User` và guard, quyền (`ResourceAuthorizer`, `RecordGuard`) |
+| Khung, trang Settings, media, ngôn ngữ | Menu, nhóm Settings, định nghĩa resource, màn nghiệp vụ riêng, và chữ của các khoá đó trong `lang/<locale>/admin.json` |
 | Tên view `admin.pages.*` | URL, tên route, middleware, migration các bảng `saola_*` |
 
 Dự án hiện thực trait `saola_admin::panel::AdminHost` một lần, rồi gọi `panel::page`, `panel::home`, `panel::settings_show` từ handler của mình.

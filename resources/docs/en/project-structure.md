@@ -5,7 +5,7 @@ description: Where Rust modules, .sao views, stylesheets, translations and gener
 
 # Project Structure
 
-A Saola project combines a standard Laravel for Rust backend with organized context folders for frontend views, assets, translations and native platform wrappers.
+A Saola project combines a standard Laravel for Rust backend with organized context folders for frontend views, assets, translations and native platform wrappers. `saola install` creates the first files; the other folders appear as you need them.
 
 ## Repository layout
 
@@ -31,18 +31,21 @@ my-app/
 │   │   │   └── app.html
 │   │   └── web/              # Compiled templates (do not edit)
 │   └── saola/
-│       └── web/
-│           ├── app/
-│           ├── assets/
-│           │   └── css/
-│           │       └── app.css
-│           └── views/
-│               ├── components/
-│               ├── layouts/
-│               │   └── site.sao
-│               └── modules/
-│                   └── home/
-│                       └── index.sao
+│       ├── _common/          # Code every context shares
+│       ├── web/
+│       │   ├── app/
+│       │   ├── assets/
+│       │   │   └── css/
+│       │   │       └── app.css
+│       │   └── views/
+│       │       ├── components/
+│       │       ├── layouts/
+│       │       │   └── site.sao
+│       │       └── modules/
+│       │           └── home/
+│       │               └── index.sao
+│       ├── app/              # Same folders as web/
+│       └── mobile/
 ├── platforms/
 │   ├── web/
 │   │   └── generated/        # Build output (do not edit)
@@ -55,6 +58,7 @@ my-app/
 │   └── saola/
 │       ├── dist-runtime.json
 │       └── ui-libraries.json
+├── tsconfig.json             # Needed to translate scripts for iOS, macOS and Android
 └── src/
     ├── app.rs
     ├── saola.rs
@@ -66,7 +70,7 @@ my-app/
 
 | Path | Purpose |
 |---|---|
-| `src/saola.rs` | Configures `SaolaServiceProvider`, contexts (`web`, `api`, `app`) and registered modules |
+| `src/saola.rs` | Configures `SaolaServiceProvider`, contexts (`web`, `app`, `mobile`, `api`) and registered modules |
 | `src/modules/` | Rust feature modules implementing `SaolaModule` (routes + page handlers) |
 | `resources/saola/<context>/app/` | Client-side services and helpers (data handling, interaction) for that context across web and other platforms (code shared by every context goes in `resources/saola/_common/`, imported as `@common/…`) |
 | `resources/saola/<context>/views/` | `.sao` layouts, components and module pages for each context |
@@ -81,8 +85,8 @@ my-app/
 
 ## Context view naming
 
-View names use dot notation rooted at the context's `views/` directory:
+A view name is the context, then the path inside its `views/` folder, joined with dots:
 
-- `resources/saola/web/views/layouts/site.sao` → `layouts.site` (`__layout__ + 'site'`)
-- `resources/saola/web/views/components/docs-nav.sao` → `components.docs-nav` (`__component__ + 'docs-nav'`)
+- `resources/saola/web/views/layouts/site.sao` → `web.layouts.site` (`__layout__ + 'site'`)
+- `resources/saola/web/views/components/docs-nav.sao` → `web.components.docs-nav` (`__component__ + 'docs-nav'`)
 - `resources/saola/web/views/modules/docs/show.sao` → `web.modules.docs.show`

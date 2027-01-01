@@ -8,6 +8,7 @@ laravel::db::migrations!(fn migrations = "database/migrations");
 
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
+        .with_middleware(|middleware, _| saola_kit::origin::SameOrigin::new().install(middleware))
         .with_providers(|providers| {
             providers.add(crate::saola::provider());
         })

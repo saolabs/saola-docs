@@ -7,6 +7,8 @@ description: Chuẩn hóa phân trang offset/cursor (PageParams, PageResult, Cur
 
 Hai module `saola_kit::repository` và `saola_kit::masks` cung cấp sẵn cấu trúc phân trang đồng nhất và lớp chuyển đổi DTO an toàn, giúp API lẫn trang `.sao` không bao giờ làm rò rỉ cột nội bộ hay thông tin cá nhân (email, số điện thoại, khóa bí mật).
 
+`masks` có sẵn. Phần phân trang cần bật feature `repository`: `cargo add saola-kit --features repository`.
+
 ## 1. Phân trang theo trang (`PageParams` & `PageResult`)
 
 `PageParams` tự động chuẩn hóa giới hạn an toàn (`page >= 1`, `per_page` giới hạn trong `1..=100` theo `MAX_PER_PAGE`, mặc định `DEFAULT_PER_PAGE = 20`):
@@ -51,12 +53,13 @@ let cursor = CursorParams::new(query.before, query.after, query.limit.unwrap_or(
 Biến đổi model database sang dữ liệu công khai bằng trait `Mask<T>`, `.mask_with::<M>()` và `mask_all`:
 
 ```rust
+use laravel::str::Uuid;
 use saola_kit::masks::{Mask, MaskExt, PiiMask, mask_all};
 use serde::Serialize;
 
 #[derive(Serialize)]
 pub struct PublicUser {
-    pub id: i64,
+    pub id: Uuid,
     pub name: String,
     pub masked_email: String,
 }

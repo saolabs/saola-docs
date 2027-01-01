@@ -91,7 +91,7 @@ saola config:init \
 
 | Preset | Contexts created | Target mapping |
 |---|---|---|
-| `native` | `web`, `app` | Web (SSR), macOS/iOS (SwiftUI), Android (Compose), desktop (native Rust) |
+| `native` | `web`, `app` | Web (SSR), macOS/iOS (SwiftUI), Android (Compose), Windows/Linux (the early [`native` engine](desktop)) |
 | `unified` | `web` | Web (SSR), Desktop (Tauri), Mobile (Tauri) all sharing `web` |
 | `default` | `web`, `app` | Web (SSR), Desktop (`app` via Tauri), Mobile (`app` via Tauri) |
 | `split-mobile` | `web`, `app`, `mobile` | Separate `mobile` context extending `app` |

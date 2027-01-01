@@ -61,10 +61,10 @@ Vì nhánh `@if` và `#foreach` phụ thuộc vào giá trị state, state **ph�
 
 Khi trang con kế thừa layout (`@extends(__layout__ + 'site')`), server render khung layout chứa các `BlockOutlet` (`s:bo:...`) và lấp nội dung từ `@block` của trang:
 
-1. `ViewManager.discoverChainViewId(mountRoot, excludeIds)` dò `viewId` của layout từ comment `<!--s:v:{id}-s-->` trong container trước khi render layout.
+1. `ViewManager.discoverChainViewId(...)` tìm `viewId` của layout trước khi render layout: trong dữ liệu server gửi kèm trang, không có thì từ comment `<!--s:v:{id}-s-->` trong container.
 2. Nạp `commitData()` cho cả layout và trang con.
 3. Layout nhận khung HTML ngoài và các `BlockOutlet`.
-4. `BlockManager.mountAllHydrate()` khớp block theo tên và chạy hydrate nội dung con ngay bên trong cặp marker của `BlockOutlet` (không xóa DOM).
+4. `BlockManager.hydrateViewBlocks(viewId)` khớp block theo tên và chạy hydrate nội dung con ngay bên trong cặp marker của `BlockOutlet` (không xóa DOM). `SectionManager.hydrateViewSections(viewId)` làm việc tương tự cho `@section` và `@yield`.
 5. `start()` chạy kích hoạt cho layout, các block và trang con.
 
 ## 5. Thẻ metadata khởi động SSR (`data-ref="saola-ssr"`)

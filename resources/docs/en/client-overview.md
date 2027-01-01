@@ -1,6 +1,6 @@
 ---
 title: Web Client (@saolabs/client)
-description: Architecture, ESM entry points, bootstrap lifecycle, standalone mounts, plugins, middleware guards and testing in @saolabs/client.
+description: How the browser runtime starts, what it exports, middleware and guards, plugins, and testing compiled views.
 ---
 
 # Web Client (`@saolabs/client`)
@@ -13,11 +13,11 @@ description: Architecture, ESM entry points, bootstrap lifecycle, standalone mou
 
 | Import path | Exports |
 |---|---|
-| `@saolabs/client` | Core app bootstrap, `ViewManager`, `ViewController`, `Router`, `HttpService`, `BearerAuthClient`, `StoreService`, `StorageService`, `EventService`, `LoggerService` |
+| `@saolabs/client` | `App`, the short names `href`, `go`, `text`, `trans`, `defineBundle`, `authMiddleware`, `guestMiddleware`, and the classes behind `App` such as `Router`, `ViewManager`, `HttpService`, `StorageService`, `LoggerService` |
 | `@saolabs/client/plugins` | `createPlugin`, `pluginManager` for modular runtime extensions |
-| `@saolabs/client/testing` | `mount`, `mountView`, `nextFrame`, `Harness` for DOM/jsdom component testing |
+| `@saolabs/client/testing` | `mount`, `mountView`, `nextFrame`, `visibleText` for DOM/jsdom component testing |
 
-> Always import with explicit extensions when referencing compiled ESM view modules, and run in a DOM or `jsdom` environment (server SSR runs in Rust MiniJinja, not Node).
+> The package needs a DOM: a browser, or `jsdom` in tests. The server renders with MiniJinja in Rust, not with Node.
 
 ## Bootstrap & runtime lifecycle
 
@@ -27,51 +27,73 @@ The entry `resources/js/web.ts` registers the compiled views and calls `App.star
    - Picks up context mode (`ssr` vs packaged `dist`), `routes`, `auth` mode (`cookie` or `bearer` + `apiUrl`), `i18n` catalogs (`scope`, `revision`, `messages`), and SSR hydration payload (`data-ref="saola-ssr"`).
 2. **Initialize services on `App`**:
    - Registers `App.Router` (History API on web, Hash mode when configured for static dist), `App.Http`, `App.Auth`, `App.Helper` (translations), `App.Store`, `App.Storage`, `App.Event`, and `App.Native`.
-   - When `auth.mode === 'bearer'`, restores tokens from `KeychainTokenStorage` (Tauri/Electron) or memory before first render.
+   - When `auth.mode === 'bearer'`, reads the stored tokens (the system keychain in Tauri, `safeStorage` in Electron, memory elsewhere) and asks the server who they belong to.
    - When `auth.mode === 'cookie'`, activates `AuthTabSync` across tabs via `BroadcastChannel` + focus/visibility checks.
 3. **Mount or hydrate entry view**:
    - On SSR HTML (`data-server-rendered="true"`): `ViewManager.hydrateView()` binds states and claims DOM markers in place.
    - On SPA shells / packaged dist: fetches initial route data (if `@await`) and mounts the compiled `View` class via `ViewManager`.
 
-## Standalone mounts & theme sharing
+## DOM islands & theme sharing
 
-You can mount compiled `.sao` components programmatically into any container (or DOM island):
+A rich text editor, a map or a chart library builds the elements inside its box by itself. Give it an empty element marked `data-sao-preserve-children`:
 
-```ts
-import { mountView } from '@saolabs/client'
-import TodoWidget from './compiled/todo-widget.js'
+```sao
+@import({ openEditor } from '@web/app/services/editor.web')
 
-const handle = mountView(TodoWidget, { initial: [] }, '#widget-root')
-// Later:
-handle.destroy()
+<script web setup lang="ts">
+let close: (() => void) | null = null
+
+function mounted(): void {
+    close = openEditor(document.getElementById('editor'))
+}
+
+function unmounted(): void {
+    close?.()
+}
+</script>
+
+<template>
+    <div id="editor" data-sao-preserve-children="true"></div>
+</template>
 ```
+
+Code that touches the DOM goes in a file named `*.web.ts`, here `editor.web.ts`; `saola check` refuses it elsewhere. Saola keeps the element's own attributes up to date and leaves everything inside it alone. The library owns that part, so close it when the view goes away.
 
 When loading external runtime themes (`admin-theme` / `theme` bundles), configure Vite to externalize `@saolabs/client` (`build.rollupOptions.external: ['@saolabs/client']`) so host app and dynamically loaded theme modules share one singleton `App` instance, router, and store.
 
 ## Client middleware & navigation guards
 
-Forms and views can register composable guards without overwriting host `beforeEach` handlers:
+Middleware runs before a page opens, and one definition serves many pages. Name it in `resources/saola/_common/bootstrap.ts` (for every context) or `resources/saola/web/app/bootstrap.ts` (for `web`):
 
-```sao
-<script setup lang="ts">
-let removeGuard: (() => void) | null = null
+```ts
+import { authMiddleware, defineBundle, href } from '@saolabs/client'
 
-function mounted(): void {
-    removeGuard = App.Router.addNavigationGuard((to, from) => {
-        if (hasUnsavedChanges) {
-            return window.confirm('Discard unsaved edits?')
-        }
-        return true
-    })
-}
-
-function unmounted(): void {
-    removeGuard?.()
-}
-</script>
+export default defineBundle({
+    name: 'app',
+    middleware: {
+        aliases: {
+            auth: authMiddleware({ redirect: () => href('web.login') }),
+            verified: ({ app }) => app.Auth.user()?.['verified'] === true || { redirect: href('web.verify') },
+        },
+    },
+})
 ```
 
-Returning `false` aborts navigation before unmounting the current screen and automatically restores the previous URL for both History and Hash routers (including browser Back/Forward actions).
+Then put the name on the route in Rust, after `.page(...)`: `.client_middleware("auth")`. `guestMiddleware` is the reverse of `authMiddleware`, for a login page.
+
+A middleware receives `{ app, router, to, from, url, signal }` and may be `async`:
+
+| It returns | The client |
+|---|---|
+| Nothing, or `true` | Opens the page |
+| `false` | Stays on the current page |
+| `{ redirect: address }` | Opens that page instead |
+
+Words after a colon are passed on: `.client_middleware("role:editor")` calls `role` with `'editor'` as its second argument. Next to `aliases`, `global` lists the names that run on every page, `groups` gives one name to several, and `routes` assigns them by route name.
+
+> Middleware saves the person a detour; it does not protect anything. iOS and Android screens do not run it and a browser can skip it, so the server must check too.
+
+For a guard that belongs to one screen, such as a form with unsaved changes, see [Router](router).
 
 ## Plugins (`@saolabs/client/plugins`)
 
@@ -84,10 +106,10 @@ import { createPlugin, pluginManager } from '@saolabs/client/plugins'
 const http = new HttpService()
 
 pluginManager
-    .register(createPlugin('analytics-timeout', () => {
+    .register(createPlugin('api-timeout', () => {
         http.setTimeout(5000)
     }))
-    .install('analytics-timeout')
+    .install('api-timeout')
 ```
 
 ## Testing compiled components (`@saolabs/client/testing`)

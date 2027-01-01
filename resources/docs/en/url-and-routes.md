@@ -10,7 +10,7 @@ URL prefixes, localized slugs, domains, and packaged API origins are **routing c
 ## 1. The three non-negotiable rules
 
 1. **Never hardcode internal URLs inside `.sao` views or view scripts.**
-   Every `<a href>`, `<form action>`, programmatic navigation, and API request must resolve through `href(name, params)`, `App.Router.href(name, params)`, or `App.Router.go(name, params)`:
+   Every `<a href>`, `<form action>`, programmatic navigation, and API request must resolve through `href(name, params)` or `go(name, params)`:
 
    ```sao
    {{-- Wrong --}}
@@ -19,7 +19,7 @@ URL prefixes, localized slugs, domains, and packaged API origins are **routing c
 
    {{-- Right --}}
    <a href="{{ href('web.todos.index') }}">Todos</a>
-   <button @click(App.Http.get(App.Router.href('api.todos.index')))>Load</button>
+   <button @click(App.Http.get(href('api.todos.index')))>Load</button>
    ```
 
 2. **Every route must be named (`<context>.<module>.<action>`).**
@@ -28,12 +28,12 @@ URL prefixes, localized slugs, domains, and packaged API origins are **routing c
    Never concatenate strings like `'/api/todos/' + id`. Pass parameters so optional segments and percent-encoding are handled cleanly:
 
    ```ts
-   App.Router.href('api.todos.update', { id: todo.id })
+   href('api.todos.update', { id: todo.id })
    ```
 
-### Shorter names in scripts
+### In scripts
 
-From `saola-compiler` 0.0.22, `@saolabs/client` 1.21.0, `@saolabs/builder` 1.19.0 and `saola-native` 0.4.14, a view script calls `href`, `go`, `text` and `trans` directly:
+A view script calls `href`, `go`, `text` and `trans` directly:
 
 ```ts
 function open(id: string): void {
@@ -41,7 +41,7 @@ function open(id: string): void {
 }
 ```
 
-There is nothing to import in a `.sao` file; a `.ts` module writes `import { href, go } from '@saolabs/client'`. On older releases, write `App.Router.href(...)` and `App.Router.go(...)`, which keep working.
+There is nothing to import in a `.sao` file; a `.ts` module writes `import { href, go } from '@saolabs/client'`. `App.Router.href(...)` and `App.Router.go(...)` do the same; they are the only spelling before `saola-compiler` 0.0.22 and `@saolabs/client` 1.21.0.
 
 ### Intentional exceptions (`sao-allow-url`)
 
@@ -70,15 +70,18 @@ Configure `productionUrl` and `apiUrl` in `sao.config.json` or environment varia
 ```json
 {
   "dist": {
-    "contexts": {
-      "web": {
-        "productionUrl": "https://app.example.com",
-        "apiUrl": "https://api.example.com"
-      }
+    "productionUrl": "https://app.example.com",
+    "apiUrl": "https://api.example.com"
+  },
+  "contexts": {
+    "admin": {
+      "dist": { "productionUrl": "https://admin.example.com" }
     }
   }
 }
 ```
+
+`dist` holds the values for every context; `contexts.<name>.dist` replaces them for one. The same settings come from the environment, read from `.env`, `.env.production` and the shell, in that order:
 
 - `SAOLA_DIST_API_URL`: origin prepended to `href('api.*')` in packaged builds and native apps.
 - `SAOLA_DIST_PRODUCTION_URL` / `SAOLA_DIST_<CONTEXT>_PRODUCTION_URL`: SPA origin for cross-context links (links into a hash-routed SPA automatically format as `https://.../#/path`).

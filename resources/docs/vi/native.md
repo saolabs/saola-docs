@@ -5,7 +5,7 @@ description: Cách rust-saoc biên dịch thẳng view .sao, CSS và TypeScript 
 
 # App Native (SwiftUI & Compose)
 
-Khác với các giải pháp bọc WebView, Saola biên dịch trực tiếp view `.sao`, CSS và module TypeScript sang **SwiftUI** (iOS & macOS) và **Jetpack Compose** (Android), chạy trên runtime `saola-native` và bộ thành phần `saola-ui`.
+Khác với các giải pháp bọc WebView, Saola biên dịch trực tiếp view `.sao`, CSS và module TypeScript sang **SwiftUI** (iOS & macOS) và **Jetpack Compose** (Android), chạy trên runtime `saola-native` và bộ thành phần `saola-ui`. Với Windows và Linux, hãy đóng gói cùng các view đó bằng Tauri: xem [Desktop](desktop).
 
 ## Kiến trúc đường ống biên dịch native
 
@@ -21,7 +21,7 @@ Bộ xuất SwiftUI             Bộ xuất Compose
      ▼                           ▼
 SaolaNative (Swift)         saolanative (Kotlin)
 - SaolaRouter / Routes      - SaolaRouter / Routes
-- SaolaHttp + Keychain      - SaolaHttp + EncryptedPrefs
+- SaolaHttp + Keychain      - SaolaHttp + Keystore
 - jsmod chạy tập con TS     - SaolaPageData + i18n
 ```
 
@@ -86,13 +86,15 @@ saola build main:macos --no-installer
 
 | Nhóm | Hỗ trợ trực tiếp trên Native | Lưu ý / Lối thay thế |
 |---|---|---|
-| CSS bố cục | `display: flex`, `flex-direction`, `gap`, `align-items`, `justify-content`, `flex: 1`, `display: grid` (`repeat(N, minmax(0, 1fr))`), `margin`, `padding` | Tránh `flex-wrap`, `linear-gradient`, `backdrop-filter`, `position: absolute` cho bố cục chính |
+| CSS bố cục | `display: flex`, `flex-direction`, `gap`, `align-items`, `justify-content`, `flex: 1`, `display: grid` (`repeat(N, minmax(0, 1fr))`), `margin`, `padding` | Tránh `flex-wrap`, `linear-gradient` và `backdrop-filter`. `position` có quy tắc riêng: xem [Native bridges](native-bridges) |
 | CSS hiển thị | Màu sắc, `var(--...)`, `@media (prefers-color-scheme: dark)`, `@media (max-width: ...)`, `border`, `border-radius`, kiểu chữ | Dùng viền đồng nhất các cạnh khi đi kèm `border-radius` |
-| Thẻ HTML | `div`, `section`, `header`, `footer`, `nav`, `article`, `h1`–`h3`, `p`, `span`, `a`, `button`, `form`, `input`, `textarea`, `select`, `img`, `<svg>` tĩnh | Dùng `saolaui::*` cho `Scaffold`, `Menu`, `NavBar`, `TopAppBar`, `IconButton` |
+| Thẻ HTML | `div`, `section`, `header`, `footer`, `nav`, `article`, `h1`–`h3`, `p`, `span`, `a`, `button`, `form`, `input`, `textarea`, `select`, `label`, `img`, `table`, `details`, `pre`, `<svg>` tĩnh | Dùng `saolaui::*` cho `Scaffold`, `Menu`, `NavBar`, `TopAppBar`, `IconButton`. `iframe`, `video`, `audio`, `canvas` và `dialog` không được vẽ; muốn hiện một trang web thì dùng `saolaui::WebView` |
 | Script | Hàm, hằng, arrow function và class, import tệp `.ts` của dự án, `@state`, `@computed`, `App.Router/Http/Auth/Store/Storage/Helper/Native` | Lời gọi DOM (`document`, `window`) không làm gì và có cảnh báo; `Intl` lỗi khi chạy. Hãy tách phần đó vào cặp `.native.ts` / `.native.sao`. Muốn dịch module thì dự án phải có `tsconfig.json` |
 
-## Lối riêng cho native (web bỏ qua)
+## Lối riêng cho từng nền tảng (web bỏ qua phần native)
 
-1. **`data-native-model="tenState"`**: Biến phần tử `contenteditable` thành ô nhập nhiều dòng hai chiều gắn với `@state tenState: string`.
-2. **`<tên>.native.ts`**: Đặt cạnh `<tên>.ts` với cùng export khi service bọc DOM hoặc thư viện npm chỉ chạy trên trình duyệt.
-3. **`<tên>.native.sao`**: Đặt cạnh `<tên>.sao` cho widget phức tạp thuần trình duyệt (trình soạn code, khung PDF, cảnh 3D). Không tách riêng cho layout.
+1. **Khối theo nền tảng ngay trong cùng tệp `.sao`** (`saola-compiler` 0.0.28+): khi khác vài dòng giữa các nền tảng, dùng `<ios>…</ios>`, `@only('ios', 'android') … @endonly`, `@iosonly … @endiosonly`, `<script ios setup>` hoặc `<style ios>` với 6 tên chuẩn `web`, `ios`, `android`, `macos`, `linux`, `windows`.
+2. **Thanh tab kính lỏng gốc trên iOS 26+**: `SaolaRoot` (`saola-native` 0.4.16+) tự bọc `NavigationStack` trong `UITabBarController` gốc để `saolaui::NavBar` dùng trực tiếp hiệu ứng Liquid Glass hệ thống.
+3. **`data-native-model="tenState"`**: Biến phần tử `contenteditable` thành ô nhập nhiều dòng hai chiều gắn với `@state tenState: string`.
+4. **`<tên>.native.ts`**: Đặt cạnh `<tên>.ts` với cùng export khi service bọc DOM hoặc thư viện npm chỉ chạy trên trình duyệt.
+5. **`<tên>.native.sao`**: Đặt cạnh `<tên>.sao` cho widget phức tạp thuần trình duyệt (trình soạn code, khung PDF, cảnh 3D). Không tách riêng cho layout.

@@ -56,7 +56,7 @@ npm run dev
 | `unified` | Mọi nền tảng dùng context `web` |
 | `split-mobile` | Desktop dùng `app`, mobile dùng `mobile` |
 | `per-platform` | Desktop, iOS, Android mỗi nơi một context |
-| `native` | Giao diện native: SwiftUI (macOS, iOS), Compose (Android), native (Windows, Linux) |
+| `native` | Giao diện native: SwiftUI (macOS, iOS) và Compose (Android). Windows và Linux dùng [engine `native`](desktop) còn sơ khai |
 | `multi-app` | Hai app `user` và `admin`, bundle id riêng; web admin là SPA |
 
 Cờ khác: `--api-url` (địa chỉ API của bản đóng gói), `--force` (ghi đè context trùng tên), `--config` (đường dẫn tệp khác), `-n` (không hỏi).

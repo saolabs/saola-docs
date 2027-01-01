@@ -26,7 +26,6 @@ pub fn provider() -> SaolaServiceProvider {
         .with_context(
             ContextSpec::new("admin")
                 .with_prefix("/admin")
-                .with_guard("admin")
                 .with_target(ContextTarget::WebHydrate),
         )
         .with_context(
@@ -38,15 +37,21 @@ pub fn provider() -> SaolaServiceProvider {
 }
 ```
 
-### `ContextTarget` options
+### What a `ContextSpec` can say
 
-| `ContextTarget` | Behavior |
+| Method | Effect |
 |---|---|
-| `WebHydrate` | Serves SEO-ready SSR HTML on initial browser loads and JSON envelopes (`{ data, view, auth, i18n }`) for SPA & native requests |
-| `SpaShell` | Serves an empty shell HTML on browser loads and fetches view data dynamically from the client |
-| `Api` | JSON-only routes without view rendering |
+| `.with_prefix("/admin")` | URL prefix of every route in the context |
+| `.with_hosts(["admin.example.com"])` | Serves the context on its own domain; `href()` from another context then gives the full address |
+| `.with_target(ContextTarget::Api)` | A JSON API for callers with a token: Laravel's `api` middleware group, no session, no pages to package |
+| `.json_only()` | Always answers JSON, errors included, while keeping the web session: for an API that the website and the apps share, see [Authentication](auth) |
+| `.with_as("backoffice")` | First part of the route names, when it should differ from the context's name |
+| `.with_priority(10)` | Registers the context before those with a lower number |
+| `.with_links_rule(ContextLinksRule::Private)` | Keeps the context's route names out of what other contexts send to the browser |
 
-You can also scope a context by host/subdomain (`.with_domain("admin.example.com")`) so `href()` automatically generates absolute cross-domain URLs when linking between contexts.
+`ContextTarget::WebHydrate` is the default: server-rendered HTML on the first load, then the JSON envelope (`{ data, view, auth, locale, site }`) for the SPA and for apps. `SpaOnly` and `Native` behave the same on the server; they only state what the context is for.
+
+A context has no guard of its own here. Protect its routes with middleware or [permissions](permissions); the `guard` in `sao.config.json` tells a packaged app which sign-in it uses.
 
 ## Presentation modes & directory layout
 
@@ -83,6 +88,8 @@ Every context lives under `resources/saola/{context}/` using one of three presen
 
 A context can extend another context (`mobile --extends app`): views, components, and layouts not overridden in `mobile` fall back cleanly to `app`. This keeps shared business components DRY while allowing target-specific screen overrides.
 
+Code that several contexts share without inheriting goes in `resources/saola/_common/` and is imported as `@common/…`.
+
 ## Mapping contexts to apps & presets in `sao.config.json`
 
 `sao.config.json` connects logical contexts to buildable products (`apps`) and targets (`web`, `desktop`, `macos`, `windows`, `linux`, `mobile`, `ios`, `android`):
@@ -98,12 +105,14 @@ saola config:init \
 
 | Preset | Contexts created | Target mapping |
 |---|---|---|
-| `native` | `web`, `app` | Web SSR + native SwiftUI (iOS/macOS), Compose (Android), native Rust (Windows/Linux) |
-| `default` | `web` (`theme`), `app` (`standalone`) | `web -> ssr`, `desktop -> app (tauri)`, `mobile -> app (tauri)` |
-| `unified` | `web` (`theme`) | Web SSR, Desktop Tauri, and Mobile Tauri all built from `web` |
+| `native` | `web`, `app` | Web SSR, SwiftUI (iOS/macOS), Compose (Android), and the early [`native` engine](desktop) on Windows/Linux |
+| `default` | `web`, `app` | `web -> ssr`, `desktop -> app (tauri)`, `mobile -> app (tauri)` |
+| `unified` | `web` | Web SSR, Desktop Tauri, and Mobile Tauri all built from `web` |
 | `split-mobile` | `web`, `app`, `mobile` (`extends app`) | Separate `desktop` and `mobile` Tauri/native contexts |
 | `per-platform` | `web`, `desktop`, `ios`, `android` | Dedicated context per platform |
-| `multi-app` | `web`, `app`, `admin`, `admin_mobile` | Two deliverable apps (`user` and `admin`) with separate bundle IDs and guards |
+| `multi-app` | `web`, `app`, `mobile` (`extends app`), `admin`, `admin_mobile` (`extends admin`) | Two deliverable apps with separate bundle IDs and guards |
+
+Every preset creates `standalone` contexts; to make one a `theme` context, write its entry again with `saola context:add web --mode theme --theme aurora --force`.
 
 ### CLI management commands
 

@@ -3,6 +3,7 @@
     "type": "module",
     "scripts": {
         "build": "saola build web",
+        "check": "saola check",
         "dev": "npm run build && cargo run -q -- serve --host 127.0.0.1 --port 8030",
         "dist:runtime": "saola export-dist",
         "dist:app": "npm run dist:runtime && saola dist --app main:desktop --mode app",
@@ -12,10 +13,10 @@
         "tauri": "tauri"
     },
     "dependencies": {
-        "@saolabs/client": "^1.18.1"
+        "@saolabs/client": "^1.22.0"
     },
     "devDependencies": {
-        "@saolabs/builder": "file:../builder",
+        "@saolabs/builder": "^2.2.0",
         "@tauri-apps/cli": "^2.13.1",
         "vite": "^7.0.0"
     },

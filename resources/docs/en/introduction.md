@@ -14,9 +14,9 @@ description: Technical overview of the Saola ecosystem: the 6 pillars, SSR/SPA h
 | Piece | Role | When do you need it? |
 |---|---|---|
 | **`saola-kit`** | Rust backend, Contexts (`web`, `admin`, `api`), `SaolaModule`, `SaolaPage`, MiniJinja SSR, Auth/RBAC, `saola:*` CLI | **Always** (core foundation) |
-| **`.sao` & `rust-saoc`** | Write views once (`@prop`, `@state`, `@computed`, templates, typed TS) and compile to targets | **Always** when using `.sao` views |
+| **`.sao` & `rust-saoc`** | Write views once (`@props`, `@state`, `@computed`, templates, typed TS) and compile to targets | **Always** when using `.sao` views |
 | **`@saolabs/client`** | Browser runtime: SSR hydration, history/hash router, reactive state, HTTP & i18n | **Web, Tauri & Electron** |
-| **`saola-ui`** | 77 adaptive UI components (`Theme`, `Scaffold`, `Button`, `Menu`...) from one JSON spec | **Optional** for Web/Tauri/Electron; **used for True Native** |
+| **`saola-ui`** | Adaptive UI components (`Theme`, `Scaffold`, `Button`, `Menu`...) from one JSON spec | **Optional** for Web/Tauri/Electron; **used for True Native** |
 | **`saola-tauri` / `@saolabs/electron`** | OS secure storage bridges & app shell packaging | **When packaging with Tauri or Electron** |
 | **`saola-native`** | Native Swift, Kotlin & Rust desktop runtime (`SaolaRouter`, `SaolaHttp`, Keychain, biometrics...) | **When building True Native** (SwiftUI / Compose) |
 
@@ -26,7 +26,7 @@ description: Technical overview of the Saola ecosystem: the 6 pillars, SSR/SPA h
 
 1. **First request (SSR)**: The Rust server renders complete HTML via MiniJinja with `@section('meta:...')`, `hreflang`, `/sitemap.xml`, and `robots.txt` for SEO. The browser paints immediately with zero extra API round-trips.
 2. **In-place Hydration**: `@saolabs/client` attaches event listeners and restores `@state`/`@computed` directly onto the existing DOM (no Virtual DOM overhead).
-3. **SPA Navigation & Packaging**: In-context navigation fetches only a compact JSON envelope (`{ data, view?, auth?, i18n? }`). When packaged via `saola dist` (static SPA, Tauri, Electron, or True Native), the client switches automatically from **session cookies** to **Bearer tokens** in OS secure storage.
+3. **SPA Navigation & Packaging**: In-context navigation fetches only a compact JSON envelope (`{ data, view, auth, locale, site }`). In a Tauri, Electron or True Native app, **Bearer tokens** in OS secure storage take the place of **session cookies**; your views stay the same.
 
 ## Lifecycle of one screen
 
@@ -59,6 +59,8 @@ For Web or Tauri/Electron, you can use plain HTML/CSS or Tailwind. The example b
 
 ```sao
 @use saolaui::{ Surface, TextField, Button }
+
+@import(type { Todo } from './types')
 
 @prop initialTodos: Todo[] = []
 @state todos: Todo[] = initialTodos

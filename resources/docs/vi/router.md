@@ -28,26 +28,26 @@ Pattern hỗ trợ chuẩn `{param}` bắt buộc và `{param?}` tùy chọn:
 
 ## Điều hướng bằng mã (`App.Router`)
 
-Bên trong `<script setup>` hoặc module TypeScript dùng chung, gọi qua `App.Router` (sắp có [tên ngắn hơn](url-and-routes)):
+`<script setup>` gọi thẳng `href` và `go`; tệp `.ts` thì import chúng từ `@saolabs/client` trước. Các hàm còn lại nằm ở `App.Router`:
 
 ```ts
-function openUser(id: number): void {
-    App.Router.go('web.users.show', { id })
+function openUser(id: string): void {
+    go('web.users.show', { id })
 }
 
 function replaceTab(tab: string): void {
-    App.Router.replace(App.Router.href('web.users.show', { id: userId, tab }))
+    App.Router.replace(href('web.users.show', { id: userId, tab }))
 }
 
 function shareUrl(slug: string): string {
-    return App.Router.href('web.docs.show', { slug })
+    return href('web.docs.show', { slug })
 }
 ```
 
 | Phương thức | Web (SSR / SPA) | Bản Dist (`hash`) | Native (SwiftUI / Compose) |
 |---|---|---|---|
-| `App.Router.href(name, params)` | Path tương đối hoặc origin khác context | Hash an toàn hoặc full origin (`apiUrl`) | Path khớp route hoặc full URL |
-| `App.Router.go(name, params)` | `history.pushState` + tải JSON envelope | Đổi hash + tải JSON | Đẩy màn hình vào stack native |
+| `href(name, params)` | Path tương đối hoặc origin khác context | Hash an toàn hoặc full origin (`apiUrl`) | Path khớp route hoặc full URL |
+| `go(name, params)` | `history.pushState` + tải JSON envelope | Đổi hash + tải JSON | Đẩy màn hình vào stack native |
 | `App.Router.navigate(target)` | Như `go`, nhận đường dẫn hoặc tên route không tham số | Như bên | Như bên |
 | `App.Router.replace(target)` | `history.replaceState` | Thay thế entry hash | Thay màn hình trên đỉnh stack |
 | `App.Router.back()` | `history.back()` | Lùi hash history | Pop màn hình khỏi stack native |
@@ -57,7 +57,7 @@ function shareUrl(slug: string): string {
 
 Trong app đóng gói, `go()` tới trang của context khác sẽ rời khỏi app: `href()` trả về địa chỉ đầy đủ trên website và địa chỉ đó mở bằng trình duyệt của người dùng.
 
-> Tới `@saolabs/client` 1.21.0, phần kiểu chưa khai `current()`, `back()` và `addNavigationGuard()`, nên `saola check` sẽ báo lỗi. Với các bản đó, khai chúng một lần trong một tệp `.d.ts` của dự án:
+> Tới `@saolabs/client` 1.22.0, phần kiểu chưa khai `current()`, `back()` và `addNavigationGuard()`, nên `saola check` sẽ báo lỗi. Với các bản đó, khai chúng một lần trong một tệp `.d.ts` của dự án:
 >
 > ```ts
 > export {}
@@ -72,24 +72,30 @@ Trong app đóng gói, `go()` tới trang của context khác sẽ rời khỏi 
 
 ## Guard bảo vệ điều hướng (`beforeEach` & `addNavigationGuard`)
 
-Dùng `beforeEach` / `afterEach` cho hook toàn cục của host, hoặc dùng `addNavigationGuard` trong form/màn hình để gắn thêm guard mà không đè lên guard của hệ thống:
+`App.Router.beforeEach` và `afterEach` theo dõi mọi lần chuyển trang của cả site. Với một màn hình, dùng `addNavigationGuard`: nó gắn thêm một guard cạnh các guard khác và trả về hàm gỡ guard đó.
 
-```ts
-let disposeGuard: (() => void) | null = null
+```sao
+@state dirty: boolean = false
+@cache(false)
+
+<script web setup lang="ts">
+let removeGuard: (() => void) | null = null
 
 function mounted(): void {
-    disposeGuard = App.Router.addNavigationGuard((to, from) => {
-        if (dirty) {
-            return window.confirm('Rời trang khi chưa lưu thay đổi?')
-        }
-        return true
+    removeGuard = App.Router.addNavigationGuard(() => {
+        return !dirty || window.confirm('Rời trang khi chưa lưu thay đổi?')
     })
 }
 
 function unmounted(): void {
-    disposeGuard?.()
+    removeGuard?.()
 }
+</script>
 ```
+
+`@cache(false)` bỏ trang ngay khi người đọc rời đi, nên guard cũng đi theo. Thiếu nó thì trang vẫn nằm trong bộ nhớ và tiếp tục hỏi.
+
+Guard chỉ có trong web client, vì vậy script ghi `web`. Nếu app desktop dùng Tauri, viết `<script setup="web,macos,windows,linux">`. Trên iOS và Android, hãy lưu bản nháp thay cho việc hỏi.
 
 Trả về `false` sẽ hủy chuyển trang trước khi unmount màn hình và tự động khôi phục URL cũ (hoạt động cho cả History, Hash và nút Back của trình duyệt).
 

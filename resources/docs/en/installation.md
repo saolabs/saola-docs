@@ -231,13 +231,13 @@ Before a release, put your server's address in `.env.production`: see [Build & R
 
 ---
 
-## Path 3: Web + True Native (SwiftUI, Jetpack Compose & Rust Desktop)
+## Path 3: Web + True Native (SwiftUI & Jetpack Compose)
 
-Best when you want `.sao` views compiled directly to **SwiftUI** (iOS/macOS), **Jetpack Compose** (Android), and **Rust desktop** with **zero WebView**.
+Best when you want `.sao` views compiled directly to **SwiftUI** (iOS/macOS) and **Jetpack Compose** (Android), with **zero WebView**.
 
 ### Step 1: Add `saola-ui`
 
-Add `saola-ui` so `@use saolaui::{ ... }` components compile consistently to Web CSS, SwiftUI, Jetpack Compose, and Rust desktop:
+Add `saola-ui` so `@use saolaui::{ ... }` components compile to Web CSS, SwiftUI and Jetpack Compose:
 
 ```bash
 cargo add saola-ui
@@ -251,6 +251,13 @@ saola config:init \
   --name "My App" \
   --id com.example.myapp \
   --api-url '${SAOLA_DIST_API_URL:-http://127.0.0.1:8000}'
+```
+
+On Windows and Linux this preset picks the `native` engine, which [most apps cannot use yet](desktop). Put them on Tauri:
+
+```bash
+saola app:target main windows --engine tauri
+saola app:target main linux --engine tauri
 ```
 
 Inspect the resolved target matrix:
@@ -285,7 +292,7 @@ saola build main:macos
 
 ## Optional: Adding `saola-ui` to Web or Tauri/Electron
 
-If you started with **Path 1** or **Path 2** and later want the 77 built-in adaptive components (`Theme`, `Scaffold`, `Menu`, `Modal`, `NavBar`...), simply run:
+If you started with **Path 1** or **Path 2** and later want its ready-made adaptive components (`Theme`, `Scaffold`, `Menu`, `Modal`, `NavBar`...), simply run:
 
 ```bash
 cargo add saola-ui

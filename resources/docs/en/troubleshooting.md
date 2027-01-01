@@ -13,7 +13,7 @@ If Cargo pulls two versions of `laravel-rust` or mismatches local `saola-ui`, in
 cargo tree -d
 ```
 
-Align `Cargo.toml` versions with the ecosystem (e.g., `laravel-rust = "0.7"`, `saola-kit = "0.9"`, `saola-ui = "0.3"` when pointing to `../saola-ui`).
+Use versions that belong together in `Cargo.toml`: `laravel-rust = "0.7"`, `saola-kit = "0.9"`, `saola-ui = "0.4"`, and `0.5` for `saola-admin` and `saola-permission`.
 
 ## 2. Broken layout or unresponsive buttons after deploy
 
@@ -50,7 +50,7 @@ The in-memory cache store is named `memory`, not `array`.
 
 ## 7. `saola dist` rejects build due to hardcoded URLs
 
-`saola dist` blocks `href="/x"`, `navigate('/x')`, and `'/api/...'`. Replace them with `href('<route name>', params)` or `App.Router.href(...)` / `App.Router.go(...)`. See [URL & Route Rules](url-and-routes).
+`saola dist` blocks `href="/x"`, `navigate('/x')`, and `'/api/...'`. Replace them with `href('<route name>', params)`, or `go('<route name>', params)` to open a page from a script. See [URL & Route Rules](url-and-routes).
 
 ## 8. Packaged Desktop / Mobile app cannot reach API
 
@@ -63,3 +63,7 @@ The in-memory cache store is named `memory`, not `array`.
 ## 9. `saola agents` reports `differs`
 
 An agent guide file in `.agents/` or `CLAUDE.md` was edited locally or came from an older release. Rename or back it up, rerun `saola agents`, and diff the two versions.
+
+## 10. `UNSUPPORTED` when building for Windows or Linux
+
+The `native` engine cannot draw most real screens on these systems yet. Switch them to Tauri with `saola app:target main windows --engine tauri` (and `linux`): see [Desktop](desktop).

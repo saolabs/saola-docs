@@ -10,7 +10,7 @@ Tiền tố URL, slug đa ngôn ngữ, subdomain và origin API của bản đó
 ## 1. Ba luật bắt buộc
 
 1. **View `.sao` và script view không bao giờ viết đường dẫn nội bộ.**
-   Mọi `<a href>`, `<form action>`, điều hướng và lời gọi API đều đi qua `href(name, params)`, `App.Router.href(name, params)` hoặc `App.Router.go(name, params)`:
+   Mọi `<a href>`, `<form action>`, điều hướng và lời gọi API đều đi qua `href(name, params)` hoặc `go(name, params)`:
 
    ```sao
    {{-- Sai --}}
@@ -19,7 +19,7 @@ Tiền tố URL, slug đa ngôn ngữ, subdomain và origin API của bản đó
 
    {{-- Đúng --}}
    <a href="{{ href('web.todos.index') }}">Việc cần làm</a>
-   <button @click(App.Http.get(App.Router.href('api.todos.index')))>Tải</button>
+   <button @click(App.Http.get(href('api.todos.index')))>Tải</button>
    ```
 
 2. **Mọi route phải có tên (`<context>.<module>.<hành-động>`).**
@@ -28,12 +28,12 @@ Tiền tố URL, slug đa ngôn ngữ, subdomain và origin API của bản đó
    Không tự nối chuỗi `'/api/todos/' + id`. Luôn truyền object tham số để hệ thống thế segment và encode an toàn:
 
    ```ts
-   App.Router.href('api.todos.update', { id: todo.id })
+   href('api.todos.update', { id: todo.id })
    ```
 
-### Tên ngắn trong script
+### Trong script
 
-Từ `saola-compiler` 0.0.22, `@saolabs/client` 1.21.0, `@saolabs/builder` 1.19.0 và `saola-native` 0.4.14, script của view gọi thẳng được `href`, `go`, `text` và `trans`:
+Script của view gọi thẳng `href`, `go`, `text` và `trans`:
 
 ```ts
 function open(id: string): void {
@@ -41,7 +41,7 @@ function open(id: string): void {
 }
 ```
 
-Tệp `.sao` không cần import gì; module `.ts` thì viết `import { href, go } from '@saolabs/client'`. Với các bản cũ hơn, hãy viết `App.Router.href(...)` và `App.Router.go(...)`; cách viết này vẫn dùng được về sau.
+Tệp `.sao` không cần import gì; module `.ts` thì viết `import { href, go } from '@saolabs/client'`. `App.Router.href(...)` và `App.Router.go(...)` cho cùng kết quả; trước `saola-compiler` 0.0.22 và `@saolabs/client` 1.21.0 chỉ có cách viết này.
 
 ### Ngoại lệ có chủ đích (`sao-allow-url`)
 
@@ -70,15 +70,18 @@ Khai báo `productionUrl` và `apiUrl` qua `sao.config.json` hoặc biến môi 
 ```json
 {
   "dist": {
-    "contexts": {
-      "web": {
-        "productionUrl": "https://app.example.com",
-        "apiUrl": "https://api.example.com"
-      }
+    "productionUrl": "https://app.example.com",
+    "apiUrl": "https://api.example.com"
+  },
+  "contexts": {
+    "admin": {
+      "dist": { "productionUrl": "https://admin.example.com" }
     }
   }
 }
 ```
+
+`dist` là giá trị chung cho mọi context; `contexts.<tên>.dist` thay giá trị đó cho riêng một context. Cũng khai được bằng biến môi trường, đọc lần lượt từ `.env`, `.env.production` rồi tới shell:
 
 - `SAOLA_DIST_API_URL`: origin gắn cho mọi lời gọi `href('api.*')` trong bản đóng gói và app native.
 - `SAOLA_DIST_PRODUCTION_URL` / `SAOLA_DIST_<CONTEXT>_PRODUCTION_URL`: origin của context SPA khác (tự tạo dạng `https://.../#/path` nếu context đích dùng hash router).

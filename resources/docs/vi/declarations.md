@@ -54,7 +54,7 @@ Dạng một prop (`@prop`, có thể bỏ ngoặc):
 @computed filteredCount: number = items.filter((i) => i.name.includes(query)).length
 ```
 
-- Cập nhật state bằng `setOpen(!open)` hoặc `setQuery(value(event))`.
+- Cập nhật state bằng `setOpen(!open)` hoặc `setQuery(event.target.value)`. Setter nhận giá trị mới, không nhận hàm.
 - Trong `<script setup>`, đọc trực tiếp tên biến `@computed` sẽ tự gọi getter hiện tại.
 
 ## `@const`, `@let` và `@asset`
@@ -64,6 +64,8 @@ Dạng một prop (`@prop`, có thể bỏ ngoặc):
 @asset logo = 'images/logo.png'
 ```
 
-## Chỉ thị cấp view (`@await`, `@cache`)
+## Chỉ thị cấp view (`@await`, `@useAuth`, `@cache`)
 
 Đặt `@await` sau các khai báo ở trang cần chờ dữ liệu từ handler Rust hoặc nạp `SaolaPageData` trên app native.
+
+`@useAuth` vẽ lại view khi người đọc đăng nhập hay đăng xuất. `@cache` đặt thời gian client web giữ trang sau khi người đọc rời đi, tính bằng mili giây: `@cache({ ttl: 60000 })`, hoặc `@cache(false)` để bỏ ngay. Mặc định là mười phút.

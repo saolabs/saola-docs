@@ -231,13 +231,13 @@ Trước khi phát hành, điền địa chỉ server vào `.env.production`: xe
 
 ---
 
-## Lộ trình 3: Web + Native thuần (SwiftUI, Jetpack Compose & Rust Desktop)
+## Lộ trình 3: Web + Native thuần (SwiftUI & Jetpack Compose)
 
-Phù hợp khi bạn muốn biên dịch `.sao` thẳng ra **SwiftUI** (iOS/macOS), **Jetpack Compose** (Android) và **Rust desktop** mà **không dùng WebView**.
+Phù hợp khi bạn muốn biên dịch `.sao` thẳng ra **SwiftUI** (iOS/macOS) và **Jetpack Compose** (Android) mà **không dùng WebView**.
 
 ### Bước 1: Thêm `saola-ui`
 
-Thêm `saola-ui` để các component `@use saolaui::{ ... }` biên dịch đồng bộ sang Web CSS, SwiftUI, Jetpack Compose và Rust desktop:
+Thêm `saola-ui` để các component `@use saolaui::{ ... }` biên dịch sang Web CSS, SwiftUI và Jetpack Compose:
 
 ```bash
 cargo add saola-ui
@@ -251,6 +251,13 @@ saola config:init \
   --name "My App" \
   --id com.example.myapp \
   --api-url '${SAOLA_DIST_API_URL:-http://127.0.0.1:8000}'
+```
+
+Trên Windows và Linux, preset này chọn engine `native`, loại [phần lớn app chưa dùng được](desktop). Hãy chuyển sang Tauri:
+
+```bash
+saola app:target main windows --engine tauri
+saola app:target main linux --engine tauri
 ```
 
 Kiểm tra danh sách target đã phân giải:
@@ -285,7 +292,7 @@ saola build main:macos
 
 ## Tùy chọn: Thêm `saola-ui` cho dự án Web hoặc Tauri/Electron
 
-Nếu bạn đi theo **Lộ trình 1** hoặc **Lộ trình 2** nhưng muốn dùng bộ 77 thành phần thích ứng có sẵn (`Theme`, `Scaffold`, `Menu`, `Modal`, `NavBar`...), chỉ cần chạy:
+Nếu bạn đi theo **Lộ trình 1** hoặc **Lộ trình 2** nhưng muốn dùng các thành phần thích ứng có sẵn (`Theme`, `Scaffold`, `Menu`, `Modal`, `NavBar`...), chỉ cần chạy:
 
 ```bash
 cargo add saola-ui

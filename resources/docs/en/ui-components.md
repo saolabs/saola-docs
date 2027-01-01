@@ -1,11 +1,11 @@
 ---
 title: UI Component Catalog & Custom Libraries
-description: Complete 77-component reference for saola-ui across Web, SwiftUI, Jetpack Compose, and Rust Desktop, plus custom library packaging.
+description: Every saola-ui component by group, the layout props they share, and how to package a component library of your own.
 ---
 
 # UI Component Catalog & Custom Libraries
 
-`saola-ui` defines **77 components** from single JSON specs and compiles/implements each one across four targets: Web (`.sao`), iOS/macOS (`SaolaUI` Swift), Android (`dev.saola.ui` Compose), and Desktop Rust (`saola-ui::desktop`).
+`saola-ui` has **80 components**. Each one has a single JSON spec and three implementations your views can use: Web (`.sao`), iOS/macOS (`SaolaUI` in Swift) and Android (`dev.saola.ui` in Compose). The **Saola UI** section of this site shows them live, with every prop, event and slot.
 
 ## Importing components
 
@@ -17,32 +17,39 @@ Import multiple root-exported components together or reference a group explicitl
 @use saolaui::overlays::{ Menu, MenuItem, Modal }
 ```
 
-## Complete 77-component catalog
+## All 80 components
 
 | Category | Count | Components |
 |---|---|---|
-| Foundation | 8 | `Theme`, `Surface`, `Text`, `Strong`, `Em`, `Icon`, `Image`, `Avatar` |
-| Layout | 13 | `Scaffold`, `ScrollView`, `Box`, `Row`, `Stack`, `Grid`, `Card`, `Accordion`, `Carousel`, `Divider`, `Spacer`, `Hero`, `Footer` |
+| Foundation | 9 | `Theme`, `Surface`, `Text`, `Strong`, `Em`, `Icon`, `Image`, `Avatar`, `WebView` |
+| Layout | 14 | `Scaffold`, `ScrollView`, `Box`, `Row`, `Stack`, `Grid`, `Card`, `ListGroup`, `Accordion`, `Carousel`, `Divider`, `Spacer`, `Hero`, `Footer` |
 | Actions | 5 | `Button`, `IconButton`, `Fab`, `Chip`, `Link` |
 | Inputs | 11 | `TextField`, `SearchField`, `Checkbox`, `Radio`, `Switch`, `Slider`, `Select`, `SelectOption`, `Segment`, `SegmentItem`, `DatePicker` |
 | Navigation | 10 | `TopAppBar`, `NavBar`, `NavRail`, `NavItem`, `Shortcut`, `Breadcrumbs`, `Breadcrumb`, `Tabs`, `TabItem`, `Pagination` |
 | Data | 15 | `ListItem`, `SectionHeader`, `Badge`, `Cover`, `Rating`, `ReorderList`, `ReorderItem`, `SwipeItem`, `SwipeAction`, `Stat`, `MediaCard`, `MiniPlayer`, `Table`, `TableRow`, `TableCell` |
-| Feedback | 5 | `Spinner`, `ProgressBar`, `Skeleton`, `Banner`, `EmptyState` |
+| Feedback | 6 | `Spinner`, `ProgressBar`, `ProgressRing`, `Skeleton`, `Banner`, `EmptyState` |
 | Overlays | 6 | `Menu`, `MenuItem`, `Modal`, `Alert`, `Toast`, `Loading` |
 | Chat | 4 | `Message`, `Composer`, `CodeBlock`, `TypingIndicator` |
 
-## Shared layout props (`SUILayoutProps`)
+## Shared layout props
 
-Components declaring `"layoutProps": true` accept unified cross-platform layout attributes cleanly without custom CSS wrappers:
+Every component except `Theme`, `Strong` and `Em` also takes layout props, so a screen needs little CSS of its own:
+
+| Props | Use |
+|---|---|
+| `margin`, `marginX`, `marginY`, `marginTop`, `marginBottom`, `marginStart`, `marginEnd` | Space around the component |
+| `width`, `height`, `minWidth`, `maxWidth`, `minHeight`, `maxHeight` | Size |
+| `fill`, `grow`, `shrink`, `alignSelf`, `span`, `order` | Its place in a `Row`, `Stack` or `Grid` |
+| `anchor`, `offset`, `hidden` | Pinned to an edge, moved, or not shown |
 
 ```sao
-<Row gap="md" pad="sm">
+<Row gap="md" padding="sm">
     <TextField label="Title" :value="title" @input(setTitle($event)) fill="true" />
     <Button @click(save())>Save</Button>
 </Row>
 ```
 
-Common spacing tokens map cleanly (`xs` → `4`, `sm` → `8`, `md` → `16`, `lg` → `24`) alongside `fill="true"` (`flex: 1` / `.frame(maxWidth: .infinity)` / `Modifier.weight(1f)`).
+Spacing takes a step of one scale: `none` (0), `xs` (4), `sm` (8), `md` (16), `lg` (24), `xl` (32), or a number of pixels such as `gap="12"`. `fill="true"` takes the space that is left.
 
 ## Building or renaming a custom UI library
 

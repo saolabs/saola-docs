@@ -25,9 +25,11 @@ English is the default and has no prefix; Vietnamese lives under `/vi`.
 |---|---|---|
 | Home | `/` | `/vi` |
 | Docs | `/docs/{slug}` | `/vi/docs/{slug}` |
+| Saola UI catalog | `/ui/{group}` | `/vi/ui/{group}` |
+| Examples | `/examples` | `/vi/examples` |
 
 - Languages are listed in `LOCALES` (`src/modules/mod.rs`). Each page route is registered once per language; route names get the language prefix (`docs.show`, `vi.docs.show`).
-- UI texts follow the context: `lang/<locale>/<context>.json` is the `<context>.*` branch, e.g. `trans('web.nav.docs')`, `trans('app.tagline')`. Each context's client receives only its own branch. Strings only.
+- UI texts follow the context: `lang/<locale>/<context>.json` is the `<context>.*` branch, e.g. `trans('web.nav.docs')`. Each context's client receives only its own branch. Strings only.
 - Docs content: `resources/docs/<locale>/<slug>.md` with front matter `title` / `description`; order and sections in `resources/docs/nav.json`. A page missing in a language shows the English text with a notice, and its canonical points to the English page.
 
 ## SEO
@@ -36,23 +38,27 @@ Every page is server-rendered (Jinja compiled from `.sao`) and hydrated by the c
 
 ## Apps
 
-`sao.config.json` (preset `split-mobile`, id `org.saolabs.docs`): `web` is the site, `app` the desktop app (Tauri), `mobile` the mobile app. `dist.locales` lists the languages a packaged app carries (needs a saola-kit release after 0.6.1; 0.6.1 packs the default language only).
+`sao.config.json` (id `org.saolabs.docs`): one `web` context drives the website, the Tauri desktop app, and the native targets (`macos`/`ios` on SwiftUI, `android` on Jetpack Compose). `dist.locales` lists the languages a packaged app carries (`en`, `vi`).
 
 ```sh
+saola check            # .sao syntax and web-only APIs
 npm run dist:app       # build/tauri/app
 npm run desktop        # Tauri dev
 npm run desktop:build  # installers in build/desktop
-saola app:target main ios --context mobile --engine swiftui   # switch a target to native
+saola build main:ios   # native iOS app (SwiftUI)
+saola build main:android # native Android app (Compose)
 ```
 
 ## Layout
 
 | Path | Role |
 |---|---|
-| `src/saola.rs` | contexts `web`, `app`, `mobile`, `api`; project `lang/`; modules |
+| `src/saola.rs` | contexts `web`, `api`; modules |
 | `src/modules/home` | home page, `robots.txt`, `sitemap.xml` |
 | `src/modules/docs` | docs pages (Markdown → HTML, table of contents) |
-| `resources/saola/web/views` | `layouts/site.sao`, `modules/home/index.sao`, `modules/docs/show.sao` |
+| `src/modules/ui` | `/ui` catalog: names, texts and examples in `catalog.rs`; props, events and slots come from the specs of the installed `saola-ui` (`build.rs`) |
+| `src/modules/examples` | example pages |
+| `resources/saola/web/views` | `layouts/site.sao`, `modules/{home,docs,ui,examples}`, `components/ui-demo.sao` (live previews of `/ui`) |
 | `resources/saola/web/assets/css/app.css` | site styles (light/dark) |
 
 ```sh

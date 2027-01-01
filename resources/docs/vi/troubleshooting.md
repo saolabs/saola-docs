@@ -5,7 +5,7 @@ description: Tổng hợp các lỗi thường gặp khi cài đặt, biên dị
 
 # Xử lý sự cố
 
-## 1. Lỗi biên dịch trong `laravel-rust-database` hoặc lệch phiên bản `saola-ui`
+## 1. Cargo kéo hai bản `laravel-rust` hoặc lệch phiên bản `saola-ui`
 
 Nếu dự án kéo hai phiên bản `laravel-rust` hoặc lệch phiên bản `saola-ui` cục bộ, kiểm tra bằng:
 
@@ -13,7 +13,7 @@ Nếu dự án kéo hai phiên bản `laravel-rust` hoặc lệch phiên bản `
 cargo tree -d
 ```
 
-Đảm bảo `Cargo.toml` khớp phiên bản hệ sinh thái (ví dụ `laravel-rust = "0.7"`, `saola-kit = "0.9"`, `saola-ui = "0.3"` khi trỏ `../saola-ui`).
+Dùng các phiên bản đi cùng nhau trong `Cargo.toml`: `laravel-rust = "0.7"`, `saola-kit = "0.9"`, `saola-ui = "0.4"`, và `0.5` cho `saola-admin`, `saola-permission`.
 
 ## 2. Giao diện vỡ layout hoặc bấm không phản hồi sau khi deploy
 
@@ -50,7 +50,7 @@ Khi gặp lỗi `Routes outside the api context must be named with .name(..)`: t
 
 ## 7. Build bản dist bị từ chối vì đường dẫn viết cứng
 
-`saola dist` chặn mọi `href="/x"`, `navigate('/x')`, `'/api/...'`. Thay bằng `href('<tên route>', params)` hoặc `App.Router.href(...)` / `App.Router.go(...)`. Xem [Quy tắc URL & Route](url-and-routes).
+`saola dist` chặn mọi `href="/x"`, `navigate('/x')`, `'/api/...'`. Thay bằng `href('<tên route>', params)`, hoặc `go('<tên route>', params)` khi mở trang từ script. Xem [Quy tắc URL & Route](url-and-routes).
 
 ## 8. App Desktop / Mobile không gọi được API
 
@@ -63,3 +63,7 @@ Khi gặp lỗi `Routes outside the api context must be named with .name(..)`: t
 ## 9. `saola agents` báo `differs`
 
 Một tệp hướng dẫn trong `.agents/` hoặc `CLAUDE.md` đã được sửa cục bộ hoặc thuộc phiên bản cũ. Đổi tên hoặc backup tệp đó, chạy lại `saola agents`, rồi đối chiếu hai bản.
+
+## 10. Báo `UNSUPPORTED` khi build cho Windows hoặc Linux
+
+Trên hai hệ này, engine `native` chưa vẽ được phần lớn màn hình thật. Chuyển sang Tauri bằng `saola app:target main windows --engine tauri` (và `linux`): xem [Desktop](desktop).

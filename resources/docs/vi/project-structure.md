@@ -5,7 +5,7 @@ description: Vị trí các module Rust, view .sao, stylesheet, bản dịch và
 
 # Cấu trúc dự án
 
-Một dự án Saola kết hợp backend Laravel for Rust tiêu chuẩn với các thư mục context ngăn nắp cho giao diện, tài nguyên, ngôn ngữ và dự án nền tảng đích.
+Một dự án Saola kết hợp backend Laravel for Rust tiêu chuẩn với các thư mục context ngăn nắp cho giao diện, tài nguyên, ngôn ngữ và dự án nền tảng đích. `saola install` tạo những tệp đầu tiên; các thư mục còn lại thêm khi cần.
 
 ## Cây thư mục chuẩn
 
@@ -31,18 +31,21 @@ my-app/
 │   │   │   └── app.html
 │   │   └── web/              # Template đã biên dịch (không sửa)
 │   └── saola/
-│       └── web/
-│           ├── app/
-│           ├── assets/
-│           │   └── css/
-│           │       └── app.css
-│           └── views/
-│               ├── components/
-│               ├── layouts/
-│               │   └── site.sao
-│               └── modules/
-│                   └── home/
-│                       └── index.sao
+│       ├── _common/          # Mã mọi context dùng chung
+│       ├── web/
+│       │   ├── app/
+│       │   ├── assets/
+│       │   │   └── css/
+│       │   │       └── app.css
+│       │   └── views/
+│       │       ├── components/
+│       │       ├── layouts/
+│       │       │   └── site.sao
+│       │       └── modules/
+│       │           └── home/
+│       │               └── index.sao
+│       ├── app/              # Cùng cách chia thư mục như web/
+│       └── mobile/
 ├── platforms/
 │   ├── web/
 │   │   └── generated/        # Mã sinh ra (không sửa trực tiếp)
@@ -55,6 +58,7 @@ my-app/
 │   └── saola/
 │       ├── dist-runtime.json
 │       └── ui-libraries.json
+├── tsconfig.json             # Cần để dịch script sang iOS, macOS và Android
 └── src/
     ├── app.rs
     ├── saola.rs
@@ -66,7 +70,7 @@ my-app/
 
 | Đường dẫn | Vai trò |
 |---|---|
-| `src/saola.rs` | Cấu hình `SaolaServiceProvider`, các context (`web`, `api`, `app`) và danh sách module |
+| `src/saola.rs` | Cấu hình `SaolaServiceProvider`, các context (`web`, `app`, `mobile`, `api`) và danh sách module |
 | `src/modules/` | Các module Rust cài đặt `SaolaModule` (route và handler trả về page) |
 | `resources/saola/<context>/app/` | Service, helper phía client (xử lý dữ liệu, tương tác) dùng riêng cho context (cả web và các nền tảng khác); code dùng chung mọi context đặt ở `resources/saola/_common/`, nhập bằng `@common/…` |
 | `resources/saola/<context>/views/` | Toàn bộ layout, component và trang `.sao` của từng context |
@@ -81,8 +85,8 @@ my-app/
 
 ## Quy ước gọi tên view
 
-Tên view dùng dấu chấm tính từ thư mục `views/` của context:
+Tên view gồm tên context rồi tới đường dẫn bên trong thư mục `views/`, nối bằng dấu chấm:
 
-- `resources/saola/web/views/layouts/site.sao` → `layouts.site` (`__layout__ + 'site'`)
-- `resources/saola/web/views/components/docs-nav.sao` → `components.docs-nav` (`__component__ + 'docs-nav'`)
+- `resources/saola/web/views/layouts/site.sao` → `web.layouts.site` (`__layout__ + 'site'`)
+- `resources/saola/web/views/components/docs-nav.sao` → `web.components.docs-nav` (`__component__ + 'docs-nav'`)
 - `resources/saola/web/views/modules/docs/show.sao` → `web.modules.docs.show`

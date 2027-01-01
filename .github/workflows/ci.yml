@@ -19,69 +19,34 @@ jobs:
         env:
             CARGO_TERM_COLOR: always
             CARGO_INCREMENTAL: 0
-        defaults:
-            run:
-                working-directory: saola-docs
+            CARGO_BUILD_BUILD_DIR: '{workspace-root}/target'
         steps:
-            # Cargo.toml and package.json point at sibling folders, so check the ecosystem out side by side.
             - uses: actions/checkout@v7
-              with:
-                  path: saola-docs
-            - uses: actions/checkout@v7
-              with:
-                  repository: saolabs/saola-kit
-                  path: saola-kit
-            - uses: actions/checkout@v7
-              with:
-                  repository: saolabs/saola-permission
-                  path: saola-permission
-            - uses: actions/checkout@v7
-              with:
-                  repository: saolabs/saola-ui
-                  path: saola-ui
-            - uses: actions/checkout@v7
-              with:
-                  repository: saolabs/saola-native
-                  path: saola-native
-            - uses: actions/checkout@v7
-              with:
-                  repository: saolabs/saola-compiler
-                  path: saola-compiler
-            - uses: actions/checkout@v7
-              with:
-                  repository: saolabs/builder
-                  path: builder
 
             - uses: dtolnay/rust-toolchain@stable
               with:
                   components: rustfmt, clippy
 
+            - uses: Swatinem/rust-cache@v2
+              with:
+                  cache-on-failure: true
+
             - uses: actions/setup-node@v7
               with:
                   node-version: 24
+                  cache: npm
 
-            - uses: Swatinem/rust-cache@v2
-              with:
-                  workspaces: |
-                      saola-docs
-                      saola-compiler
-                  cache-on-failure: true
+            - name: Install the Saola compiler
+              run: cargo install saola-compiler --version 0.0.28 --locked
+
+            - name: Install Node dependencies
+              run: npm ci
 
             - name: Check formatting
               run: cargo fmt --check
 
-            - name: Build the .sao compiler and the saola command
-              working-directory: saola-compiler
-              run: |
-                  cargo build --bins
-                  echo "${{ github.workspace }}/saola-compiler/target/debug" >> "$GITHUB_PATH"
-
-            - name: Install builder dependencies
-              working-directory: builder
-              run: npm ci
-
-            - name: Install dependencies
-              run: npm ci
+            - name: Check .sao views
+              run: saola check
 
             - name: Build web assets
               run: |

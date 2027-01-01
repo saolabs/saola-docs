@@ -23,14 +23,48 @@ description: Shared settings, resource/CRUD, media, languages and admin UI; what
 cargo add saola-admin --features database-postgres
 ```
 
-The UI is not copied into your project: `saola compile` merges the package sources (by default the sibling `../saola-admin`, override with `SAOLA_ADMIN_DIR`) with your own views. Declare them under `serverViews.contexts.admin` in [sao.config.json](configuration); this needs `@saolabs/builder` 1.18 or newer.
+Version 0.5 needs `laravel-rust` 0.7 and `saola-kit` 0.9.
+
+The crate also carries the UI, and `saola compile` merges it with your own views. Nothing is copied: a link named `.saola-admin` (keep it out of git) points at the crate Cargo downloaded. Make it with a small script:
+
+```bash
+#!/usr/bin/env bash
+# scripts/link-admin.sh: point .saola-admin at the copy of saola-admin in Cargo.lock
+set -euo pipefail
+cd "$(dirname "$0")/.."
+dir="${SAOLA_ADMIN_DIR:-$(cargo metadata --format-version 1 --locked | node -e '
+  const { packages } = JSON.parse(require("fs").readFileSync(0, "utf8"))
+  const { manifest_path } = packages.find((p) => p.name === "saola-admin")
+  console.log(require("path").dirname(manifest_path))')}"
+ln -sfn "$(cd "$dir" && pwd)" .saola-admin
+```
+
+Call it before every step that reads the UI: `predev`, `prebuild:sao`, `prebuild` and `precheck` in `package.json`. To work on a local copy of the package, set `SAOLA_ADMIN_DIR=../saola-admin` for that command.
+
+Then list the sources in [sao.config.json](configuration), the package first. A later folder wins:
+
+```json
+{
+  "serverViews": {
+    "contexts": {
+      "admin": [
+        ".saola-admin/resources/saola/admin/themes/{theme}/views",
+        "resources/saola/admin/themes/{theme}/views",
+        "resources/saola/admin/views"
+      ]
+    }
+  }
+}
+```
+
+In `vite.config.ts` and `tsconfig.json`, point the import name `@sao/admin` at `.saola-admin/resources/saola/admin`.
 
 ## Package and project boundary
 
 | The package owns | Your project provides |
 |---|---|
-| Theme views, TypeScript, CSS; JSON contracts; `admin.*` lang keys | The `User` model and guard, permissions (`ResourceAuthorizer`, `RecordGuard`) |
-| Shell, Settings, media and language pages | Menu, settings groups, resource definitions, business screens |
+| Theme views, TypeScript, CSS; JSON contracts; the names of the `admin.*` lang keys | The `User` model and guard, permissions (`ResourceAuthorizer`, `RecordGuard`) |
+| Shell, Settings, media and language pages | Menu, settings groups, resource definitions, business screens, and the text of those keys in `lang/<locale>/admin.json` |
 | `admin.pages.*` view names | URLs, route names, middleware, migrations for the `saola_*` tables |
 
 The project implements the `saola_admin::panel::AdminHost` trait once, then calls `panel::page`, `panel::home`, `panel::settings_show` from its handlers.

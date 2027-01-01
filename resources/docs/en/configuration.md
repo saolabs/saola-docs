@@ -56,7 +56,7 @@ npm run dev
 | `unified` | Every platform uses the `web` context |
 | `split-mobile` | Desktop uses `app`, mobile uses `mobile` |
 | `per-platform` | Desktop, iOS and Android each have a context |
-| `native` | Native UI: SwiftUI (macOS, iOS), Compose (Android), native (Windows, Linux) |
+| `native` | Native UI: SwiftUI (macOS, iOS) and Compose (Android). Windows and Linux get the early [`native` engine](desktop) |
 | `multi-app` | Two apps, `user` and `admin`, with their own bundle ids; admin web is an SPA |
 
 Other flags: `--api-url` (API address of packaged builds), `--force` (overwrite same-named contexts), `--config` (another file), `-n` (no prompts).

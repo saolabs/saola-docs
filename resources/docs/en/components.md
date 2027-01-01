@@ -1,6 +1,6 @@
 ---
 title: Components
-description: Creating reusable .sao components with typed props, slots, custom events and cross-platform CSS.
+description: Creating reusable .sao components with typed props, nested content, custom events and cross-platform CSS.
 ---
 
 # Components
@@ -23,11 +23,13 @@ Save components under `resources/saola/<context>/views/components/`. Declare all
         <h3 class="card-title">{{ title }}</h3>
         <p #if="subtitle" class="card-sub">{{ subtitle }}</p>
         <div class="card-body">
-            @slot
+            @children
         </div>
     </div>
 </template>
 ```
+
+`@children` is where the content between the component's tags goes. A component has one `@children`.
 
 ## Using a component
 
@@ -45,6 +47,27 @@ Import it at the top of the caller view with `@use`, then invoke it as a PascalC
 
 Use `:prop="expr"` for dynamic expressions (booleans, numbers, objects, variables) and `prop="literal"` for static strings.
 
+### Several regions
+
+A component can also name its regions. `@hasSlot('actions')` tells whether the caller filled one:
+
+```sao
+{{-- views/components/panel.sao --}}
+<section class="panel">
+    <div class="panel-body">@children</div>
+    <footer #if="@hasSlot('actions')" class="panel-actions">@slot('actions')</footer>
+</section>
+```
+
+```sao
+<Panel>
+    <p>Two files selected.</p>
+    <button #slot="actions" type="button" @click(remove())>Delete</button>
+</Panel>
+```
+
+Named slots in your own components work on the web, Tauri and Electron. In SwiftUI and Compose only the components of a UI library such as [saola-ui](saola-ui) take them; use `@children` or props in a view that also ships there.
+
 ## Emitting events to a parent
 
 Inside a component, emit named events with `$view.emit('change', payload)` and listen from the parent with `@change(...)`:
@@ -58,6 +81,8 @@ Inside a component, emit named events with `$view.emit('change', payload)` and l
 {{-- Parent view --}}
 <FilterChip :item="tag" @pick(onPickTag($event)) />
 ```
+
+This works on the web, iOS and macOS. Compose cannot listen to a component of your project yet: the Android build stops and names the view. For Android, keep the button in the parent view, or use a saola-ui component, whose events work everywhere.
 
 ## Writing native-safe component CSS
 

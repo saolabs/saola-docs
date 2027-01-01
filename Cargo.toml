@@ -10,10 +10,10 @@ publish = false
 name = "app"
 
 [dependencies]
-laravel-rust = { version = "0.4", features = ["database-sqlite"] }
-saola-kit = { version = "0.8.1", features = ["page", "database-sqlite"] }
+laravel-rust = { version = "0.7", features = ["database-sqlite"] }
+saola-kit = { version = "0.9.5", features = ["page", "database-sqlite"] }
 # `.sao` component library (Scaffold, NavBar…) the layout `layouts/site.sao` uses.
-saola-ui = { version = "0.3", path = "../saola-ui" }
+saola-ui = "0.4.1"
 mimalloc = "0.1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
@@ -21,6 +21,14 @@ thiserror = "2"
 tokio = { version = "1", features = ["fs", "io-util", "macros"] }
 tracing = "0.1"
 pulldown-cmark = { version = "0.13.6", default-features = false, features = ["html"] }
+
+# `build.rs` puts the specs of the installed `saola-ui` into the `/ui` catalog.
+[build-dependencies]
+saola-ui = "0.4.1"
+
+# `saola-ui` is only read by `saola build` / `saola compile` (`.sao` views and CSS), no Rust code imports it.
+[lints.cargo]
+unused_dependencies = "allow"
 
 # Line tables keep panic and backtrace locations while making builds faster and binaries smaller.
 [profile.dev]

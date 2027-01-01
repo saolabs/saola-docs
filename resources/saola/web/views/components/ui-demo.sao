@@ -1,4 +1,4 @@
-@use saolaui::{ Theme, Surface, Text, Strong, Em, Icon, Image, Avatar, ScrollView, Box, Row, Stack, Grid, Card, Accordion, Carousel, Divider, Spacer, Button, IconButton, Fab, Chip, Link, TextField, SearchField, Checkbox, Radio, Switch, Slider, Select, SelectOption, Segment, SegmentItem, DatePicker, TopAppBar, NavBar, NavItem, Breadcrumbs, Breadcrumb, ListItem, SectionHeader, Badge, Cover, Rating, ReorderList, ReorderItem, SwipeItem, SwipeAction, Spinner, ProgressBar, Skeleton, Menu, MenuItem, Modal, Alert, Toast, Loading, Message, Composer, Tabs, TabItem, Pagination, Banner, EmptyState, Stat, MediaCard, MiniPlayer, Table, TableRow, TableCell, Hero, Footer, CodeBlock, TypingIndicator, Shortcut }
+@use saolaui::{ Theme, Surface, Text, Strong, Em, Icon, Image, Avatar, WebView, ScrollView, Box, Row, Stack, Grid, Card, ListGroup, Accordion, Carousel, Divider, Spacer, Button, IconButton, Fab, Chip, Link, TextField, SearchField, Checkbox, Radio, Switch, Slider, Select, SelectOption, Segment, SegmentItem, DatePicker, TopAppBar, NavBar, NavItem, Breadcrumbs, Breadcrumb, ListItem, SectionHeader, Badge, Cover, Rating, ReorderList, ReorderItem, SwipeItem, SwipeAction, Spinner, ProgressBar, ProgressRing, Skeleton, Menu, MenuItem, Modal, Alert, Toast, Loading, Message, Composer, Tabs, TabItem, Pagination, Banner, EmptyState, Stat, MediaCard, MiniPlayer, Table, TableRow, TableCell, Hero, Footer, CodeBlock, TypingIndicator, Shortcut }
 
 @prop name: string = ''
 
@@ -10,6 +10,7 @@
 @state sliderVal: number = 64
 @state textVal: string = 'Saola UI'
 @state accOpen: boolean = true
+@state groupOpen: boolean = true
 @state modalOpen: boolean = false
 @state alertOpen: boolean = false
 @state toastOpen: boolean = false
@@ -88,6 +89,8 @@
                 <Avatar name="An Nguyen" :size="40" />
                 <Avatar name="Rust Kit" :size="36" />
             </Row>
+        @elseif(name === 'WebView')
+            <WebView url="https://example.com" title="Example" height="200" />
         @elseif(name === 'Scaffold')
             <Surface shape="md" :border="true" padding="none">
                 <TopAppBar title="App Shell" size="small">
@@ -143,12 +146,19 @@
                 <Card title="Native" subtitle="SwiftUI & Compose" variant="filled" />
             </Grid>
         @elseif(name === 'Card')
-            <Card title="Native Target" subtitle="Zero WebView overhead" variant="outlined">
+            <Card title="Native Target" subtitle="Zero WebView overhead" variant="outlined" tone="primary">
                 <Text variant="bodySmall" color="onSurfaceVariant">Compiled directly to SwiftUI and Jetpack Compose.</Text>
             </Card>
+        @elseif(name === 'ListGroup')
+            <ListGroup title="Workspace" :collapsible="true" :open="groupOpen" @toggle(setGroupOpen(!groupOpen))>
+                <Button #slot="trailing" variant="text" size="sm">Edit</Button>
+                <ListItem icon="folder" headline="Documents" supporting="12 files" />
+                <Divider inset="md" />
+                <ListItem icon="sparkles" headline="Agents" supporting="4 active" />
+            </ListGroup>
         @elseif(name === 'Accordion')
             <Accordion title="Compiler output targets" :open="accOpen" @toggle(setAccOpen(!accOpen))>
-                <Text variant="bodySmall" color="onSurfaceVariant">MiniJinja SSR, Vite JS, SwiftUI, Jetpack Compose, and Desktop Rust.</Text>
+                <Text variant="bodySmall" color="onSurfaceVariant">MiniJinja SSR, Vite JS, SwiftUI and Jetpack Compose.</Text>
             </Accordion>
         @elseif(name === 'Carousel')
             <Carousel gap="sm" padding="none" :snap="true">
@@ -169,12 +179,13 @@
                 <Badge label="Right (+lg gap)" tone="primary" />
             </Row>
         @elseif(name === 'Button')
-            <Row gap="sm" align="center">
+            <Row gap="sm" align="center" :wrap="true">
                 <Button variant="filled" icon="plus">Filled</Button>
                 <Button variant="tonal" icon="sparkles">Tonal</Button>
                 <Button variant="outlined">Outlined</Button>
                 <Button variant="text">Text</Button>
                 <Button variant="elevated">Elevated</Button>
+                <Button variant="glass">Glass</Button>
             </Row>
         @elseif(name === 'IconButton')
             <Row gap="sm" align="center">
@@ -182,6 +193,7 @@
                 <IconButton icon="search" label="Search" variant="filled" />
                 <IconButton icon="plus" label="Add" variant="tonal" />
                 <IconButton icon="sparkles" label="Star" variant="outlined" />
+                <IconButton icon="menu" label="Menu" variant="glass" />
             </Row>
         @elseif(name === 'Fab')
             <Row gap="md" align="center">
@@ -329,6 +341,12 @@
                 <ProgressBar :value="0.68" />
                 <ProgressBar :indeterminate="true" />
             </Stack>
+        @elseif(name === 'ProgressRing')
+            <Row gap="md" align="center">
+                <ProgressRing :value="0.72" :size="60" :thickness="6" tone="primary" label="72%" />
+                <ProgressRing :value="0.45" :size="60" :thickness="6" tone="success" label="45%" />
+                <ProgressRing :value="0.92" :size="60" :thickness="6" tone="warning" label="92%" />
+            </Row>
         @elseif(name === 'Skeleton')
             <Row gap="sm" align="center">
                 <Skeleton shape="circle" />
@@ -338,10 +356,11 @@
                 </Stack>
             </Row>
         @elseif(name === 'Menu & MenuItem')
-            <Menu label="Select Environment" :caret="true" placement="bottom">
-                <MenuItem label="Development" :selected="true" />
-                <MenuItem label="Staging" />
-                <MenuItem label="Production" />
+            <Menu label="Sort by" :caret="true" placement="bottom">
+                <MenuItem label="Date" subtitle="Newest first" :selected="true" />
+                <MenuItem label="Name" />
+                <MenuItem label="Kind" />
+                <MenuItem icon="trash" label="Clear" :divider="true" :destructive="true" />
             </Menu>
         @elseif(name === 'Modal')
             <Stack gap="sm" align="start">

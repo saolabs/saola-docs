@@ -91,7 +91,7 @@ saola config:init \
 
 | Preset | Context được tạo | Ánh xạ đích |
 |---|---|---|
-| `native` | `web`, `app` | Web (SSR), macOS/iOS (SwiftUI), Android (Compose), desktop (native Rust) |
+| `native` | `web`, `app` | Web (SSR), macOS/iOS (SwiftUI), Android (Compose), Windows/Linux ([engine `native`](desktop) còn sơ khai) |
 | `unified` | `web` | Web (SSR), Desktop (Tauri), Mobile (Tauri) dùng chung `web` |
 | `default` | `web`, `app` | Web (SSR), Desktop (`app` Tauri), Mobile (`app` Tauri) |
 | `split-mobile` | `web`, `app`, `mobile` | Tách context `mobile` kế thừa `app` |

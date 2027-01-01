@@ -28,26 +28,26 @@ Route patterns follow standard `{param}` and optional `{param?}` syntax:
 
 ## Programmatic navigation (`App.Router`)
 
-Inside `<script setup>` and shared TypeScript services, navigate using `App.Router` ([shorter names](url-and-routes) are coming):
+`<script setup>` calls `href` and `go` directly; a `.ts` file imports them from `@saolabs/client` first. The other methods live on `App.Router`:
 
 ```ts
-function openUser(id: number): void {
-    App.Router.go('web.users.show', { id })
+function openUser(id: string): void {
+    go('web.users.show', { id })
 }
 
 function replaceTab(tab: string): void {
-    App.Router.replace(App.Router.href('web.users.show', { id: userId, tab }))
+    App.Router.replace(href('web.users.show', { id: userId, tab }))
 }
 
 function shareUrl(slug: string): string {
-    return App.Router.href('web.docs.show', { slug })
+    return href('web.docs.show', { slug })
 }
 ```
 
 | Method | Web (SSR / SPA) | Dist (`hash`) | Native (SwiftUI / Compose) |
 |---|---|---|---|
-| `App.Router.href(name, params)` | Relative path or cross-context origin | Hash-safe or full origin (`apiUrl`) | Matched route path or full URL |
-| `App.Router.go(name, params)` | `history.pushState` + fetch JSON envelope | Hash transition + fetch JSON | `NavigationStack` / backstack push |
+| `href(name, params)` | Relative path or cross-context origin | Hash-safe or full origin (`apiUrl`) | Matched route path or full URL |
+| `go(name, params)` | `history.pushState` + fetch JSON envelope | Hash transition + fetch JSON | `NavigationStack` / backstack push |
 | `App.Router.navigate(target)` | Same as `go`, for a path or a route name without parameters | Same | Same |
 | `App.Router.replace(target)` | `history.replaceState` | Replaces hash entry | Replaces top screen in stack |
 | `App.Router.back()` | `history.back()` | Pops hash history | Pops screen from native stack |
@@ -57,7 +57,7 @@ function shareUrl(slug: string): string {
 
 In a packaged app, `go()` to a page of another context leaves the app: `href()` returns the full address on your website, which opens in the person's browser.
 
-> Up to `@saolabs/client` 1.21.0, the types do not list `current()`, `back()` and `addNavigationGuard()`, so `saola check` reports them. On those versions, declare them once in a `.d.ts` file of your project:
+> Up to `@saolabs/client` 1.22.0, the types do not list `current()`, `back()` and `addNavigationGuard()`, so `saola check` reports them. On those versions, declare them once in a `.d.ts` file of your project:
 >
 > ```ts
 > export {}
@@ -72,24 +72,30 @@ In a packaged app, `go()` to a page of another context leaves the app: `href()` 
 
 ## Navigation guards (`beforeEach` & `addNavigationGuard`)
 
-Register host-wide guards with `beforeEach` / `afterEach`, or scoped form/page guards using `addNavigationGuard(guard)` which returns a disposer without overwriting host hooks:
+`App.Router.beforeEach` and `afterEach` watch every navigation of the site. For one screen, use `addNavigationGuard`: it adds a guard next to the others and returns the function that removes it.
 
-```ts
-let disposeGuard: (() => void) | null = null
+```sao
+@state dirty: boolean = false
+@cache(false)
+
+<script web setup lang="ts">
+let removeGuard: (() => void) | null = null
 
 function mounted(): void {
-    disposeGuard = App.Router.addNavigationGuard((to, from) => {
-        if (dirty) {
-            return window.confirm('Leave with unsaved changes?')
-        }
-        return true
+    removeGuard = App.Router.addNavigationGuard(() => {
+        return !dirty || window.confirm('Leave with unsaved changes?')
     })
 }
 
 function unmounted(): void {
-    disposeGuard?.()
+    removeGuard?.()
 }
+</script>
 ```
+
+`@cache(false)` lets go of the page as soon as the reader leaves, so its guard goes too. Without it the page stays in memory and keeps asking.
+
+Guards exist in the web client only, which is why the script says `web`. If the desktop app uses Tauri, write `<script setup="web,macos,windows,linux">`. On iOS and Android, save a draft instead.
 
 If any guard returns `false`, navigation is aborted before leaving the view, and the URL is restored automatically (for both History and Hash modes, even on browser Back).
 

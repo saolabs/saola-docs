@@ -7,6 +7,8 @@ description: Standardized offset/cursor pagination (PageParams, PageResult, Curs
 
 `saola_kit::repository` and `saola_kit::masks` provide lightweight building blocks so APIs and page handlers share consistent pagination shapes and never leak raw emails, phone numbers, secrets, or internal database fields.
 
+`masks` is on by default. Add the `repository` feature for pagination: `cargo add saola-kit --features repository`.
+
 ## 1. Offset pagination (`PageParams` & `PageResult`)
 
 `PageParams` clamps bounds safely (`page >= 1`, `per_page` clamped between `1` and `MAX_PER_PAGE = 100`, defaulting to `DEFAULT_PER_PAGE = 20`):
@@ -51,12 +53,13 @@ let cursor = CursorParams::new(query.before, query.after, query.limit.unwrap_or(
 Project internal models into safe public DTOs using `Mask<T>`, `.mask_with::<M>()`, and `mask_all`:
 
 ```rust
+use laravel::str::Uuid;
 use saola_kit::masks::{Mask, MaskExt, PiiMask, mask_all};
 use serde::Serialize;
 
 #[derive(Serialize)]
 pub struct PublicUser {
-    pub id: i64,
+    pub id: Uuid,
     pub name: String,
     pub masked_email: String,
 }

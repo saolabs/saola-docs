@@ -90,7 +90,7 @@ Tạo `resources/saola/web/views/modules/notes/index.sao`:
 
 <script setup lang="ts">
     async function add(): Promise<void> {
-        const res = await App.Http.post(App.Router.href('web.notes.store'), { title })
+        const res = await App.Http.post(href('web.notes.store'), { title })
         if (res.status) {
             setItems(res.data)
             setTitle('')

@@ -68,6 +68,7 @@
                                 </tbody>
                             </table>
                         </div>
+                        <p #if="c.events" class="ui-slots"><span class="sp-b">{{ trans('web.ui.events_label') }}:</span> <span class="sp-c">{{ c.events }}</span></p>
                         <p #if="c.slots" class="ui-slots"><span class="sp-b">{{ trans('web.ui.slots_label') }}:</span> <span class="sp-c">{{ c.slots }}</span></p>
                     </article>
                 </div>

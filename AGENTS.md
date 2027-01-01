@@ -7,7 +7,7 @@ Saola docs site and app: Laravel for Rust + Saola Kit, views in `.sao` (no Inert
 - `src/app.rs` — Application configuration (`Application::configure()`), migrations, auth, routing, and middleware.
 - `src/routes/` — Route definitions (`web.rs`, `api.rs`, `channels.rs`).
 - `src/saola.rs` — Saola contexts, modules and language catalogs.
-- `src/modules/` — `home` (home, robots, sitemap) and `docs` (Markdown pages); `LOCALES` in `mod.rs`.
+- `src/modules/` — `home` (home, robots, sitemap), `docs` (Markdown pages), `ui` (`/ui` catalog; `build.rs` fills props, events and slots from the installed `saola-ui`, never copy them by hand) and `examples`; `LOCALES` in `mod.rs`.
 - `src/models/` — Database models and factories.
 - `src/config/` — Application configuration structs.
 - `src/console/` — Console commands.

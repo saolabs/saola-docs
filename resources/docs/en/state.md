@@ -10,16 +10,16 @@ Saola strictly separates local view reactivity, in-memory shared state, persiste
 | Tier | API | Lifetime & TTL | Backing storage | Auto re-renders UI? |
 |---|---|---|---|---|
 | View local | `@state`, `@computed` | Single view mount | Component instance | Yes |
-| Session RAM | `App.Store` | App session (`TTL` in **minutes**) | Memory + reactive signal | Yes (`SaolaAppState` / Web signals) |
-| Persistent | `App.Storage` | Across app restarts on iOS and Android (`TTL` in **seconds**); see §3 for the web | `UserDefaults` / `SharedPreferences` | On explicit listener (`on`) |
-| Secrets | `App.Auth` (`SaolaAuth.store`) | Until logout / rotation | Keychain / Android Keystore AES-GCM / Tauri SafeStorage | Yes (`authRevision` / `@useAuth`) |
+| Session RAM | `App.Store` | App session (`TTL` in **minutes**) | Memory | On iOS and Android; on the web through `subscribe` |
+| Persistent | `App.Storage` | Across app restarts on iOS and Android (`TTL` in **seconds**); see §3 for the web | `UserDefaults` / `SharedPreferences` | No |
+| Secrets | `App.Auth` (`SaolaAuth.store`) | Until logout / rotation | Keychain / Android Keystore AES-GCM / Electron `safeStorage` | Yes (`authRevision` / `@useAuth`) |
 
 ## 1. Local reactivity (`@state` and `@computed`)
 
 Declare local reactive variables at the top of a `.sao` file:
 
 ```sao
-@prop initial: number = 0
+@props { initial: number = 0 }
 @state count: number = initial
 @computed doubled: number = count * 2
 
@@ -35,7 +35,7 @@ Declare local reactive variables at the top of a `.sao` file:
 
 ## 2. Shared reactive RAM store (`App.Store`)
 
-`App.Store` holds shared reactive state in RAM with lazy expiration (`TTL` in **minutes**) and batched subscriptions:
+`App.Store` keeps values that several screens share while the app runs, with an optional lifetime (`TTL` in **minutes**):
 
 ```ts
 // Write with optional TTL (minutes)
@@ -43,14 +43,30 @@ App.Store.set('cart.count', 3, 60)
 
 // Read; a missing or expired key gives null
 const count = App.Store.get('cart.count') ?? 0
-
-// Subscribe to key changes (batched per tick)
-const stop = App.Store.subscribe('cart.count', (next) => {
-    setBadgeCount(next)
-})
 ```
 
-On SwiftUI and Jetpack Compose, views reading `App.Store` automatically observe `storeRevision` / Compose Snapshot state and re-render whenever keys update — no manual callbacks required inside templates.
+On iOS and Android, a template that reads `App.Store.get('cart.count')` redraws whenever the key changes.
+
+A web page is first drawn by the server, which has no store, so a template there cannot read it. Copy the value into a state and follow the key:
+
+```sao
+@state cart: number = 0
+
+<script web setup lang="ts">
+let stop: (() => void) | null = null
+
+function mounted(): void {
+    setCart(App.Store.get('cart.count') ?? 0)
+    stop = App.Store.subscribe('cart.count', (value: any) => setCart(value ?? 0))
+}
+
+function unmounted(): void {
+    stop?.()
+}
+</script>
+```
+
+Writing a key several times in a row calls its subscribers once.
 
 ## 3. Persistent storage (`App.Storage`)
 
@@ -68,12 +84,10 @@ Expired entries are removed when they are read.
 
 ### On the web
 
-In the releases after `@saolabs/client` 1.21.0, `App.Storage` keeps its values in `localStorage`, and tabs of the same site share them. When the browser blocks site data, values last until the page is closed and `set()` returns `false`.
-
-Up to 1.21.0, `App.Storage` in the browser is the same in-memory store as `App.Store`: its values are gone after a reload. On those versions, use the `StorageService` the client exports, in a module of your own. It is the store `App.Storage` uses after the upgrade, so nothing is lost when you switch:
+Up to `@saolabs/client` 1.22.0, `App.Storage` in the browser is the same in-memory store as `App.Store`: its values are gone after a reload. To keep a setting there, use the `StorageService` the client exports, in a module of your own. It writes to `localStorage`, which the tabs of a site share:
 
 ```ts
-// resources/saola/app/prefs.ts
+// resources/saola/_common/prefs.ts
 import { StorageService } from '@saolabs/client'
 
 const storage = StorageService.instance()
@@ -87,14 +101,17 @@ export function savedTheme(): string {
 }
 ```
 
-If the app also ships to iOS or Android, put a version with the same functions that calls `App.Storage` in `prefs.native.ts` beside it: native builds pick that file on their own. In `StorageService` too, the TTL is in seconds. `export()` returns the content as JSON and `import(json)` restores it.
+Views load it with `@import({ saveTheme, savedTheme } from '@common/prefs')`. If the app also ships to iOS or Android, put a version with the same functions that calls `App.Storage` in `prefs.native.ts` beside it: native builds pick that file on their own. In `StorageService` too, the TTL is in seconds. `export()` returns the content as JSON and `import(json)` restores it.
+
+> Up to `saola-native` 0.4.16, iOS and Android ignore the TTL of `App.Store` and `App.Storage` in a `.ts` module, and in a script that keeps variables outside its functions. Store the time yourself there.
 
 ## 4. OS secure token storage (`SaolaAuth.store`)
 
 Access and refresh tokens are **never** stored in `App.Storage`, `localStorage`, `UserDefaults`, or SSR HTML:
 
 - **Web SSR**: HttpOnly session cookie, never readable by scripts.
-- **Tauri / Electron**: `KeychainTokenStorage` via Rust commands (`secure_get`, `secure_set`, `secure_delete` restricted to `saola.*` keys).
+- **Tauri**: the system keychain, through Rust commands limited to `saola.*` keys (`secure_get`, `secure_set`, `secure_delete`).
+- **Electron**: a file encrypted with Electron's `safeStorage`.
 - **iOS / macOS (`SaolaNative`)**: Security Keychain (`AfterFirstUnlockThisDeviceOnly`).
 - **Android (`SaolaNative`)**: Android Keystore AES-GCM encrypted storage.
 
@@ -107,5 +124,3 @@ const off = App.Event.on('todos:updated', () => refreshList())
 App.Event.emit('todos:updated')
 off()   // stop listening
 ```
-
-> Up to `@saolabs/client` 1.21.0 and `@saolabs/builder` 1.19.0, `saola check` knows this service as `App.Events`, a name that does not exist when the page runs. Keep `App.Event`, put `// @ts-expect-error` on the line above, and remove that comment after upgrading both.

@@ -1,11 +1,11 @@
 ---
-title: Danh mục 77 Component Saola UI & Thư viện tùy chỉnh
-description: Bảng tra cứu đầy đủ 77 thành phần saola-ui đồng bộ trên Web, SwiftUI, Jetpack Compose và Rust Desktop, cùng cách đóng gói thư viện UI riêng.
+title: Danh mục Component Saola UI & Thư viện tùy chỉnh
+description: Mọi component saola-ui theo nhóm, các prop bố cục dùng chung, và cách đóng gói thư viện component của riêng bạn.
 ---
 
-# Danh mục 77 Component Saola UI & Thư viện tùy chỉnh
+# Danh mục Component Saola UI & Thư viện tùy chỉnh
 
-`saola-ui` định nghĩa **77 component** từ một đặc tả JSON duy nhất và đồng bộ trên bốn nền tảng: Web (`.sao`), iOS/macOS (`SaolaUI` Swift), Android (`dev.saola.ui` Compose) và Desktop Rust (`saola-ui::desktop`).
+`saola-ui` có **80 component**. Mỗi component có một đặc tả JSON và ba bản cài đặt mà view dùng được: Web (`.sao`), iOS/macOS (`SaolaUI` bằng Swift) và Android (`dev.saola.ui` bằng Compose). Mục **Saola UI** của trang này cho xem trực tiếp, kèm đủ prop, sự kiện và slot.
 
 ## Cách nạp component
 
@@ -17,32 +17,39 @@ Nạp nhiều component từ gốc hoặc chỉ định rõ nhóm con:
 @use saolaui::overlays::{ Menu, MenuItem, Modal }
 ```
 
-## Đầy đủ 77 component theo nhóm
+## Đầy đủ 80 component
 
 | Nhóm | Số lượng | Các component |
 |---|---|---|
-| Foundation | 8 | `Theme`, `Surface`, `Text`, `Strong`, `Em`, `Icon`, `Image`, `Avatar` |
-| Layout | 13 | `Scaffold`, `ScrollView`, `Box`, `Row`, `Stack`, `Grid`, `Card`, `Accordion`, `Carousel`, `Divider`, `Spacer`, `Hero`, `Footer` |
+| Foundation | 9 | `Theme`, `Surface`, `Text`, `Strong`, `Em`, `Icon`, `Image`, `Avatar`, `WebView` |
+| Layout | 14 | `Scaffold`, `ScrollView`, `Box`, `Row`, `Stack`, `Grid`, `Card`, `ListGroup`, `Accordion`, `Carousel`, `Divider`, `Spacer`, `Hero`, `Footer` |
 | Actions | 5 | `Button`, `IconButton`, `Fab`, `Chip`, `Link` |
 | Inputs | 11 | `TextField`, `SearchField`, `Checkbox`, `Radio`, `Switch`, `Slider`, `Select`, `SelectOption`, `Segment`, `SegmentItem`, `DatePicker` |
 | Navigation | 10 | `TopAppBar`, `NavBar`, `NavRail`, `NavItem`, `Shortcut`, `Breadcrumbs`, `Breadcrumb`, `Tabs`, `TabItem`, `Pagination` |
 | Data | 15 | `ListItem`, `SectionHeader`, `Badge`, `Cover`, `Rating`, `ReorderList`, `ReorderItem`, `SwipeItem`, `SwipeAction`, `Stat`, `MediaCard`, `MiniPlayer`, `Table`, `TableRow`, `TableCell` |
-| Feedback | 5 | `Spinner`, `ProgressBar`, `Skeleton`, `Banner`, `EmptyState` |
+| Feedback | 6 | `Spinner`, `ProgressBar`, `ProgressRing`, `Skeleton`, `Banner`, `EmptyState` |
 | Overlays | 6 | `Menu`, `MenuItem`, `Modal`, `Alert`, `Toast`, `Loading` |
 | Chat | 4 | `Message`, `Composer`, `CodeBlock`, `TypingIndicator` |
 
-## Thuộc tính bố cục dùng chung (`SUILayoutProps`)
+## Prop bố cục dùng chung
 
-Các component bật `"layoutProps": true` nhận trực tiếp thuộc tính bố cục đa nền tảng:
+Mọi component trừ `Theme`, `Strong` và `Em` còn nhận các prop bố cục, nên màn hình gần như không phải viết CSS riêng:
+
+| Prop | Dùng để |
+|---|---|
+| `margin`, `marginX`, `marginY`, `marginTop`, `marginBottom`, `marginStart`, `marginEnd` | Khoảng trống quanh component |
+| `width`, `height`, `minWidth`, `maxWidth`, `minHeight`, `maxHeight` | Kích thước |
+| `fill`, `grow`, `shrink`, `alignSelf`, `span`, `order` | Vị trí trong `Row`, `Stack` hoặc `Grid` |
+| `anchor`, `offset`, `hidden` | Ghim vào một mép, dời đi, hoặc không hiện |
 
 ```sao
-<Row gap="md" pad="sm">
+<Row gap="md" padding="sm">
     <TextField label="Tiêu đề" :value="title" @input(setTitle($event)) fill="true" />
-    <Button label="Lưu" variant="solid" @click(save()) />
+    <Button @click(save())>Lưu</Button>
 </Row>
 ```
 
-Các token khoảng cách chuẩn (`xs` → `4`, `sm` → `8`, `md` → `16`, `lg` → `24`) và `fill="true"` (`flex: 1` / `.frame(maxWidth: .infinity)` / `Modifier.weight(1f)`) hoạt động đồng bộ trên mọi đích.
+Khoảng cách lấy một nấc của cùng một thang: `none` (0), `xs` (4), `sm` (8), `md` (16), `lg` (24), `xl` (32), hoặc một số pixel như `gap="12"`. `fill="true"` chiếm hết chỗ còn lại.
 
 ## Tạo hoặc đổi tên bí danh thư viện UI riêng
 

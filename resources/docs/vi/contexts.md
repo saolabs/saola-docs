@@ -26,7 +26,6 @@ pub fn provider() -> SaolaServiceProvider {
         .with_context(
             ContextSpec::new("admin")
                 .with_prefix("/admin")
-                .with_guard("admin")
                 .with_target(ContextTarget::WebHydrate),
         )
         .with_context(
@@ -38,15 +37,21 @@ pub fn provider() -> SaolaServiceProvider {
 }
 ```
 
-### Các chế độ `ContextTarget`
+### `ContextSpec` khai được những gì
 
-| `ContextTarget` | Hành vi |
+| Phương thức | Tác dụng |
 |---|---|
-| `WebHydrate` | Trả HTML SSR chuẩn SEO ở lần tải đầu và phong bì JSON (`{ data, view, auth, i18n }`) cho SPA & app native |
-| `SpaShell` | Trả HTML khung rỗng trên trình duyệt rồi client tự gọi dữ liệu trang |
-| `Api` | Tuyến JSON thuần không render view |
+| `.with_prefix("/admin")` | Tiền tố URL của mọi route trong context |
+| `.with_hosts(["admin.example.com"])` | Phục vụ context trên domain riêng; `href()` gọi từ context khác khi đó trả về địa chỉ đầy đủ |
+| `.with_target(ContextTarget::Api)` | API JSON cho bên gọi có token: nhóm middleware `api` của Laravel, không session, không có trang để đóng gói |
+| `.json_only()` | Luôn trả JSON, kể cả lỗi, mà vẫn giữ phiên web: dành cho API mà website và app dùng chung, xem [Xác thực](auth) |
+| `.with_as("backoffice")` | Phần đầu của tên route, khi cần khác tên context |
+| `.with_priority(10)` | Đăng ký context này trước những context có số nhỏ hơn |
+| `.with_links_rule(ContextLinksRule::Private)` | Không đưa tên route của context này vào dữ liệu mà context khác gửi xuống trình duyệt |
 
-Bạn cũng có thể gắn domain/subdomain riêng (`.with_domain("admin.example.com")`) để `href()` tự động sinh URL đầy đủ khi liên kết chéo giữa các context.
+`ContextTarget::WebHydrate` là mặc định: HTML do server render ở lần tải đầu, sau đó là phong bì JSON (`{ data, view, auth, locale, site }`) cho SPA và app. `SpaOnly` và `Native` chạy y như vậy trên server; hai giá trị này chỉ nói rõ context dùng cho việc gì.
+
+Ở đây context không có guard riêng. Bảo vệ route bằng middleware hoặc [phân quyền](permissions); `guard` trong `sao.config.json` cho app đóng gói biết nó dùng lối đăng nhập nào.
 
 ## Presentation mode & cấu trúc thư mục
 
@@ -83,6 +88,8 @@ Mỗi context nằm dưới `resources/saola/{context}/` theo một trong ba ch�
 
 Một context có thể kế thừa context khác (`mobile --extends app`): mọi view, component hay layout không bị ghi đè trong `mobile` sẽ tự lấy từ `app`. Cách này giúp tái sử dụng tối đa nhưng vẫn tùy biến được màn hình riêng khi cần.
 
+Mã mà nhiều context dùng chung nhưng không kế thừa nhau thì đặt ở `resources/saola/_common/` và nhập bằng `@common/…`.
+
 ## Ánh xạ context ra sản phẩm trong `sao.config.json`
 
 `sao.config.json` nối các context với từng app phát hành (`apps`) và từng đích (`web`, `desktop`, `macos`, `windows`, `linux`, `mobile`, `ios`, `android`):
@@ -98,12 +105,14 @@ saola config:init \
 
 | Preset | Các context tạo ra | Ánh xạ đích mặc định |
 |---|---|---|
-| `native` | `web`, `app` | Web SSR + SwiftUI (iOS/macOS), Compose (Android), desktop Rust (Windows/Linux) |
-| `default` | `web` (`theme`), `app` (`standalone`) | `web -> ssr`, `desktop -> app (tauri)`, `mobile -> app (tauri)` |
-| `unified` | `web` (`theme`) | Web SSR, Desktop Tauri và Mobile Tauri cùng dùng chung context `web` |
+| `native` | `web`, `app` | Web SSR, SwiftUI (iOS/macOS), Compose (Android), và [engine `native`](desktop) còn sơ khai trên Windows/Linux |
+| `default` | `web`, `app` | `web -> ssr`, `desktop -> app (tauri)`, `mobile -> app (tauri)` |
+| `unified` | `web` | Web SSR, Desktop Tauri và Mobile Tauri cùng dùng chung context `web` |
 | `split-mobile` | `web`, `app`, `mobile` (`extends app`) | Tách riêng context cho desktop và mobile |
 | `per-platform` | `web`, `desktop`, `ios`, `android` | Mỗi nền tảng một context độc lập |
-| `multi-app` | `web`, `app`, `admin`, `admin_mobile` | Hai app riêng biệt (`user` và `admin`) với bundle ID và guard riêng |
+| `multi-app` | `web`, `app`, `mobile` (`extends app`), `admin`, `admin_mobile` (`extends admin`) | Hai app riêng biệt với bundle ID và guard riêng |
+
+Preset nào cũng tạo context kiểu `standalone`; muốn một context thành `theme` thì ghi lại mục của nó bằng `saola context:add web --mode theme --theme aurora --force`.
 
 ### Các lệnh CLI quản lý context & target
 

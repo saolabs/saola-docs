@@ -54,7 +54,7 @@ Single-prop form (`@prop`, parentheses optional):
 @computed filteredCount: number = items.filter((i) => i.name.includes(query)).length
 ```
 
-- Mutate state using `setOpen(!open)` or `setQuery(value(event))`.
+- Mutate state using `setOpen(!open)` or `setQuery(event.target.value)`. A setter takes the new value, not a function.
 - Inside `<script setup>`, reading a `@computed` value reads its current getter automatically.
 
 ## `@const`, `@let` and `@asset`
@@ -64,6 +64,8 @@ Single-prop form (`@prop`, parentheses optional):
 @asset logo = 'images/logo.png'
 ```
 
-## View-level directives (`@await`, `@cache`)
+## View-level directives (`@await`, `@useAuth`, `@cache`)
 
 Place `@await` after the declarations on a page that receives async data from a handler or needs `SaolaPageData` loading on native targets.
+
+`@useAuth` redraws the view when the reader signs in or out. `@cache` sets how long the web client keeps the page after the reader leaves it, in milliseconds: `@cache({ ttl: 60000 })`, or `@cache(false)` to drop it at once. The default is ten minutes.

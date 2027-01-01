@@ -1,11 +1,11 @@
 ---
 title: Desktop
-description: Đóng gói bất kỳ context Saola nào thành ứng dụng desktop Tauri (mặc định), Electron hoặc Rust native với Keychain OS và CORS chuẩn.
+description: Đóng gói bất kỳ context Saola nào thành ứng dụng desktop bằng Tauri (mặc định) hoặc Electron, giữ token trong keychain của hệ điều hành và cấu hình CORS.
 ---
 
 # Desktop
 
-Saola cho phép đóng gói bất kỳ context `.sao` nào thành ứng dụng desktop dùng **Tauri** (mặc định), **Electron** hoặc **Rust desktop** (`native`), tái sử dụng nguyên bộ CSS, router và dịch vụ `App.*`. Với Tauri và Electron, bạn **không cần cài `saola-ui`** nếu đã dùng HTML/CSS/Tailwind.
+Saola cho phép đóng gói bất kỳ context `.sao` nào thành ứng dụng desktop bằng **Tauri** (mặc định) hoặc **Electron**, tái sử dụng nguyên bộ CSS, router và dịch vụ `App.*`. Bạn **không cần cài `saola-ui`** nếu đã dùng HTML/CSS/Tailwind. Trên máy Mac, cùng các view đó còn biên dịch được thành [app SwiftUI](native) không dùng WebView.
 
 ## 1. Cấu hình desktop trong `sao.config.json`
 
@@ -106,3 +106,18 @@ Phần này đã chạy thật trên macOS. Mã cho Windows và Linux chưa đư
 
 - Tên app có dấu làm hỏng gói `.deb`. Đặt `productName` không dấu trong `platforms/tauri/src-tauri/tauri.linux.conf.json`.
 - AppImage không đăng ký URL scheme, nên sau khi đăng nhập trình duyệt không quay lại app được.
+
+## 6. Windows và Linux không dùng WebView
+
+Engine `native` vẽ view bằng GTK 4 trên Linux và WinUI 3 trên Windows. Phần này còn sơ khai, phần lớn app chưa dùng được:
+
+- View dùng được layout, nhưng component con, `saola-ui`, `trans()`, tệp `.ts` import vào, `<select>`, `<textarea>`, `<table>` và `<svg>` làm build dừng với `UNSUPPORTED`.
+- Script gọi được `href`, `go`, `App.Auth`, `App.Http` và `App.Native`, nhưng không có `App.Store`, `App.Storage` hay `App.Event`.
+- Bản GTK đã chạy thật trên Linux. Bản WinUI biên dịch được nhưng chưa từng chạy trên Windows.
+
+`saola config:init --preset native` chọn engine này cho cả hai hệ. Muốn phát hành ngay, hãy chuyển chúng sang Tauri:
+
+```bash
+saola app:target main windows --engine tauri
+saola app:target main linux --engine tauri
+```

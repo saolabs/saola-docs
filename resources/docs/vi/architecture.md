@@ -5,7 +5,7 @@ description: Cách Laravel for Rust, .sao, Saola UI, @saolabs/client và saola-n
 
 # Kiến trúc dự án & Chuẩn đa nền tảng
 
-Saola được thiết kế để một mã nguồn duy nhất biên dịch thành trang web SSR chuẩn SEO, ứng dụng SPA trên trình duyệt, app desktop (Tauri / Electron) và app native thuần (SwiftUI, Jetpack Compose, Rust desktop) — không phải duy trì hai bộ giao diện hay logic điều hướng tách rời.
+Saola được thiết kế để một mã nguồn duy nhất biên dịch thành trang web SSR chuẩn SEO, ứng dụng SPA trên trình duyệt, app desktop (Tauri / Electron) và app native thuần (SwiftUI và Jetpack Compose) — không phải duy trì hai bộ giao diện hay logic điều hướng tách rời.
 
 Thay vì dịch máy móc kiểu JavaScript sang Swift hay Kotlin, mỗi nền tảng triển khai **cùng một chuẩn hành vi** bằng cơ chế tự nhiên của chính hệ điều hành đó.
 
@@ -14,8 +14,8 @@ Thay vì dịch máy móc kiểu JavaScript sang Swift hay Kotlin, mỗi nền t
 | Gói / Tầng | Vai trò | Đích chạy |
 |---|---|---|
 | `laravel-rust` + `saola-kit` | Nền tảng HTTP Rust, `SaolaServiceProvider`, `ContextRegistry`, `ModuleRegistry`, MiniJinja SSR, `TokenStore`, CLI (`saola:*`) | Server (`x86_64` / `arm64`) & điều phối build |
-| `saola-compiler` (`rust-saoc`) | Biên dịch `.sao` + CSS + TypeScript sang MiniJinja, JS trình duyệt, SwiftUI, Jetpack Compose và desktop Rust | Thời điểm biên dịch |
-| `saola-ui` | Một đặc tả JSON sinh 4 cài đặt đồng bộ (`Scaffold`, `Theme`, `Menu`, `NavBar`, `TopAppBar`, `Icon`, …) | Tùy chọn cho Web/Tauri/Electron; dùng cho SwiftUI, Compose, Rust desktop |
+| `saola-compiler` (`rust-saoc`) | Biên dịch `.sao` + CSS + TypeScript sang MiniJinja, JS trình duyệt, SwiftUI và Jetpack Compose | Thời điểm biên dịch |
+| `saola-ui` | Mỗi component một đặc tả JSON, vẽ bằng web, SwiftUI và Compose (`Scaffold`, `Theme`, `Menu`, `NavBar`, `TopAppBar`, `Icon`, …) | Tùy chọn cho Web/Tauri/Electron; dùng cho SwiftUI và Compose |
 | `@saolabs/client` | Runtime SPA trình duyệt: hydrate SSR, nhận DOM marker, reactive signal, router, `HttpService`, `BearerAuthClient` | Web SSR+SPA, Tauri, Electron |
 | `saola-native` | Runtime Swift (`SaolaNative`) và Kotlin (`dev.saola.saolanative`): Keychain/Keystore, `SaolaRouter`, `SaolaHttp`, `SaolaAppState` | iOS, macOS, Android (Native thuần) |
 
@@ -51,20 +51,20 @@ Cả ba runtime giao diện (`@saolabs/client`, SwiftUI `SaolaNative` và Compos
    - Đăng ký bảng route (`SaolaRoutes.register`), `apiURL` và màn hình đầu tiên (`SaolaGenerated.boot()` / `App.start()`).
    - `Auth.restore()` đọc cặp token từ kho bảo mật hệ điều hành (Keychain trên Apple, Android Keystore trên Android, SafeStorage trên Tauri/Electron). Nếu access token còn dưới `30s` trước khi hết hạn, client xoay vòng trước qua `/api/auth/refresh`; gặp `401` thì thử lại một lần, nếu refresh bị từ chối thì xóa token về trạng thái khách (`guest`).
 2. **Giao thức mạng & Phong bì (`Wire Protocol & Envelope`)**:
-   - Mọi request tới Saola gắn header `Accept: application/json`, `X-Saola-Client: 2`, `X-Sao-Response: json`, kèm `Accept-Language` và `X-Saola-Language`.
-   - Trang trả phong bì chuẩn `{ data, view?, auth?, i18n? }` (đánh dấu qua `X-Saola-Envelope: 1`).
+   - Request lấy trang gắn header `X-Sao-Response: json` và `X-Saola-Client: 2`, kèm `Accept-Language` và `X-Saola-Language`.
+   - Trang trả phong bì chuẩn `{ data, view, auth, locale, site }` (đánh dấu qua `X-Saola-Envelope: 1`).
    - **Rào chắn phiên (`auth.revision`)**: chụp lại `auth.revision` trước khi gửi request; chỉ gọi `auth.sync(response.auth)` khi phản hồi về từ đúng `apiURL` (hoặc same-origin trên web) và `auth.revision` chưa bị đăng nhập/đăng xuất chen ngang.
 3. **Router & Canh cổng điều hướng**:
    - Sinh URL từ tên route qua `href(name, params)` (`SaolaRoutes.href`), hỗ trợ tham số `{param}` và tùy chọn `{param?}`.
    - `go(name, params)` mở route theo tên; `navigate()` và `replace()` nhận thêm đường dẫn như `/users/42?tab=posts#bio`.
-   - `beforeEach` / `afterEach` và `addNavigationGuard` hoạt động đồng bộ từ Web History/Hash tới stack màn hình native.
+   - `beforeEach`, `afterEach` và `addNavigationGuard` là của router trên web ([chi tiết](router)). App native có `href`, `go`, `navigate`, `replace`, `back` và `current`.
 4. **Phản ứng toàn cục theo chuẩn từng nền tảng**:
    - Web dùng `ReactiveDependency` (`trackDependency` signal).
    - SwiftUI tự chèn `@ObservedObject private var __app = SaolaAppState.shared` khi view đọc auth, i18n hoặc store.
    - Jetpack Compose đọc bộ đếm Snapshot `mutableIntStateOf` (`authRevision`, `localeRevision`, `storeRevision`) trong getter để tự recompose.
 5. **Tách biệt 3 tầng lưu trữ**:
    - **Bí mật (`SaolaAuth.store`)**: Keychain (`AfterFirstUnlockThisDeviceOnly`) / Android Keystore AES-GCM / Tauri keychain. Không bao giờ ghi vào `localStorage`, `UserDefaults`, `SharedPreferences` thường hay HTML SSR.
-   - **Lưu bền vững (`App.Storage`)**: JSON (`UserDefaults` / `SharedPreferences`) có TTL tính bằng **giây**. Trên trình duyệt dữ liệu nằm trong `localStorage`; tới `@saolabs/client` 1.21.0 thì chỉ giữ trong bộ nhớ ([chi tiết](state)).
+   - **Lưu bền vững (`App.Storage`)**: JSON (`UserDefaults` / `SharedPreferences`) có TTL tính bằng **giây**. Trên trình duyệt, tới `@saolabs/client` 1.22.0, giá trị chỉ nằm trong bộ nhớ ([chi tiết](state)).
    - **RAM phản ứng (`App.Store`)**: chỉ sống trong phiên chạy, TTL tính bằng **phút**, hook `onExpire` và gộp `subscribe` (batch).
 6. **Đồng bộ I18n & Header**:
    - Thứ tự fallback, nội suy `:key`/`:KEY`/`:Key` một lượt và số nhiều CLDR được đối chiếu bằng golden vector (`spec/vectors/i18n.json`).
@@ -72,7 +72,7 @@ Cả ba runtime giao diện (`@saolabs/client`, SwiftUI `SaolaNative` và Compos
 7. **Vòng đời màn hình & Luồng SSE**:
    - `mounted()` chạy qua `ViewController.mounted` (Web), `.task` (SwiftUI) và `LaunchedEffect(Unit)` (Compose).
    - `unmounted()` chạy qua `destroy()`, `.onDisappear` và `DisposableEffect.onDispose`.
-   - `App.API.getHttpService().listen(url, fn)` tự đóng khi app xuống nền và mở lại kèm backoff (`1s → 15s`) + Bearer auth khi quay lại tiền cảnh.
+   - `App.Http.listen(url, fn)` đọc luồng trực tiếp với cùng phiên đăng nhập như các request khác và tự nối lại (`1s → 15s`). App native đóng luồng cùng màn hình; trên web bạn tự đóng ([chi tiết](services)).
 
 ## Mã nguồn của bạn vs mã do compiler sinh
 

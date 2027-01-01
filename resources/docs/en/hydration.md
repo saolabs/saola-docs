@@ -61,10 +61,10 @@ Because `@if` and `#foreach` branches depend on state values, state **must** be 
 
 When a page extends a layout (`@extends(__layout__ + 'site')`), the server renders the layout wrapper containing `BlockOutlet` markers (`s:bo:...`) and fills them with the child page's block content:
 
-1. `ViewManager.discoverChainViewId(mountRoot, excludeIds)` discovers the layout's server `viewId` from the container's `<!--s:v:{id}-s-->` comment before rendering the layout.
+1. `ViewManager.discoverChainViewId(...)` finds the layout's server `viewId` before rendering the layout: in the data the server sent with the page, or else in the container's `<!--s:v:{id}-s-->` comment.
 2. `commitData()` runs for both layout and page.
 3. Layout claims outer HTML and `BlockOutlet` markers.
-4. `BlockManager.mountAllHydrate()` matches blocks by name and hydrates child factories directly inside each `BlockOutlet` marker pair without clearing DOM.
+4. `BlockManager.hydrateViewBlocks(viewId)` matches blocks by name and hydrates child factories directly inside each `BlockOutlet` marker pair without clearing DOM. `SectionManager.hydrateViewSections(viewId)` does the same for `@section` and `@yield`.
 5. `start()` runs bottom-up across layout, blocks, and page.
 
 ## 5. Server boot metadata (`data-ref="saola-ssr"`)

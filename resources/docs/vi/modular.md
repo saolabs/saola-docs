@@ -39,7 +39,7 @@ resources/saola/
 pub trait SaolaModule: Send + Sync + 'static {
     fn name(&self) -> &'static str;
 
-    /// Context giao diện chính của module (mặc định "web").
+    /// Chỉ là nhãn: context mà module phục vụ chính. Không giới hạn `routes`.
     fn context(&self) -> &'static str { "web" }
 
     /// Độ ưu tiên đăng ký: số lớn hơn chạy trước.
@@ -78,7 +78,7 @@ impl SaolaModule for TodosModule {
     }
 
     fn register(&self, app: &mut Registrar) {
-        app.singleton::<TodosRepo, _>(|_| TodosRepo::default());
+        app.instance(TodosRepo::default());
     }
 
     fn routes(&self, ctx: &mut ContextRoutes<'_>) {
@@ -100,7 +100,7 @@ impl SaolaModule for TodosModule {
             });
         }
 
-        // API JSON dùng chung cho Web, Desktop và app Mobile native
+        // API JSON mà website và các app gọi
         if ctx.is("api") {
             ctx.module("todos", "/todos", |m| {
                 m.get("/", handlers::api_list).name("index");
@@ -112,7 +112,7 @@ impl SaolaModule for TodosModule {
 }
 ```
 
-Tên route tự động nhận tiền tố context (`web.todos.index`, `admin.todos.manage`, `api.todos.store`) nên không bao giờ xung đột ngay cả khi hai context dùng chung đường dẫn `/todos`.
+Tên route tự động nhận tiền tố context (`web.todos.index`, `admin.todos.manage`, `api.todos.store`) nên tên của hai context không bao giờ trùng nhau. URL thì vẫn phải khác nhau: đặt cho mỗi context một tiền tố (`/admin/todos`) hoặc một domain.
 
 ## Gắn module vào `src/saola.rs`
 

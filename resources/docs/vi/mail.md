@@ -9,7 +9,7 @@ description: Cấu hình gửi mail SMTP cập nhật nóng khi đang chạy (us
 
 ## 1. Bật runtime mailer trong `src/app.rs`
 
-Gọi `use_runtime_mailer(config, env)` bên trong `.with_config(...)`:
+Thêm feature `smtp` bằng `cargo add saola-kit --features smtp`, rồi gọi `use_runtime_mailer(config, env)` bên trong `.with_config(...)`:
 
 ```rust
 use saola_kit::smtp::use_runtime_mailer;
@@ -20,7 +20,7 @@ Application::configure()
     })
 ```
 
-Các biến trong `.env` (`MAIL_MAILER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`) vẫn được giữ làm giá trị dự phòng khi chế độ hiện tại là `MailMode::Env`.
+Các biến trong `.env` (`MAIL_MAILER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` và `MAIL_SCHEME`: `smtp`, `smtps` hoặc `none`) vẫn được giữ làm giá trị dự phòng khi chế độ hiện tại là `MailMode::Env`.
 
 ## 2. Đổi chế độ gửi mail lúc chạy
 
@@ -51,14 +51,14 @@ set_mail_mode_provider(|| async {
 });
 ```
 
-Mỗi lần chuẩn bị gửi thư, hệ thống hỏi lại provider để cập nhật cấu hình mới nhất ngay lập tức.
+Mỗi lần chuẩn bị gửi thư, hệ thống hỏi lại provider để cập nhật cấu hình mới nhất ngay lập tức. Từ lúc đó `set_mail_mode` không còn tác dụng.
 
 ## 3. Các tùy chọn `MailMode` và `SmtpTls`
 
 | Tùy chọn | Hành vi |
 |---|---|
-| `MailMode::Env` | Theo `.env` (`MAIL_MAILER=smtp` dùng `MAIL_*`, ngược lại ghi log) |
-| `MailMode::Log` | Chỉ ghi nội dung thư vào log, không gửi ra mạng |
+| `MailMode::Env` | Theo `.env` (`MAIL_MAILER=smtp` dùng `MAIL_*`; giá trị khác thì như `MailMode::Log`) |
+| `MailMode::Log` | Không gửi; chỉ ghi tiêu đề và số người nhận vào log |
 | `MailMode::Smtp(SmtpSettings)` | Gửi qua SMTP với host, cổng, xác thực và địa chỉ `From` chỉ định |
 | `SmtpTls::Implicit` | Mã hóa TLS ngay từ byte đầu (`smtps`, thường cổng `465`) |
 | `SmtpTls::StartTls` | Kết nối thường rồi nâng cấp `STARTTLS` (thường cổng `587`) |

@@ -10,16 +10,16 @@ Saola tách bạch rõ ràng trạng thái phản ứng trong view, kho RAM dùn
 | Tầng | API | Vòng đời & TTL | Nơi lưu | Tự vẽ lại UI? |
 |---|---|---|---|---|
 | Cục bộ view | `@state`, `@computed` | Trong thời gian mount view | Thể hiện component | Có |
-| RAM phiên chạy | `App.Store` | Theo phiên (`TTL` tính bằng **phút**) | Bộ nhớ RAM + signal phản ứng | Có (`SaolaAppState` / Web signals) |
-| Bền vững | `App.Storage` | Qua các lần mở lại app trên iOS và Android (`TTL` tính bằng **giây**); trên web xem mục 3 | `UserDefaults` / `SharedPreferences` | Khi đăng ký listener (`on`) |
-| Bí mật xác thực | `App.Auth` (`SaolaAuth.store`) | Tới khi đăng xuất / xoay vòng | Keychain / Android Keystore AES-GCM / Tauri SafeStorage | Có (`authRevision` / `@useAuth`) |
+| RAM phiên chạy | `App.Store` | Theo phiên (`TTL` tính bằng **phút**) | Bộ nhớ RAM | Có trên iOS và Android; trên web thì qua `subscribe` |
+| Bền vững | `App.Storage` | Qua các lần mở lại app trên iOS và Android (`TTL` tính bằng **giây**); trên web xem mục 3 | `UserDefaults` / `SharedPreferences` | Không |
+| Bí mật xác thực | `App.Auth` (`SaolaAuth.store`) | Tới khi đăng xuất / xoay vòng | Keychain / Android Keystore AES-GCM / `safeStorage` của Electron | Có (`authRevision` / `@useAuth`) |
 
 ## 1. Phản ứng cục bộ (`@state` và `@computed`)
 
 Khai báo biến phản ứng ở đầu tệp `.sao`:
 
 ```sao
-@prop initial: number = 0
+@props { initial: number = 0 }
 @state count: number = initial
 @computed doubled: number = count * 2
 
@@ -35,7 +35,7 @@ Khai báo biến phản ứng ở đầu tệp `.sao`:
 
 ## 2. Kho phản ứng dùng chung trong RAM (`App.Store`)
 
-`App.Store` lưu dữ liệu dùng chung trong phiên chạy với TTL lười tính bằng **phút** và gộp lượt thông báo (`batch subscribe`):
+`App.Store` giữ những giá trị nhiều màn hình cùng dùng trong lúc app chạy, kèm thời hạn tùy chọn (`TTL` tính bằng **phút**):
 
 ```ts
 // Ghi kèm TTL tùy chọn (phút)
@@ -43,14 +43,30 @@ App.Store.set('cart.count', 3, 60)
 
 // Đọc; khóa không có hoặc đã hết hạn thì nhận null
 const count = App.Store.get('cart.count') ?? 0
-
-// Lắng nghe thay đổi (gộp theo batch)
-const stop = App.Store.subscribe('cart.count', (next) => {
-    setBadgeCount(next)
-})
 ```
 
-Trên SwiftUI và Jetpack Compose, mọi view đọc `App.Store` tự động theo dõi `storeRevision` / Compose Snapshot nên giao diện tự cập nhật mà không cần callback thủ công.
+Trên iOS và Android, template đọc `App.Store.get('cart.count')` tự vẽ lại mỗi khi khóa đó đổi.
+
+Trang web thì do server vẽ trước, mà server không có kho này, nên template trên web không đọc được nó. Hãy chép giá trị vào một state và theo dõi khóa:
+
+```sao
+@state cart: number = 0
+
+<script web setup lang="ts">
+let stop: (() => void) | null = null
+
+function mounted(): void {
+    setCart(App.Store.get('cart.count') ?? 0)
+    stop = App.Store.subscribe('cart.count', (value: any) => setCart(value ?? 0))
+}
+
+function unmounted(): void {
+    stop?.()
+}
+</script>
+```
+
+Ghi một khóa nhiều lần liên tiếp thì các hàm theo dõi chỉ chạy một lần.
 
 ## 3. Lưu trữ bền vững (`App.Storage`)
 
@@ -68,12 +84,10 @@ Mục hết hạn được dọn khi đọc tới.
 
 ### Trên web
 
-Trong các bản sau `@saolabs/client` 1.21.0, `App.Storage` giữ giá trị trong `localStorage`, và các tab của cùng một trang dùng chung. Khi trình duyệt chặn dữ liệu trang, giá trị còn tới lúc đóng trang và `set()` trả về `false`.
-
-Tới bản 1.21.0, `App.Storage` trên trình duyệt chính là kho trong bộ nhớ của `App.Store`: tải lại trang là mất. Với các bản đó, dùng `StorageService` mà client xuất ra, đặt trong một module của bạn. Đây cũng là kho mà `App.Storage` dùng sau khi nâng cấp, nên chuyển sang không mất gì:
+Tới `@saolabs/client` 1.22.0, `App.Storage` trên trình duyệt chính là kho trong bộ nhớ của `App.Store`: tải lại trang là mất. Muốn giữ một thiết lập ở đó, dùng `StorageService` mà client xuất ra, đặt trong một module của bạn. Nó ghi vào `localStorage`, nơi các tab của cùng một site dùng chung:
 
 ```ts
-// resources/saola/app/prefs.ts
+// resources/saola/_common/prefs.ts
 import { StorageService } from '@saolabs/client'
 
 const storage = StorageService.instance()
@@ -87,14 +101,17 @@ export function savedTheme(): string {
 }
 ```
 
-Nếu app còn chạy trên iOS hoặc Android, viết một bản cùng các hàm đó nhưng gọi `App.Storage`, đặt trong `prefs.native.ts` ngay bên cạnh: bản build native tự chọn tệp này. TTL của `StorageService` cũng tính bằng giây. `export()` trả về nội dung dạng JSON và `import(json)` khôi phục lại.
+View nạp nó bằng `@import({ saveTheme, savedTheme } from '@common/prefs')`. Nếu app còn chạy trên iOS hoặc Android, viết một bản cùng các hàm đó nhưng gọi `App.Storage`, đặt trong `prefs.native.ts` ngay bên cạnh: bản build native tự chọn tệp này. TTL của `StorageService` cũng tính bằng giây. `export()` trả về nội dung dạng JSON và `import(json)` khôi phục lại.
+
+> Tới `saola-native` 0.4.16, iOS và Android bỏ qua TTL của `App.Store` và `App.Storage` trong module `.ts`, và trong script có biến nằm ngoài hàm. Ở những chỗ đó hãy tự lưu kèm thời điểm.
 
 ## 4. Kho bảo mật OS (`SaolaAuth.store`)
 
 Access token và refresh token **không bao giờ** ghi vào `App.Storage`, `localStorage`, `UserDefaults` hay HTML SSR:
 
 - **Web SSR**: cookie phiên HttpOnly, script không đọc được.
-- **Tauri / Electron**: `KeychainTokenStorage` gọi lệnh Rust (`secure_get`, `secure_set`, `secure_delete` giới hạn tiền tố `saola.*`).
+- **Tauri**: keychain của hệ thống, qua các lệnh Rust chỉ nhận khóa `saola.*` (`secure_get`, `secure_set`, `secure_delete`).
+- **Electron**: một tệp mã hóa bằng `safeStorage` của Electron.
 - **iOS / macOS (`SaolaNative`)**: Security Keychain (`AfterFirstUnlockThisDeviceOnly`).
 - **Android (`SaolaNative`)**: Android Keystore AES-GCM.
 
@@ -107,5 +124,3 @@ const off = App.Event.on('todos:updated', () => refreshList())
 App.Event.emit('todos:updated')
 off()   // ngừng lắng nghe
 ```
-
-> Tới `@saolabs/client` 1.21.0 và `@saolabs/builder` 1.19.0, `saola check` gọi dịch vụ này là `App.Events`, tên không tồn tại khi trang chạy. Hãy giữ `App.Event`, đặt `// @ts-expect-error` ở dòng ngay trên, rồi bỏ chú thích đó sau khi nâng cả hai.

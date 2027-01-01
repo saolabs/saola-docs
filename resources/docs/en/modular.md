@@ -39,7 +39,7 @@ resources/saola/
 pub trait SaolaModule: Send + Sync + 'static {
     fn name(&self) -> &'static str;
 
-    /// Primary UI context this module belongs to (defaults to "web").
+    /// A label: the context this module mostly serves. It does not limit `routes`.
     fn context(&self) -> &'static str { "web" }
 
     /// Higher priority modules register before lower priority ones.
@@ -78,7 +78,7 @@ impl SaolaModule for TodosModule {
     }
 
     fn register(&self, app: &mut Registrar) {
-        app.singleton::<TodosRepo, _>(|_| TodosRepo::default());
+        app.instance(TodosRepo::default());
     }
 
     fn routes(&self, ctx: &mut ContextRoutes<'_>) {
@@ -100,7 +100,7 @@ impl SaolaModule for TodosModule {
             });
         }
 
-        // Authenticated JSON API shared by Web, Desktop, and Native mobile
+        // JSON API that the website and the apps call
         if ctx.is("api") {
             ctx.module("todos", "/todos", |m| {
                 m.get("/", handlers::api_list).name("index");
@@ -112,7 +112,7 @@ impl SaolaModule for TodosModule {
 }
 ```
 
-Because route names automatically adopt the context prefix (`web.todos.index`, `admin.todos.manage`, `api.todos.store`), there are zero route collisions even when contexts share URI paths like `/todos`.
+Because route names automatically adopt the context prefix (`web.todos.index`, `admin.todos.manage`, `api.todos.store`), two contexts never clash over a name. Their URLs still have to differ: give each context its own prefix (`/admin/todos`) or domain.
 
 ## Registering modules in `src/saola.rs`
 

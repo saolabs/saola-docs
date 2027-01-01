@@ -14,9 +14,9 @@ description: Tổng quan kỹ thuật về hệ sinh thái Saola: kiến trúc 6
 | Thành phần | Vai trò | Khi nào cần? |
 |---|---|---|
 | **`saola-kit`** | Backend Rust, Contexts (`web`, `admin`, `api`), `SaolaModule`, `SaolaPage`, SSR MiniJinja, Auth/RBAC, CLI `saola:*` | **Luôn có** (nền tảng trung tâm) |
-| **Ngôn ngữ `.sao` & `rust-saoc`** | Viết view một lần (`@prop`, `@state`, `@computed`, template, TS chặt chẽ) và biên dịch đa đích | **Luôn có** khi dùng view `.sao` |
+| **Ngôn ngữ `.sao` & `rust-saoc`** | Viết view một lần (`@props`, `@state`, `@computed`, template, TS chặt chẽ) và biên dịch đa đích | **Luôn có** khi dùng view `.sao` |
 | **`@saolabs/client`** | Runtime trình duyệt: hydrate SSR, router history/hash, reactive state, HTTP & i18n | **Web, Tauri & Electron** |
-| **`saola-ui`** | Bộ 77 thành phần giao diện thích ứng (`Theme`, `Scaffold`, `Button`, `Menu`...) từ một đặc tả JSON | **Tùy chọn** cho Web/Tauri/Electron; **dùng cho Native thuần** |
+| **`saola-ui`** | Bộ thành phần giao diện thích ứng (`Theme`, `Scaffold`, `Button`, `Menu`...) từ một đặc tả JSON | **Tùy chọn** cho Web/Tauri/Electron; **dùng cho Native thuần** |
 | **`saola-tauri` / `@saolabs/electron`** | Cầu nối lưu token bảo mật OS và đóng gói web context thành app | **Khi đóng gói Tauri hoặc Electron** |
 | **`saola-native`** | Runtime Swift, Kotlin & Rust desktop (`SaolaRouter`, `SaolaHttp`, Keychain, sinh trắc học...) | **Khi build Native thuần** (SwiftUI / Compose) |
 
@@ -26,7 +26,7 @@ description: Tổng quan kỹ thuật về hệ sinh thái Saola: kiến trúc 6
 
 1. **Lần truy cập đầu tiên (SSR)**: Server Rust render sẵn HTML đầy đủ bằng MiniJinja kèm `@section('meta:...')`, `hreflang`, `/sitemap.xml` và `robots.txt` chuẩn SEO. Trình duyệt hiển thị ngay nội dung mà không cần gọi thêm API.
 2. **Hydrate tại chỗ**: `@saolabs/client` gắn listener sự kiện và khôi phục `@state`/`@computed` trực tiếp lên DOM sẵn có (không dùng Virtual DOM).
-3. **Điều hướng SPA & Đóng gói**: Chuyển trang trong cùng context chỉ tải JSON envelope (`{ data, view?, auth?, i18n? }`). Khi đóng gói bằng `saola dist` (SPA tĩnh, Tauri, Electron hoặc Native), client tự động chuyển từ **cookie phiên** sang **Bearer token** lưu trong kho bảo mật hệ điều hành.
+3. **Điều hướng SPA & Đóng gói**: Chuyển trang trong cùng context chỉ tải JSON envelope (`{ data, view, auth, locale, site }`). Trong app Tauri, Electron hoặc Native thuần, **Bearer token** lưu trong kho bảo mật hệ điều hành thay cho **cookie phiên**; view giữ nguyên.
 
 ## Vòng đời một màn hình
 
@@ -59,6 +59,8 @@ Với Web hoặc Tauri/Electron, bạn có thể viết thẻ HTML/CSS thuần h
 
 ```sao
 @use saolaui::{ Surface, TextField, Button }
+
+@import(type { Todo } from './types')
 
 @prop initialTodos: Todo[] = []
 @state todos: Todo[] = initialTodos

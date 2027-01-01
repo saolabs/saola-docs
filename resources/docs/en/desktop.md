@@ -1,11 +1,11 @@
 ---
 title: Desktop
-description: Package any Saola context into a Tauri (default), Electron, or native Rust desktop app with OS Keychain storage and CORS setup.
+description: Package any Saola context into a desktop app with Tauri (default) or Electron, keep tokens in the OS keychain, and set up CORS.
 ---
 
 # Desktop
 
-Saola packages any `.sao` context into a desktop app using **Tauri** (default), **Electron**, or **native Rust desktop** (`native`), reusing your stylesheets, router, and `App.*` services. With Tauri and Electron, **`saola-ui` is optional** if you already use HTML/CSS/Tailwind.
+Saola packages any `.sao` context into a desktop app with **Tauri** (default) or **Electron**, reusing your stylesheets, router, and `App.*` services. **`saola-ui` is optional** if you already use HTML/CSS/Tailwind. On a Mac the same views can also become a [SwiftUI app](native) without a WebView.
 
 ## 1. Configure desktop in `sao.config.json`
 
@@ -106,3 +106,18 @@ This has been run on macOS. The Windows and Linux code has not been tested on re
 
 - An app name with accents breaks the `.deb`. Give an ASCII `productName` in `platforms/tauri/src-tauri/tauri.linux.conf.json`.
 - An AppImage does not register the URL scheme, so the browser cannot return to the app after sign-in.
+
+## 6. Windows and Linux without a WebView
+
+The `native` engine draws a view with GTK 4 on Linux and WinUI 3 on Windows. It is at an early stage, and most apps cannot use it yet:
+
+- A view can use a layout, but child components, `saola-ui`, `trans()`, imported `.ts` files, `<select>`, `<textarea>`, `<table>` and `<svg>` stop the build with `UNSUPPORTED`.
+- Scripts may call `href`, `go`, `App.Auth`, `App.Http` and `App.Native`, but not `App.Store`, `App.Storage` or `App.Event`.
+- The GTK version has been run on Linux. The WinUI version compiles but has never been run on Windows.
+
+`saola config:init --preset native` picks this engine for both systems. To ship there today, put them on Tauri:
+
+```bash
+saola app:target main windows --engine tauri
+saola app:target main linux --engine tauri
+```
