@@ -9,6 +9,7 @@
         "dist:app": "npm run dist:runtime && saola dist --app main:desktop --mode app",
         "desktop": "npm run dist:app && cd platforms/tauri && tauri dev",
         "desktop:build": "saola build desktop",
+        "deploy": "bash scripts/deploy.sh",
         "build:all": "saola build all",
         "tauri": "tauri"
     },

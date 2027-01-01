@@ -65,3 +65,12 @@ saola build main:android # native Android app (Compose)
 cargo test
 cargo clippy --all-targets
 ```
+
+## Deploy
+
+```sh
+npm run deploy -- --check   # every step except replacing the live site
+npm run deploy
+```
+
+`scripts/deploy.sh` needs Docker, `gh` and a `.deploy.env` (copy `.deploy.env.example`; it stays out of git). The commit must be pushed and its CI green. The script builds a clean clone for Linux, tries it on a spare port of the server with a copy of the database, and only then backs up and replaces the live version. `.env` and `storage/` on the server are never replaced. If the site does not answer afterwards, the previous version comes back; the last five backups stay in `/var/backups/saola-docs`.
