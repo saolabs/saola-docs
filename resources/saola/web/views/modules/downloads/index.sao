@@ -1,0 +1,61 @@
+@props {
+    version: string = '',
+    date: string = '',
+    systems: any[] = [],
+    files: any[] = [],
+    releases: string = '',
+    seo: Record<string, any> = {}
+}
+
+@await
+
+<template>
+    @extends(__layout__ + 'site', { seo: seo, tab: 'downloads', drawer: false })
+    @section('meta:title', trans('web.downloads.title') + ' — ' + trans('web.name'))
+    @section('meta:description', trans('web.downloads.lead'))
+    @section('meta:canonical', seo.canonical)
+    @block('content')
+        <div class="dl">
+            <h1 class="article-title">{{ trans('web.downloads.title') }}</h1>
+            <p class="article-lead">{{ trans('web.downloads.lead') }}</p>
+            <p class="dl-version">{{ trans('web.downloads.version') }} {{ version }} · {{ date }}</p>
+
+            <div class="dl-grid">
+                <section class="why-card" #foreach="systems as system" #key="system.os">
+                    <h2 class="piece-title">{{ system.name }}</h2>
+                    <p class="piece-text">{{ trans('web.downloads.' + system.os + '_needs') }}</p>
+                    <div #if="system.files.length" class="dl-files">
+                        <a #foreach="system.files as file" #key="file.name" class="btn btn-line dl-file" href="{{ file.url }}" data-nav="false">
+                            <span>{{ file.label }}</span>
+                            <span class="dl-size">{{ file.size }}</span>
+                        </a>
+                    </div>
+                    <p #else class="dl-soon">{{ trans('web.downloads.soon') }}</p>
+                </section>
+            </div>
+
+            @if(files.length)
+                <h2 class="pr-h2">{{ trans('web.downloads.first_title') }}</h2>
+                <p class="pr-p">{{ trans('web.downloads.first_lead') }}</p>
+                <dl class="dl-steps">
+                    @foreach(systems as system)
+                        <div #if="system.files.length" class="dl-step">
+                            <dt class="dl-step-name">{{ system.name }}</dt>
+                            <dd class="dl-step-text">{{ trans('web.downloads.' + system.os + '_open') }}</dd>
+                        </div>
+                    @endforeach
+                </dl>
+
+                <h2 class="pr-h2">{{ trans('web.downloads.check_title') }}</h2>
+                <p class="pr-p">{{ trans('web.downloads.check_lead') }}</p>
+                <dl class="dl-steps">
+                    <div #foreach="files as file" #key="file.name" class="dl-sum">
+                        <dt class="dl-sum-name">{{ file.name }}</dt>
+                        <dd class="dl-sum-value">{{ file.sha256 }}</dd>
+                    </div>
+                </dl>
+                <p class="pr-p"><a href="{{ releases }}" data-nav="false" rel="noopener">{{ trans('web.downloads.all') }}</a></p>
+            @endif
+        </div>
+    @endblock
+</template>

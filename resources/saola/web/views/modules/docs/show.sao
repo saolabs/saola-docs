@@ -53,7 +53,11 @@
                             </table>
                         </div>
                         <figure #elseif="b.t === 'img'" class="pr-figure">
-                            <img class="pr-img" :src="b.src" :alt="b.alt" loading="lazy" />
+                            <web><img class="pr-img" :src="b.src" :alt="b.alt" loading="lazy" /></web>
+                            {{-- Native image views read no SVG: public/images holds a PNG next to each diagram. --}}
+                            @only('ios', 'android', 'macos', 'linux', 'windows')
+                                <img class="pr-img" :src="b.src.replaceAll('.svg', '.png')" :alt="b.alt" />
+                            @endonly
                             <figcaption #if="b.alt" class="pr-figcaption">{{ b.alt }}</figcaption>
                         </figure>
                         <hr #elseif="b.t === 'hr'" class="pr-hr">

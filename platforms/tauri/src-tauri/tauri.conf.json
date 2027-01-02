@@ -9,9 +9,9 @@
   "app": {
     "windows": [
       {
-        "title": "saola-docs",
-        "width": 800,
-        "height": 600,
+        "title": "Saola",
+        "width": 1200,
+        "height": 800,
         "resizable": true,
         "fullscreen": false
       }

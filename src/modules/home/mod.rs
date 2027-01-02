@@ -82,7 +82,9 @@ pub async fn robots() -> Response {
 
 /// Every page in every language, each listing its translations (`xhtml:link hreflang`).
 pub async fn sitemap() -> Response {
-    let suffixes = std::iter::once(String::new()).chain(content::slugs().into_iter().map(|s| format!("/docs/{s}")));
+    let suffixes = [String::new(), "/downloads".to_owned()]
+        .into_iter()
+        .chain(content::slugs().into_iter().map(|s| format!("/docs/{s}")));
     let mut urls = String::new();
     for suffix in suffixes {
         let links: String = LOCALES

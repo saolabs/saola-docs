@@ -11,6 +11,7 @@
         "desktop:build": "saola build desktop",
         "deploy": "bash scripts/deploy.sh",
         "build:all": "saola build all",
+        "downloads": "node scripts/collect-downloads.mjs",
         "tauri": "tauri"
     },
     "dependencies": {

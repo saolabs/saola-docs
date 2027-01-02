@@ -1,0 +1,13 @@
+{
+    "version": "0.1.0",
+    "date": "2027-01-02",
+    "files": [
+        {
+            "os": "macos",
+            "label": "Apple silicon, Intel (.dmg)",
+            "name": "Saola_0.1.0_macos.dmg",
+            "size": 10068373,
+            "sha256": "a2e64284d886887ab17bc517db7bf03a9171ae57dc7e74a6d7352671a3631ef6"
+        }
+    ]
+}

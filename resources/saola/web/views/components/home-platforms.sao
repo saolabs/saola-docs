@@ -1,0 +1,194 @@
+@props { language: string = '' }
+
+{{-- Home page: the same screen on web, desktop, iOS and Android. A component of its own because one Kotlin function cannot hold the whole page. --}}
+<template>
+    <section class="band">
+        <div class="band-inner">
+            <div class="band-head">
+                <p class="band-kicker">{{ trans('web.home.showcase.kicker') }}</p>
+                <h2 class="band-title">{{ trans('web.home.showcase.title') }}</h2>
+                <p class="band-sub">{{ trans('web.home.showcase.sub') }}</p>
+            </div>
+
+            <div class="showcase-grid">
+                {{-- 1. Web Browser --}}
+                <div class="mock-wrap">
+                    <div class="mock-device" aria-hidden="true">
+                        <div class="mock-bar">
+                            <span class="mock-dots">
+                                <span class="mock-dot mock-dot-r"></span>
+                                <span class="mock-dot mock-dot-y"></span>
+                                <span class="mock-dot mock-dot-g"></span>
+                            </span>
+                            <span class="mock-url">saola.dev/todos</span>
+                        </div>
+                        <div class="mock-topnav">
+                            <span class="mock-logo-dot"></span>
+                            <span class="mock-nav-title">{{ trans('web.home.showcase.app_title') }}</span>
+                            <span class="mock-lang-pill">{{ language }}</span>
+                        </div>
+                        <div class="mock-body">
+                            <div class="mock-input-row">
+                                <span class="mock-input">{{ trans('web.home.showcase.placeholder') }}</span>
+                                <span class="mock-btn">{{ trans('web.home.showcase.btn_add') }}</span>
+                            </div>
+                            <div class="mock-item">
+                                <span class="mock-check mock-check-on"></span>
+                                <span class="mock-item-done">{{ trans('web.home.showcase.t1') }}</span>
+                            </div>
+                            <div class="mock-item">
+                                <span class="mock-check"></span>
+                                <span class="mock-item-txt">{{ trans('web.home.showcase.t2') }}</span>
+                            </div>
+                            <div class="mock-item">
+                                <span class="mock-check"></span>
+                                <span class="mock-item-txt">{{ trans('web.home.showcase.t3') }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mock-meta">
+                        <div class="mock-meta-head">
+                            <h3 class="mock-title">{{ trans('web.home.showcase.w_title') }}</h3>
+                            <span class="mock-badge">{{ trans('web.home.showcase.w_badge') }}</span>
+                        </div>
+                        <p class="mock-desc">{{ trans('web.home.showcase.w_desc') }}</p>
+                    </div>
+                </div>
+
+                {{-- 2. Desktop App --}}
+                <div class="mock-wrap">
+                    <div class="mock-device" aria-hidden="true">
+                        <div class="mock-bar">
+                            <span class="mock-dots">
+                                <span class="mock-dot mock-dot-r"></span>
+                                <span class="mock-dot mock-dot-y"></span>
+                                <span class="mock-dot mock-dot-g"></span>
+                            </span>
+                            <span class="mock-url">{{ trans('web.home.showcase.app_title') }}</span>
+                        </div>
+                        <div class="mock-desktop-body">
+                            <div class="mock-rail">
+                                <span class="mock-rail-item mock-rail-on">{{ trans('web.home.showcase.nav_today') }}</span>
+                                <span class="mock-rail-item">{{ trans('web.home.showcase.nav_all') }}</span>
+                                <span class="mock-rail-item">{{ trans('web.home.showcase.nav_done') }}</span>
+                            </div>
+                            <div class="mock-desktop-main">
+                                <div class="mock-input-row">
+                                    <span class="mock-input">{{ trans('web.home.showcase.placeholder') }}</span>
+                                    <span class="mock-btn">{{ trans('web.home.showcase.btn_add') }}</span>
+                                </div>
+                                <div class="mock-item">
+                                    <span class="mock-check mock-check-on"></span>
+                                    <span class="mock-item-done">{{ trans('web.home.showcase.t1') }}</span>
+                                </div>
+                                <div class="mock-item">
+                                    <span class="mock-check"></span>
+                                    <span class="mock-item-txt">{{ trans('web.home.showcase.t2') }}</span>
+                                </div>
+                                <div class="mock-item">
+                                    <span class="mock-check"></span>
+                                    <span class="mock-item-txt">{{ trans('web.home.showcase.t3') }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mock-meta">
+                        <div class="mock-meta-head">
+                            <h3 class="mock-title">{{ trans('web.home.showcase.d_title') }}</h3>
+                            <span class="mock-badge">{{ trans('web.home.showcase.d_badge') }}</span>
+                        </div>
+                        <p class="mock-desc">{{ trans('web.home.showcase.d_desc') }}</p>
+                    </div>
+                </div>
+
+                {{-- 3. iOS Native --}}
+                <div class="mock-wrap">
+                    <div class="mock-phone" aria-hidden="true">
+                        <div class="mock-notch-row">
+                            <span class="mock-time">9:41</span>
+                            <span class="mock-notch"></span>
+                            <span class="mock-time">5G</span>
+                        </div>
+                        <div class="mock-appbar">
+                            <span class="mock-appbar-title">{{ trans('web.home.showcase.app_title') }}</span>
+                            <span class="mock-lang-pill">iOS</span>
+                        </div>
+                        <div class="mock-phone-body">
+                            <div class="mock-input-row">
+                                <span class="mock-input">{{ trans('web.home.showcase.placeholder') }}</span>
+                                <span class="mock-btn">+</span>
+                            </div>
+                            <div class="mock-item">
+                                <span class="mock-check mock-check-on"></span>
+                                <span class="mock-item-done">{{ trans('web.home.showcase.t1') }}</span>
+                            </div>
+                            <div class="mock-item">
+                                <span class="mock-check"></span>
+                                <span class="mock-item-txt">{{ trans('web.home.showcase.t2') }}</span>
+                            </div>
+                            <div class="mock-item">
+                                <span class="mock-check"></span>
+                                <span class="mock-item-txt">{{ trans('web.home.showcase.t3') }}</span>
+                            </div>
+                        </div>
+                        <div class="mock-tabs">
+                            <span class="mock-tab mock-tab-on">{{ trans('web.home.showcase.nav_today') }}</span>
+                            <span class="mock-tab">{{ trans('web.home.showcase.nav_all') }}</span>
+                        </div>
+                    </div>
+                    <div class="mock-meta">
+                        <div class="mock-meta-head">
+                            <h3 class="mock-title">{{ trans('web.home.showcase.i_title') }}</h3>
+                            <span class="mock-badge mock-badge-native">{{ trans('web.home.showcase.badge_native') }}</span>
+                        </div>
+                        <p class="mock-desc">{{ trans('web.home.showcase.i_desc') }}</p>
+                    </div>
+                </div>
+
+                {{-- 4. Android Native --}}
+                <div class="mock-wrap">
+                    <div class="mock-phone" aria-hidden="true">
+                        <div class="mock-notch-row">
+                            <span class="mock-time">10:00</span>
+                            <span class="mock-cam-dot"></span>
+                            <span class="mock-time">LTE</span>
+                        </div>
+                        <div class="mock-appbar">
+                            <span class="mock-appbar-title">{{ trans('web.home.showcase.app_title') }}</span>
+                            <span class="mock-lang-pill">Compose</span>
+                        </div>
+                        <div class="mock-phone-body">
+                            <div class="mock-input-row">
+                                <span class="mock-input">{{ trans('web.home.showcase.placeholder') }}</span>
+                                <span class="mock-btn">+</span>
+                            </div>
+                            <div class="mock-item">
+                                <span class="mock-check mock-check-on"></span>
+                                <span class="mock-item-done">{{ trans('web.home.showcase.t1') }}</span>
+                            </div>
+                            <div class="mock-item">
+                                <span class="mock-check"></span>
+                                <span class="mock-item-txt">{{ trans('web.home.showcase.t2') }}</span>
+                            </div>
+                            <div class="mock-item">
+                                <span class="mock-check"></span>
+                                <span class="mock-item-txt">{{ trans('web.home.showcase.t3') }}</span>
+                            </div>
+                        </div>
+                        <div class="mock-tabs">
+                            <span class="mock-tab mock-tab-pill">{{ trans('web.home.showcase.nav_today') }}</span>
+                            <span class="mock-tab">{{ trans('web.home.showcase.nav_all') }}</span>
+                        </div>
+                    </div>
+                    <div class="mock-meta">
+                        <div class="mock-meta-head">
+                            <h3 class="mock-title">{{ trans('web.home.showcase.a_title') }}</h3>
+                            <span class="mock-badge mock-badge-native">{{ trans('web.home.showcase.badge_native') }}</span>
+                        </div>
+                        <p class="mock-desc">{{ trans('web.home.showcase.a_desc') }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>

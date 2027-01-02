@@ -9,6 +9,7 @@
         "ui": "Saola UI",
         "native": "Native",
         "examples": "Examples",
+        "downloads": "Download",
         "github": "GitHub",
         "language": "Language",
         "menu": "Main menu"
@@ -348,6 +349,27 @@
         "open_modal": "Open Dialog Modal",
         "open_alert": "Open Confirm Alert",
         "show_toast": "Show Toast"
+    },
+    "downloads": {
+        "title": "Download Saola",
+        "lead": "The documentation, component gallery and examples of this site as an app, built from the same source. Pages load from saola.saolabs.org, so the app needs a network connection.",
+        "version": "Version",
+        "soon": "Not available yet",
+        "macos_needs": "macOS 14 or later. A native SwiftUI app.",
+        "windows_needs": "Windows 10 or later, 64-bit.",
+        "linux_needs": "64-bit, Ubuntu 22.04 or a distribution of the same age or newer.",
+        "android_needs": "Android 8 or later. A native Jetpack Compose app.",
+        "ios_needs": "iOS 17 or later. A native SwiftUI app.",
+        "first_title": "The first time you open it",
+        "first_lead": "These builds do not carry a store or publisher certificate yet, so the system asks before it runs them.",
+        "macos_open": "Open the app once and close the warning. Then go to System Settings → Privacy & Security, scroll down and choose Open Anyway.",
+        "windows_open": "If SmartScreen stops the installer, choose More info, then Run anyway.",
+        "linux_open": "The .deb and .rpm packages install as usual. Before opening the AppImage, mark it as executable with chmod +x.",
+        "android_open": "When Android asks, allow your browser or file manager to install apps.",
+        "ios_open": "Install it from the App Store.",
+        "check_title": "Check the file",
+        "check_lead": "The SHA-256 of the file you downloaded must match the value here.",
+        "all": "All versions on GitHub"
     },
     "footer": {
         "copyright": "© Saolabs. MIT licensed."

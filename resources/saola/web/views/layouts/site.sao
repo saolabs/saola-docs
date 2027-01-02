@@ -8,7 +8,7 @@
 
 @state drawerOpen: boolean = false
 
-{{-- One shell for every screen: saola-ui's Scaffold shows the website header from 900px and an app's top bar + bottom tabs below it, on the web and in the apps alike. A page with `drawer: true` fills @block('drawer'): on narrow screens the ☰ button opens it as a side panel. --}}
+{{-- One shell for every screen: saola-ui's Scaffold shows the website header from 900px and an app's top bar + bottom tabs below it, on the web and in the apps alike. A page with `drawer: true` fills @block('drawer'): on narrow screens the ☰ button opens it as a side panel. The Download entries are for the website only: an installed app has nothing to download. --}}
 <template>
     <Theme seed="#f04e00" mode="system" surface="neutral">
         <Scaffold :skipLabel="trans('web.skip')" drawerOnly="true" :drawerOpen="drawerOpen" @drawerClose(setDrawerOpen(false))>
@@ -35,6 +35,7 @@
                             <a @class({ 'topnav-link': true, 'topnav-on': tab === 'ui' }) href="{{ href(__site.rp + 'ui.show', { group: 'foundation' }) }}">{{ trans('web.nav.ui') }}</a>
                             <a @class({ 'topnav-link': true, 'topnav-on': tab === 'native' }) href="{{ href(__site.rp + 'docs.show', { slug: 'native' }) }}">{{ trans('web.nav.native') }}</a>
                             <a @class({ 'topnav-link': true, 'topnav-on': tab === 'examples' }) href="{{ href(__site.rp + 'examples.index') }}">{{ trans('web.nav.examples') }}</a>
+                            <web><a @class({ 'topnav-link': true, 'topnav-on': tab === 'downloads' }) href="{{ href(__site.rp + 'downloads.index') }}">{{ trans('web.nav.downloads') }}</a></web>
                         </nav>
                     </div>
                     <div class="topbar-right">
@@ -52,6 +53,7 @@
                         </a>
                     @endif
                 </div>
+                <web><a #slot="trailing" @class({ 'topnav-link': true, 'topbar-download': true, 'topnav-on': tab === 'downloads' }) href="{{ href(__site.rp + 'downloads.index') }}">{{ trans('web.nav.downloads') }}</a></web>
             </TopAppBar>
             <NavBar #slot="bottomBar">
                 <NavItem icon="home" :label="trans('web.nav.home')" :active="tab === 'home'" :to="__site.rp + 'home'" />

@@ -27,6 +27,7 @@ English is the default and has no prefix; Vietnamese lives under `/vi`.
 | Docs | `/docs/{slug}` | `/vi/docs/{slug}` |
 | Saola UI catalog | `/ui/{group}` | `/vi/ui/{group}` |
 | Examples | `/examples` | `/vi/examples` |
+| Downloads (website only) | `/downloads` | `/vi/downloads` |
 
 - Languages are listed in `LOCALES` (`src/modules/mod.rs`). Each page route is registered once per language; route names get the language prefix (`docs.show`, `vi.docs.show`).
 - UI texts follow the context: `lang/<locale>/<context>.json` is the `<context>.*` branch, e.g. `trans('web.nav.docs')`. Each context's client receives only its own branch. Strings only.
@@ -49,6 +50,20 @@ saola build main:ios   # native iOS app (SwiftUI)
 saola build main:android # native Android app (Compose)
 ```
 
+### Release the apps
+
+```sh
+export SAOLA_DIST_API_URL=https://saola.saolabs.org   # the server the apps load pages from
+saola build main:macos --release
+saola build main:android --release                     # needs the signing key, see platforms/android/keystore.properties.example
+gh workflow run installers.yml -f api_url=$SAOLA_DIST_API_URL   # Windows and Linux, on GitHub
+gh run download <run id> -D build/installers
+npm run downloads                                      # build/downloads/ and resources/downloads.json
+gh release create v<version> build/downloads/*
+```
+
+Then commit `resources/downloads.json` and deploy. The links on `/downloads` work once the GitHub release exists. Without a paid Apple account there is no iOS download.
+
 ## Layout
 
 | Path | Role |
@@ -58,6 +73,7 @@ saola build main:android # native Android app (Compose)
 | `src/modules/docs` | docs pages (Markdown → HTML, table of contents) |
 | `src/modules/ui` | `/ui` catalog: names, texts and examples in `catalog.rs`; props, events and slots come from the specs of the installed `saola-ui` (`build.rs`) |
 | `src/modules/examples` | example pages |
+| `src/modules/downloads` | `/downloads`, from `resources/downloads.json`; the apps have neither the page nor its menu entries |
 | `resources/saola/web/views` | `layouts/site.sao`, `modules/{home,docs,ui,examples}`, `components/ui-demo.sao` (live previews of `/ui`) |
 | `resources/saola/web/assets/css/app.css` | site styles (light/dark) |
 

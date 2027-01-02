@@ -71,7 +71,6 @@ jobs:
             - name: Build the app's web files
               run: |
                   cp .env.example .env
-                  npm run build
                   npm run dist:app
 
             - name: Build installers

@@ -9,6 +9,7 @@
         "ui": "Saola UI",
         "native": "Native",
         "examples": "Ví dụ",
+        "downloads": "Tải về",
         "github": "GitHub",
         "language": "Ngôn ngữ",
         "menu": "Menu chính"
@@ -348,6 +349,27 @@
         "open_modal": "Mở hộp thoại Modal",
         "open_alert": "Mở cảnh báo Alert",
         "show_toast": "Hiện thông báo Toast"
+    },
+    "downloads": {
+        "title": "Tải Saola về máy",
+        "lead": "Tài liệu, bộ sưu tập component và ví dụ của trang này dưới dạng app, build từ cùng một mã nguồn. App lấy nội dung từ saola.saolabs.org nên cần có mạng.",
+        "version": "Phiên bản",
+        "soon": "Chưa có bản tải về",
+        "macos_needs": "macOS 14 trở lên. App native SwiftUI.",
+        "windows_needs": "Windows 10 trở lên, bản 64-bit.",
+        "linux_needs": "Bản 64-bit, từ Ubuntu 22.04 hoặc bản phân phối cùng đời trở lên.",
+        "android_needs": "Android 8 trở lên. App native Jetpack Compose.",
+        "ios_needs": "iOS 17 trở lên. App native SwiftUI.",
+        "first_title": "Lần đầu mở app",
+        "first_lead": "Các bản này chưa có chứng thư của cửa hàng hay nhà phát hành, nên hệ điều hành sẽ hỏi trước khi chạy.",
+        "macos_open": "Mở app một lần rồi đóng cảnh báo. Sau đó vào Cài đặt hệ thống → Quyền riêng tư & Bảo mật, cuộn xuống và chọn Vẫn mở.",
+        "windows_open": "Nếu SmartScreen chặn bộ cài, chọn More info rồi Run anyway.",
+        "linux_open": "Gói .deb và .rpm cài như bình thường. Với AppImage, cho phép chạy bằng chmod +x trước khi mở.",
+        "android_open": "Khi Android hỏi, cho phép trình duyệt hoặc trình quản lý tệp cài ứng dụng.",
+        "ios_open": "Cài từ App Store.",
+        "check_title": "Kiểm tra tệp đã tải",
+        "check_lead": "Mã SHA-256 của tệp bạn tải phải trùng với giá trị dưới đây.",
+        "all": "Mọi phiên bản trên GitHub"
     },
     "footer": {
         "copyright": "© Saolabs. Giấy phép MIT."

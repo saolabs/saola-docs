@@ -119,3 +119,36 @@ async fn all_ui_groups_render_in_both_languages(app: Application) {
         }
     }
 }
+
+#[laravel::test]
+async fn downloads_are_on_the_website_only(app: Application) {
+    for (path, title, menu) in [
+        ("/downloads", "Download Saola", "Download"),
+        ("/vi/downloads", "Tải Saola về máy", "Tải về"),
+    ] {
+        app.get(path)
+            .await
+            .assert_ok()
+            .assert_see(&format!("<title>{title} — Saola</title>"))
+            .assert_see(menu);
+    }
+    let manifest: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string("resources/downloads.json").unwrap()).unwrap();
+    let page = app.get("/downloads").await;
+    for file in manifest["files"].as_array().unwrap() {
+        let url = format!(
+            "/releases/download/v{}/{}",
+            manifest["version"].as_str().unwrap(),
+            file["name"].as_str().unwrap()
+        );
+        page.assert_see(&url).assert_see(file["sha256"].as_str().unwrap());
+    }
+    // The menu links to it from every page, and the table of pages the apps are built with does not have it.
+    let html = app.get("/").await.text();
+    assert!(html.contains(r#"href="/downloads""#), "no Download entry in the menu");
+    let (_, script) = html.split_once("window.APP_CONFIGS = ").unwrap();
+    let boot: serde_json::Value = serde_json::from_str(script.split_once(";</script>").unwrap().0).unwrap();
+    let routes = boot["router"]["routes"].as_array().expect("routes");
+    assert!(routes.iter().any(|r| r["name"] == "web.examples.index"));
+    assert!(!routes.iter().any(|r| r["name"].as_str().unwrap().contains("downloads")));
+}

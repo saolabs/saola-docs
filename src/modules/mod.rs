@@ -1,4 +1,5 @@
 pub mod docs;
+pub mod downloads;
 pub mod examples;
 pub mod home;
 pub mod ui;

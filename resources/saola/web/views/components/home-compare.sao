@@ -1,0 +1,342 @@
+@use saolaui::{ Segment, SegmentItem, Icon }
+
+@state cmpTab: number = 0
+
+{{-- Home page: Saola against Flutter, React Native, Next.js and Nuxt. A component of its own because one Kotlin function cannot hold the whole page. --}}
+<template>
+    <section id="compare" class="band">
+        <div class="band-inner">
+            <div class="band-head-row cmp-head-row">
+                <div class="band-head-copy">
+                    <p class="band-kicker">{{ trans('web.home.cmp.kicker') }}</p>
+                    <h2 class="band-title">{{ trans('web.home.cmp.title') }}</h2>
+                    <p class="band-sub">{{ trans('web.home.cmp.sub') }}</p>
+                </div>
+                <div class="cmp-controls">
+                    <Segment>
+                        <SegmentItem :label="trans('web.home.cmp.tab_all')" :selected="cmpTab === 0" @click(setCmpTab(0)) />
+                        <SegmentItem :label="trans('web.home.cmp.tab_ui')" :selected="cmpTab === 1" @click(setCmpTab(1)) />
+                        <SegmentItem :label="trans('web.home.cmp.tab_web')" :selected="cmpTab === 2" @click(setCmpTab(2)) />
+                        <SegmentItem :label="trans('web.home.cmp.tab_dx')" :selected="cmpTab === 3" @click(setCmpTab(3)) />
+                    </Segment>
+                </div>
+            </div>
+
+            <div class="cmp-legend">
+                <span class="cmp-legend-item">
+                    <span class="cmp-dot cmp-dot-yes"><Icon name="check" :size="11" color="inherit" /></span>
+                    <span class="cmp-legend-txt">{{ trans('web.home.cmp.legend_yes') }}</span>
+                </span>
+                <span class="cmp-legend-item">
+                    <span class="cmp-dot cmp-dot-mid"><Icon name="minus" :size="11" color="inherit" /></span>
+                    <span class="cmp-legend-txt">{{ trans('web.home.cmp.legend_mid') }}</span>
+                </span>
+                <span class="cmp-legend-item">
+                    <span class="cmp-dot cmp-dot-no"><Icon name="close" :size="11" color="inherit" /></span>
+                    <span class="cmp-legend-txt">{{ trans('web.home.cmp.legend_no') }}</span>
+                </span>
+            </div>
+
+            <div class="cmp-table-wrap">
+                <table class="cmp-table">
+                    <thead>
+                        <tr>
+                            <th class="cmp-th cmp-th-criteria">{{ trans('web.home.cmp.col_criteria') }}</th>
+                            <th class="cmp-th cmp-th-saola">
+                                <div class="cmp-head-brand">
+                                    <span class="cmp-head-mark"><Icon name="saola-mark" :size="16" :filled="true" :weight="0" color="inherit" /></span>
+                                    <span class="cmp-head-name">Saola</span>
+                                </div>
+                                <span class="cmp-head-sub cmp-head-sub-saola">{{ trans('web.home.cmp.col_saola_sub') }}</span>
+                            </th>
+                            <th class="cmp-th">
+                                <span class="cmp-head-name">Flutter</span>
+                                <span class="cmp-head-sub">{{ trans('web.home.cmp.col_flutter_sub') }}</span>
+                            </th>
+                            <th class="cmp-th">
+                                <span class="cmp-head-name">React Native</span>
+                                <span class="cmp-head-sub">{{ trans('web.home.cmp.col_rn_sub') }}</span>
+                            </th>
+                            <th class="cmp-th">
+                                <span class="cmp-head-name">Next.js / React</span>
+                                <span class="cmp-head-sub">{{ trans('web.home.cmp.col_next_sub') }}</span>
+                            </th>
+                            <th class="cmp-th">
+                                <span class="cmp-head-name">Vue / Nuxt</span>
+                                <span class="cmp-head-sub">{{ trans('web.home.cmp.col_nuxt_sub') }}</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr #if="cmpTab === 0 || cmpTab === 1 || cmpTab === 3" class="cmp-tr">
+                            <td class="cmp-td cmp-td-criteria">
+                                <span class="cmp-cat">{{ trans('web.home.cmp.cat_dx') }}</span>
+                                <span class="cmp-row-title">{{ trans('web.home.cmp.r1_title') }}</span>
+                            </td>
+                            <td class="cmp-td cmp-td-saola">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-brand"><Icon name="sparkles" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r1_saola_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r1_saola_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-neutral"><span>{{ trans('web.home.cmp.r1_flutter_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r1_flutter_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-neutral"><span>{{ trans('web.home.cmp.r1_rn_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r1_rn_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-neutral"><span>{{ trans('web.home.cmp.r1_next_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r1_next_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-neutral"><span>{{ trans('web.home.cmp.r1_nuxt_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r1_nuxt_d') }}</span>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr #if="cmpTab === 0 || cmpTab === 1" class="cmp-tr">
+                            <td class="cmp-td cmp-td-criteria">
+                                <span class="cmp-cat">{{ trans('web.home.cmp.cat_ui') }}</span>
+                                <span class="cmp-row-title">{{ trans('web.home.cmp.r2_title') }}</span>
+                            </td>
+                            <td class="cmp-td cmp-td-saola">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-yes"><Icon name="check" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r2_saola_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r2_saola_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-mid"><Icon name="minus" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r2_flutter_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r2_flutter_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-yes"><Icon name="check" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r2_rn_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r2_rn_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-no"><Icon name="close" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r2_next_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r2_next_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-no"><Icon name="close" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r2_nuxt_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r2_nuxt_d') }}</span>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr #if="cmpTab === 0 || cmpTab === 2" class="cmp-tr">
+                            <td class="cmp-td cmp-td-criteria">
+                                <span class="cmp-cat">{{ trans('web.home.cmp.cat_web') }}</span>
+                                <span class="cmp-row-title">{{ trans('web.home.cmp.r3_title') }}</span>
+                            </td>
+                            <td class="cmp-td cmp-td-saola">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-yes"><Icon name="check" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r3_saola_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r3_saola_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-no"><Icon name="close" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r3_flutter_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r3_flutter_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-mid"><Icon name="minus" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r3_rn_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r3_rn_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-yes"><Icon name="check" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r3_next_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r3_next_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-yes"><Icon name="check" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r3_nuxt_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r3_nuxt_d') }}</span>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr #if="cmpTab === 0 || cmpTab === 1 || cmpTab === 2" class="cmp-tr">
+                            <td class="cmp-td cmp-td-criteria">
+                                <span class="cmp-cat">{{ trans('web.home.cmp.cat_ui') }}</span>
+                                <span class="cmp-row-title">{{ trans('web.home.cmp.r4_title') }}</span>
+                            </td>
+                            <td class="cmp-td cmp-td-saola">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-yes"><Icon name="check" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r4_saola_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r4_saola_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-yes"><Icon name="check" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r4_flutter_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r4_flutter_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-mid"><Icon name="minus" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r4_rn_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r4_rn_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-mid"><Icon name="minus" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r4_next_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r4_next_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-mid"><Icon name="minus" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r4_nuxt_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r4_nuxt_d') }}</span>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr #if="cmpTab === 0 || cmpTab === 1" class="cmp-tr">
+                            <td class="cmp-td cmp-td-criteria">
+                                <span class="cmp-cat">{{ trans('web.home.cmp.cat_ui') }}</span>
+                                <span class="cmp-row-title">{{ trans('web.home.cmp.r5_title') }}</span>
+                            </td>
+                            <td class="cmp-td cmp-td-saola">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-yes"><Icon name="check" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r5_saola_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r5_saola_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-yes"><Icon name="check" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r5_flutter_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r5_flutter_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-mid"><Icon name="minus" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r5_rn_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r5_rn_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-no"><Icon name="close" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r5_next_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r5_next_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-mid"><Icon name="minus" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r5_nuxt_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r5_nuxt_d') }}</span>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr #if="cmpTab === 0 || cmpTab === 3" class="cmp-tr">
+                            <td class="cmp-td cmp-td-criteria">
+                                <span class="cmp-cat">{{ trans('web.home.cmp.cat_dx') }}</span>
+                                <span class="cmp-row-title">{{ trans('web.home.cmp.r6_title') }}</span>
+                            </td>
+                            <td class="cmp-td cmp-td-saola">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-yes"><Icon name="check" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r6_saola_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r6_saola_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-no"><Icon name="close" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r6_flutter_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r6_flutter_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-no"><Icon name="close" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r6_rn_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r6_rn_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-mid"><Icon name="minus" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r6_next_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r6_next_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-mid"><Icon name="minus" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r6_nuxt_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r6_nuxt_d') }}</span>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr #if="cmpTab === 0 || cmpTab === 2 || cmpTab === 3" class="cmp-tr">
+                            <td class="cmp-td cmp-td-criteria">
+                                <span class="cmp-cat">{{ trans('web.home.cmp.cat_dx') }}</span>
+                                <span class="cmp-row-title">{{ trans('web.home.cmp.r7_title') }}</span>
+                            </td>
+                            <td class="cmp-td cmp-td-saola">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-yes"><Icon name="check" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r7_saola_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r7_saola_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-mid"><Icon name="minus" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r7_flutter_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r7_flutter_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-mid"><Icon name="minus" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r7_rn_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r7_rn_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-mid"><Icon name="minus" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r7_next_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r7_next_d') }}</span>
+                                </div>
+                            </td>
+                            <td class="cmp-td">
+                                <div class="cmp-cell">
+                                    <span class="cmp-pill cmp-pill-mid"><Icon name="minus" :size="12" color="inherit" /><span>{{ trans('web.home.cmp.r7_nuxt_v') }}</span></span>
+                                    <span class="cmp-cell-desc">{{ trans('web.home.cmp.r7_nuxt_d') }}</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="cmp-takeaway">
+                <span class="cmp-takeaway-icon"><Icon name="info" :size="18" color="inherit" /></span>
+                <div class="cmp-takeaway-copy">
+                    <strong class="cmp-takeaway-title">{{ trans('web.home.cmp.takeaway_title') }}</strong>
+                    <p class="cmp-takeaway-text">{{ trans('web.home.cmp.takeaway_text') }}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
