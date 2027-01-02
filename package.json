@@ -18,7 +18,7 @@
         "@saolabs/client": "^1.22.0"
     },
     "devDependencies": {
-        "@saolabs/builder": "^2.2.0",
+        "@saolabs/builder": "^2.2.2",
         "@tauri-apps/cli": "^2.13.1",
         "vite": "^7.0.0"
     },

@@ -1,10 +1,10 @@
 [package]
-name = "app"
+name = "saola-docs-app"
 version = "0.1.0"
-description = "A Tauri App"
-authors = ["you"]
+description = "Saola documentation, component gallery and examples"
+authors = ["Saolabs"]
 license = ""
-repository = ""
+repository = "https://github.com/saolabs/saola-docs"
 edition = "2024"
 rust-version = "1.92"
 

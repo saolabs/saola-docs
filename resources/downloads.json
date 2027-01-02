@@ -8,6 +8,41 @@
             "name": "Saola_0.1.0_macos.dmg",
             "size": 10068373,
             "sha256": "a2e64284d886887ab17bc517db7bf03a9171ae57dc7e74a6d7352671a3631ef6"
+        },
+        {
+            "os": "windows",
+            "label": "Setup (.exe)",
+            "name": "Saola_0.1.0_x64-setup.exe",
+            "size": 3979521,
+            "sha256": "6216e071e0cbe50bd84240c6d451e738e15a2f9d7b2a237c8d856ba9c2d1c3ce"
+        },
+        {
+            "os": "windows",
+            "label": "MSI (.msi)",
+            "name": "Saola_0.1.0_x64_en-US.msi",
+            "size": 4911104,
+            "sha256": "2d8913e77034a35370379f7c2fd88a2cb8516731b54066de1f24f4b93a06f8f6"
+        },
+        {
+            "os": "linux",
+            "label": "AppImage",
+            "name": "Saola_0.1.0_amd64.AppImage",
+            "size": 83728888,
+            "sha256": "a9e629a3809bf70dbb7abfe536c65d473a375aa08e653602f8e2f31bdcac391f"
+        },
+        {
+            "os": "linux",
+            "label": "Debian, Ubuntu (.deb)",
+            "name": "Saola_0.1.0_amd64.deb",
+            "size": 5439320,
+            "sha256": "9892dea1702a982abb4d935ca9552dd79b33374db9505b0a0e19a6bce333518d"
+        },
+        {
+            "os": "linux",
+            "label": "Fedora (.rpm)",
+            "name": "Saola-0.1.0-1.x86_64.rpm",
+            "size": 5444271,
+            "sha256": "259082f5a97305b45d07139220af247b547200419e4da3e206054268da781aa0"
         }
     ]
 }
