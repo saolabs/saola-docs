@@ -43,6 +43,13 @@
             "name": "Saola-0.1.0-1.x86_64.rpm",
             "size": 5444271,
             "sha256": "259082f5a97305b45d07139220af247b547200419e4da3e206054268da781aa0"
+        },
+        {
+            "os": "android",
+            "label": "APK (.apk)",
+            "name": "Saola_0.1.0_android.apk",
+            "size": 9291539,
+            "sha256": "feb882ed35d9bc65dba32489dd88f4619585ccd04378f02a1a82a2fb1abd8a53"
         }
     ]
 }
